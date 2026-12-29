@@ -23,7 +23,7 @@ const Page = Html.component({ name: "Page", model: Schema.Struct({}), message: U
     h.main.children(
       JsonViewer(h, { label: "Response", value: { only: { one: 1 }, list: ["a"], none: [], blank: {} }, open: 2 }),
       ActivityFeed(h, { label: "Activity", items: [{ id: "1", actor: "Ada Lee", action: "closed an issue", time: "2 hours ago", datetime: "2026-12-11T08:00:00Z" }] }),
-      CodeBlock(h, { key: "qa-code", code: "bun add fibre-ui", title: "Terminal", language: "sh" }),
+      CodeBlock(h, { key: "qa-code", code: "bun add effect-ui-components", title: "Terminal", language: "sh" }),
       CodeBlock(h, { key: "qa-code-plain", code: "GET /", label: "Request" }),
       ComparisonTable(h, { caption: "Plans", plans: ["Free", "Team"], sections: [{ title: "Support", rows: [{ feature: "Email", values: [true, false] }] }] }),
       Leaderboard(h, { label: "Top", entries: [{ id: "a", name: "Ada", value: 10 }, { id: "b", name: "Bo", value: -5 }] }),

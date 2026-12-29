@@ -4,7 +4,7 @@ import { axisGutter, axisLabel, ChartFigure, chartNudge } from "#ui/chart"
 export const meta = {
   title: "A chart of your own",
   about:
-    "`ChartFigure` gives your own drawing the same title, summary and \"Show data\" table as every Fibre chart. Its text stays 12px at any width: the names sit in a gutter beside the drawing, and `chartNudge` keeps each value a few pixels from its bar."
+    "`ChartFigure` gives your own drawing the same title, summary and \"Show data\" table as every chart. Its text stays 12px at any width: the names sit in a gutter beside the drawing, and `chartNudge` keeps each value a few pixels from its bar."
 }
 
 const wards = [{ label: "Ward A", value: 84 }, { label: "Ward B", value: 97 }, { label: "Ward C", value: 62 }]

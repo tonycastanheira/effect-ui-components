@@ -1,8 +1,8 @@
 /*
- * Fibre UI for Tailwind CSS 4. Import it after Tailwind, then your themes:
+ * Effect UI Components for Tailwind CSS 4. Import it after Tailwind, then your themes:
  *
  *   @import "tailwindcss";
- *   @import "fibre-ui/tailwind.css";
+ *   @import "effect-ui-components/tailwind.css";
  *   @import "./themes.css";   (written by Theme.toCss)
  *
  * It names every role as a Tailwind colour (`bg-brand`, `text-muted-foreground`,
@@ -121,7 +121,7 @@
   }
 
   /*
-   * Fibre's touch: small, precise defaults every component gets, including
+   * Base defaults every component gets, including
    * ones you write yourself. Each is in `:where()`, so any
    * class on a component still wins.
    */

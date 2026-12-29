@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "fibre-ui",
+      "name": "effect-ui-components",
       "dependencies": {
         "lucide": "1.90.0",
         "tailwind-merge": "^3.7.3",

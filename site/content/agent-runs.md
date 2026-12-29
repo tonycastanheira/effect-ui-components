@@ -4,7 +4,7 @@ description: Hold an agent's run as one Schema value, fold AG-UI events into it,
 
 # Agent runs
 
-An agent's run is a lot of moving parts: a reply that streams in a word at a time, reasoning, tool calls whose arguments arrive in pieces, a step under way, and a run that may stop to ask you something. `Run`, in the `fibre-ui` package, holds all of it as one value. You keep that value in a component's model, and the agent components draw from it.
+An agent's run is a lot of moving parts: a reply that streams in a word at a time, reasoning, tool calls whose arguments arrive in pieces, a step under way, and a run that may stop to ask you something. `Run`, in the `effect-ui-components` package, holds all of it as one value. You keep that value in a component's model, and the agent components draw from it.
 
 ## What a run holds
 
@@ -27,7 +27,7 @@ A `Message` has a `role`, its `text` so far and `streaming`, true until its end 
 `Run.apply(run, event)` takes one AG-UI event from `effect/ai` and gives back the next run. `Run.initial` is a run that hasn't started, and `Run.applyAll(events, from)` folds a list. The same events always give the same run, so you can test a view by feeding it events.
 
 ```ts
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 
 const next = Run.apply(Run.initial, { type: "RUN_STARTED", threadId: "t1", runId: "r1" })
 next.status // "working"
@@ -43,7 +43,7 @@ Put the run in the model with the things the page needs around it. The epoch is 
 import { Schema } from "effect"
 import { AgUiSchema } from "effect/ai"
 import { UiSchema } from "effect/ui"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 
 const Msg = UiSchema.TaggedEnum({
   Received: { epoch: Schema.Number, event: AgUiSchema.Event },
@@ -145,7 +145,7 @@ const input: AgUiSchema.RunAgentInput = {
 
 ## Approvals
 
-A tool made with `needsApproval: true` in `effect/ai` asks before it runs. `AgUi.fromStreamParts` drops that question, so the browser would never hear it. `Bridge`, also in `fibre-ui`, is the server's half that passes it on:
+A tool made with `needsApproval: true` in `effect/ai` asks before it runs. `AgUi.fromStreamParts` drops that question, so the browser would never hear it. `Bridge`, also in `effect-ui-components`, is the server's half that passes it on:
 
 - `Bridge.fromStreamParts(input)` is `AgUi.fromStreamParts` plus the approvals. When the model's stream ends with tool calls waiting, the run finishes with an `interrupt` outcome, one interrupt per call, each with the reason `Bridge.approvalReason` (`"tool-approval"`).
 - `Bridge.toPrompt(input)` is `AgUi.toPrompt` plus the answers in the input's `resume`, so the next run runs an approved tool and tells the model about a denied one.
@@ -155,7 +155,7 @@ The site's server, `site/agent-server.ts`, serves it with `AgUiServer.layerHttp`
 ```ts
 import { Effect, Stream } from "effect"
 import { AgUiServer, Chat, IdGenerator } from "effect/ai"
-import { Bridge } from "fibre-ui"
+import { Bridge } from "effect-ui-components"
 
 // `Tools`: a `Toolkit` with a tool made with `needsApproval: true`.
 const Agent = AgUiServer.layerHttp({
@@ -185,7 +185,7 @@ const answered = Run.answer(model.run, { interruptId: interrupt.id, approved: tr
 
 Four colour roles show where a run, a tool call or a step stands: `agentWorking`, `agentWaiting`, `agentDone` and `agentFailed`, each with a `…Wash` to put behind it. In Tailwind they are `text-agent-waiting`, `bg-agent-waiting-wash` and so on. The starter themes keep each one readable as text, on the background and on its wash.
 
-`@fibre/agent-status` draws one of the four states as an icon and a word, so the state never rests on colour alone. A run has six statuses and the component four, so map them, and show nothing before the run starts or after it is stopped:
+`@effect-ui-components/agent-status` draws one of the four states as an icon and a word, so the state never rests on colour alone. A run has six statuses and the component four, so map them, and show nothing before the run starts or after it is stopped:
 
 ```ts
 import { AgentStatus } from "#ui/agent-status"
@@ -197,6 +197,6 @@ run.status === "idle" || run.status === "cancelled"
   })
 ```
 
-Pass `live: true` on one status per page at most, if it should be read out as it changes. `@fibre/tool-call` maps a call's state the same way: `calling` and `running` show as working, and `denied` as failed.
+Pass `live: true` on one status per page at most, if it should be read out as it changes. `@effect-ui-components/tool-call` maps a call's state the same way: `calling` and `running` show as working, and `denied` as failed.
 
 [Building a chat](chat.html) puts the rest of the agent components around a run. Try the result on the [home page](../index.html#try).

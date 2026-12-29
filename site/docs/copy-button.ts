@@ -17,7 +17,7 @@ import { CopyButton } from "#ui/copy-button"
 CopyButton(h, {
   key: "install",
   props: {
-    text: "bunx shadcn@latest add @fibre/copy-button",
+    text: "bunx shadcn@latest add @effect-ui-components/copy-button",
     label: "Copy the command"
   }
 })`,

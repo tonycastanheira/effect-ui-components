@@ -5,7 +5,7 @@
   "title": "Tabs",
   "description": "Panels of content behind a row of tabs: one Tab stop, the arrow keys move between tabs, and each panel is named by its tab.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
   "title": "Navigation links",
   "description": "A labelled list of links that marks the page you're on, so a screen reader says \\\"current page\\\".",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

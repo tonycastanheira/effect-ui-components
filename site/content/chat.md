@@ -4,15 +4,15 @@ description: Put the agent components together around a Run to make a chat that 
 
 # Building a chat
 
-A chat is a handful of Fibre components drawn from one `Run`. Each has one job: the list follows the reply, the composer sends and stops, the announcer speaks, and the rest show what the run did. This page builds one in steps, the way the live chat on the [home page](../index.html#try) is built. [Agent runs](agent-runs.html) covers the `Run` itself and how events reach it.
+A chat is a handful of components drawn from one `Run`. Each has one job: the list follows the reply, the composer sends and stops, the announcer speaks, and the rest show what the run did. This page builds one in steps, the way the live chat on the [home page](../index.html#try) is built. [Agent runs](agent-runs.html) covers the `Run` itself and how events reach it.
 
 ## Add the components
 
 ```bash
-bunx shadcn@latest add @fibre/message-list @fibre/chat-message @fibre/chat-composer @fibre/chat-announcer @fibre/markdown @fibre/tool-call @fibre/approval-request @fibre/reasoning @fibre/shimmer @fibre/run-notice
+bunx shadcn@latest add @effect-ui-components/message-list @effect-ui-components/chat-message @effect-ui-components/chat-composer @effect-ui-components/chat-announcer @effect-ui-components/markdown @effect-ui-components/tool-call @effect-ui-components/approval-request @effect-ui-components/reasoning @effect-ui-components/shimmer @effect-ui-components/run-notice
 ```
 
-Add `@fibre/suggestions`, `@fibre/message-actions`, `@fibre/sources`, `@fibre/attachments` and `@fibre/plan` when you want them. The Fibre components each one builds on, such as `button` and `icon`, come with it.
+Add `@effect-ui-components/suggestions`, `@effect-ui-components/message-actions`, `@effect-ui-components/sources`, `@effect-ui-components/attachments` and `@effect-ui-components/plan` when you want them. The components each one builds on, such as `button` and `icon`, come with it.
 
 ## What each piece does
 

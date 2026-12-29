@@ -20,7 +20,7 @@ for (const dark of [false, true]) {
     // Without the colour fade, so the fills are read at their end.
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto("components/range-calendar.html")
-    await page.evaluate((dark) => localStorage.setItem("fibre-site", JSON.stringify({ theme: "fibre", dark })), dark)
+    await page.evaluate((dark) => localStorage.setItem("effect-ui-components-site", JSON.stringify({ theme: "base", dark })), dark)
     await page.reload()
     const grid = page.locator("section[aria-labelledby=preview]").getByRole("grid").first()
     const enabled = grid.locator("button:not([disabled]):not([data-outside-month])")

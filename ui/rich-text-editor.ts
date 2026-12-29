@@ -277,7 +277,7 @@ const safeHref = (value: string): string | undefined => {
 
 // Runs a toolbar action on the editor, then gives the text its focus back.
 const Run = Command.make(
-  "fibre/RichTextRun",
+  "effect-ui-components/RichTextRun",
   { args: { id: Schema.String, action: Schema.Union([Tool, Schema.Literals(["setLink", "unsetLink", "focus"])]), href: Schema.String } },
   ({ action, href, id }) =>
     Effect.sync(() => {
@@ -331,7 +331,7 @@ const Run = Command.make(
  * the text. Nothing happens while no editor with that handle is running.
  */
 export const RichTextCommand = Command.make(
-  "fibre/RichTextCommand",
+  "effect-ui-components/RichTextCommand",
   { args: { editor: Schema.String, run: Chain } },
   ({ editor: name, run }) =>
     Effect.sync(() => {
@@ -434,7 +434,7 @@ const contentOf = (editor: Editor): RichTextContent => ({
 // `revision` replaces the content, the rest change in place. It is destroyed
 // when the element goes.
 const AttachEditor = Mount.makeStream(
-  "fibre/RichTextEditor",
+  "effect-ui-components/RichTextEditor",
   { args: Args },
   (node: HTMLElement, initial, changes) =>
     Stream.callback<typeof Message.Type>((queue) =>
@@ -450,7 +450,7 @@ const AttachEditor = Mount.makeStream(
         // for a link. With `slashMenu`, "/" in an empty paragraph asks for the
         // parent's menu and isn't typed; anywhere else it is typed as usual.
         const keys = Extension.create({
-          name: "fibreRichTextKeys",
+          name: "effectUiComponentsRichTextKeys",
           addKeyboardShortcuts: () => ({
             Escape: () => toToolbar(node),
             "Alt-F10": () => toToolbar(node),
@@ -966,7 +966,7 @@ export const RichTextEditable = <Msg>(
 /**
  * Formatted text, edited in place: headings, bold, italic, underline, strike,
  * code, lists, quotes, code blocks and links, from its toolbar or the
- * keyboard. It is Tiptap's editor (MIT), drawn with Fibre's toolbar, and
+ * keyboard. It is Tiptap's editor (MIT), drawn with the styled toolbar, and
  * loads Tiptap when it first starts, not with the page.
  *
  * `content` is read when the editor starts, and again only when `revision`

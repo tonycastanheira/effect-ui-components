@@ -5,7 +5,7 @@
   "title": "Progress",
   "description": "A bar for how far a task has got. Screen readers hear its label and value, and an unknown value reads as busy.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

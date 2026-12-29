@@ -1,5 +1,5 @@
 import type { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ToolCall } from "#ui/tool-call"
 
 export const meta = { title: "The other states", about: "Preparing while the model writes the arguments, then waiting for you, or failed. Half-written arguments show as they came." }

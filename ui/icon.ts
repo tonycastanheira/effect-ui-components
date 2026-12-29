@@ -31,7 +31,7 @@ const shape = <Msg>(h: Html.H<Msg>, [tag, attrs]: IconNode[number]) => {
 /**
  * A Lucide icon, drawn in the theme: `Icon(h, { icon: ChevronDown })`, with
  * `import { ChevronDown } from "lucide"`. It takes the text colour, and its
- * stroke is the theme's `--icon-stroke` (1.75 in Fibre's base styles, 2 if
+ * stroke is the theme's `--icon-stroke` (1.75 in the base styles, 2 if
  * unset), so every icon on the page changes together.
  *
  * An icon is decoration by default, hidden from screen readers, because the

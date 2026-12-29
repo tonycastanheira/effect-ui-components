@@ -230,7 +230,7 @@ const AddMenu = Html.component({
  * editor isn't drawn, or is read-only.
  */
 export const BlockEditorAddMenu = Command.make(
-  "fibre/BlockEditorAddMenu",
+  "effect-ui-components/BlockEditorAddMenu",
   { args: { editor: Schema.String, after: Schema.String } },
   (request) =>
     Effect.sync(() => {
@@ -356,7 +356,7 @@ const Controls = Html.component({
 // lesson's add button goes because a block was added, or Undo brings back
 // the last block, focus goes to the block.
 const KeepPlace = Mount.makeStream(
-  "fibre/BlockEditorKeepPlace",
+  "effect-ui-components/BlockEditorKeepPlace",
   { args: { moved: Schema.Any } },
   (node: HTMLElement, initial, changes) =>
     Stream.callback<never>(() =>

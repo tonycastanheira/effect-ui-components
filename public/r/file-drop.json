@@ -5,8 +5,8 @@
   "title": "File drop",
   "description": "A zone to drop files on, with a button that opens the file picker, so it works without a mouse too.",
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

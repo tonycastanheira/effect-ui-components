@@ -6,7 +6,7 @@ import { Effect, Schema } from "effect"
 import type { AgUiSchema } from "effect/ai"
 import { Command, UiSchema } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { ActivityLog, activityOf } from "#ui/activity-log"
 import { AgentStatus } from "#ui/agent-status"
 import { ApprovalRequest } from "#ui/approval-request"
@@ -46,7 +46,7 @@ I'll email this to the team next.`
 
 const sources: ReadonlyArray<Source> = [
   { id: "virtual-list", title: "VirtualList: lists of any length", url: "https://effect.website", site: "Effect UI docs", snippet: "Renders only the rows in view, and keeps a row's place as rows above it change size." },
-  { id: "message-list", title: "message-list", url: "https://github.com/tonycastanheira/fibre-ui", site: "Fibre UI", snippet: "Follows the end of the conversation while a reply streams, until the reader scrolls up." },
+  { id: "message-list", title: "message-list", url: "https://github.com/tonycastanheira/effect-ui-components", site: "Effect UI Components", snippet: "Follows the end of the conversation while a reply streams, until the reader scrolls up." },
   { id: "aria", title: "The log role", url: "https://www.w3.org/TR/wai-aria-1.2/#log", site: "WAI-ARIA 1.2", snippet: "A live region where new information is added in meaningful order." }
 ]
 

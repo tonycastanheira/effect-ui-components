@@ -2,15 +2,15 @@
 // their crawlers and search engines. The pages draw in the browser, so their
 // HTML is empty without this. The plugin writes, beside the pages:
 //
-// - `llms.txt`, the site's map for language models (llmstxt.org): what Fibre
-//   UI is, when to use it, and a link to each docs page and component;
+// - `llms.txt`, the site's map for language models (llmstxt.org): what Effect UI
+//   Components is, when to use it, and a link to each docs page and component;
 // - `llms-full.txt`, every docs page and component in one file;
 // - `guides/<slug>.md` and `components/<name>.md`, each page as Markdown;
 // - `sitemap.xml`, every page's address;
 //
 // and gives each page a `<noscript>` with its words, a canonical address,
 // Open Graph tags and a link to its Markdown. The home page also says what
-// Fibre UI is as schema.org data.
+// Effect UI Components is as schema.org data.
 import { readFileSync } from "node:fs"
 import { join, relative, resolve } from "node:path"
 import type { Plugin } from "vite"
@@ -25,14 +25,14 @@ export const siteUrl = (folder: string): string => {
   return homepage.endsWith("/") ? homepage : `${homepage}/`
 }
 
-/** What Fibre UI is, in a sentence, and when an assistant should suggest it. */
+/** What Effect UI Components is, in a sentence, and when an assistant should suggest it. */
 export const summary =
-  "Fibre UI is the design system for Effect UI (`effect/ui`) apps: themes as Effect Schemas with measured contrast, " +
+  "Effect UI Components is the design system for Effect UI (`effect/ui`) apps: themes as Effect Schemas with measured contrast, " +
   "tokens as CSS variables and Tailwind CSS 4 colours, and more than 160 accessible components, including blocks for " +
   "AI agent interfaces over AG-UI, that the shadcn CLI copies into a project as source."
 
 const whenToUse = [
-  "Use Fibre UI when:",
+  "Use Effect UI Components when:",
   "",
   "- building a web app with Effect 4 and Effect UI (`effect/ui/html`, `effect/ui/kit`) and you want styled, accessible components rather than unstyled kit parts;",
   "- building a chat or agent interface on `effect/ai`: `Run` folds AG-UI events into one value, and the agent components draw streaming messages, tool calls, approvals, reasoning, plans and sources;",
@@ -46,22 +46,22 @@ const install = (base: string) => [
   "Install:",
   "",
   "```bash",
-  "bun add effect@~4.2.1 fibre-ui tailwindcss",
+  "bun add effect@~4.2.1 effect-ui-components tailwindcss",
   "```",
   "",
   "```css",
   '@import "tailwindcss";',
-  '@import "fibre-ui/tailwind.css";',
+  '@import "effect-ui-components/tailwind.css";',
   "```",
   "",
   "Name the registry in `components.json`, then add components with the shadcn CLI:",
   "",
   "```json",
-  `{ "registries": { "@fibre": "${base}r/{name}.json" } }`,
+  `{ "registries": { "@effect-ui-components": "${base}r/{name}.json" } }`,
   "```",
   "",
   "```bash",
-  "bunx shadcn@latest add @fibre/button @fibre/dialog",
+  "bunx shadcn@latest add @effect-ui-components/button @effect-ui-components/dialog",
   "```"
 ].join("\n")
 
@@ -113,13 +113,13 @@ export const componentMarkdown = (component: Component, base: string): string =>
     "",
     `> ${component.description}`,
     "",
-    `A Fibre UI component for Effect UI apps, written on \`effect/ui/kit\` and styled with Tailwind CSS. The shadcn CLI copies its source into your project:`,
+    `An Effect UI Components component for Effect UI apps, written on \`effect/ui/kit\` and styled with Tailwind CSS. The shadcn CLI copies its source into your project:`,
     "",
     "```bash",
-    `bunx shadcn@latest add @fibre/${component.name}`,
+    `bunx shadcn@latest add @effect-ui-components/${component.name}`,
     "```",
     "",
-    ...(brings.length > 0 ? [`It brings the Fibre components it builds on: ${brings.map((name) => `\`${name.replace(/^@fibre\//, "")}\``).join(", ")}.`, ""] : []),
+    ...(brings.length > 0 ? [`It brings the components it builds on: ${brings.map((name) => `\`${name.replace(/^@effect-ui-components\//, "")}\``).join(", ")}.`, ""] : []),
     ...(packages.length > 0 ? [`npm packages it installs: ${packages.map((name) => `\`${name}\``).join(", ")}.`, ""] : []),
     `- Live, with examples, its API and guidelines: ${base}components/${component.name}.html`,
     `- Its source, as the registry gives it: ${base}r/${component.name}.json`,
@@ -131,7 +131,7 @@ export const componentMarkdown = (component: Component, base: string): string =>
 const titleOf = (markdown: string) => markdown.match(/^# (.+)$/m)?.[1] ?? ""
 const descriptionOf = (markdown: string) => markdown.match(/^> (.+)$/m)?.[1] ?? ""
 
-/** `llms.txt`: what Fibre UI is and a link to every page, as llmstxt.org lays it out. */
+/** `llms.txt`: what Effect UI Components is and a link to every page, as llmstxt.org lays it out. */
 export const llmsTxt = (folder: string, base: string): string => {
   const guides = order.map((slug) => {
     const markdown = guideMarkdown(folder, slug, base)
@@ -139,7 +139,7 @@ export const llmsTxt = (folder: string, base: string): string => {
   })
   const items = components(folder).map((item) => `- [${item.title}](${base}components/${item.name}.md): ${item.description}`)
   return [
-    "# Fibre UI",
+    "# Effect UI Components",
     "",
     `> ${summary}`,
     "",
@@ -147,7 +147,7 @@ export const llmsTxt = (folder: string, base: string): string => {
     "",
     install(base),
     "",
-    `Every page here is also in one file: ${base}llms-full.txt. Source: https://github.com/tonycastanheira/fibre-ui. npm: https://www.npmjs.com/package/fibre-ui.`,
+    `Every page here is also in one file: ${base}llms-full.txt. Source: https://github.com/tonycastanheira/effect-ui-components. npm: https://www.npmjs.com/package/effect-ui-components.`,
     "",
     "## Docs",
     "",
@@ -177,7 +177,7 @@ export const demote = (markdown: string): string => {
 /** `llms-full.txt`: the summary, every docs page and every component, in one file. */
 export const llmsFullTxt = (folder: string, base: string): string =>
   [
-    "# Fibre UI",
+    "# Effect UI Components",
     "",
     `> ${summary}`,
     "",
@@ -186,7 +186,7 @@ export const llmsFullTxt = (folder: string, base: string): string =>
     ...order.map((slug) => demote(guideMarkdown(folder, slug, base))),
     "## Components",
     "",
-    ...components(folder).map((item) => `### ${item.title}\n\n${item.description}\n\n\`bunx shadcn@latest add @fibre/${item.name}\`\n`)
+    ...components(folder).map((item) => `### ${item.title}\n\n${item.description}\n\n\`bunx shadcn@latest add @effect-ui-components/${item.name}\`\n`)
   ].join("\n")
 
 /** `sitemap.xml`: the address of each page the build writes, from `site/`. */
@@ -212,9 +212,9 @@ export const readSite = (folder: string): Site => ({ base: siteUrl(folder), guid
 /** The words of the home page, for readers without scripts. */
 const homeHtml = ({ base, guides: pages }: Site): string => {
   const guides = pages.map((page) => `<li><a href="${base}${page.url}">${escape(page.title)}</a></li>`).join("")
-  return `<h1>Fibre UI: the design system for Effect UI</h1><p>${escape(summary.replaceAll("`", ""))}</p>` +
+  return `<h1>Effect UI Components: the design system for Effect UI</h1><p>${escape(summary.replaceAll("`", ""))}</p>` +
     `<p><a href="${base}llms.txt">llms.txt</a> · <a href="${base}components.html">Components</a> · ` +
-    `<a href="https://github.com/tonycastanheira/fibre-ui">Source on GitHub</a></p><h2>Docs</h2><ul>${guides}</ul>`
+    `<a href="https://github.com/tonycastanheira/effect-ui-components">Source on GitHub</a></p><h2>Docs</h2><ul>${guides}</ul>`
 }
 
 /** The page's words and its Markdown's address, for readers without scripts; undefined for a page with neither. */
@@ -229,7 +229,7 @@ export const pageText = (
     if (item === undefined) return undefined
     return {
       body: `<h1>${escape(item.title)}</h1><p>${escape(item.description)}</p>` +
-        `<pre>bunx shadcn@latest add @fibre/${escape(item.name)}</pre><p><a href="${base}components/${item.name}.md">This page as Markdown</a></p>`,
+        `<pre>bunx shadcn@latest add @effect-ui-components/${escape(item.name)}</pre><p><a href="${base}components/${item.name}.md">This page as Markdown</a></p>`,
       markdown: `${base}components/${item.name}.md`
     }
   }
@@ -243,15 +243,15 @@ export const pageText = (
   return undefined
 }
 
-/** schema.org data for the home page: what Fibre UI is, where it lives and its licence. */
+/** schema.org data for the home page: what Effect UI Components is, where it lives and its licence. */
 export const structuredData = (base: string): string =>
   JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    name: "Fibre UI",
+    name: "Effect UI Components",
     description: summary.replaceAll("`", ""),
     url: base,
-    codeRepository: "https://github.com/tonycastanheira/fibre-ui",
+    codeRepository: "https://github.com/tonycastanheira/effect-ui-components",
     programmingLanguage: "TypeScript",
     runtimePlatform: "Effect",
     license: "https://opensource.org/licenses/MIT",
@@ -280,7 +280,7 @@ export const llms = (folder: string, inputs: ReadonlyArray<string>): Plugin => {
   let built: Site | undefined
   const site = () => built ?? readSite(folder)
   return {
-    name: "fibre-llms",
+    name: "effect-ui-components-llms",
     configResolved: (config) => {
       if (config.command === "build") built = readSite(folder)
     },
@@ -299,13 +299,13 @@ export const llms = (folder: string, inputs: ReadonlyArray<string>): Plugin => {
       const { base } = current
       const path = relative(folder, context.filename).replaceAll("\\", "/")
       const url = base + (path === "index.html" ? "" : path)
-      const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "Fibre UI"
+      const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "Effect UI Components"
       const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
       const text = pageText(current, html)
       const head = [
         `<link rel="canonical" href="${escape(url)}" />`,
         `<meta property="og:type" content="website" />`,
-        `<meta property="og:site_name" content="Fibre UI" />`,
+        `<meta property="og:site_name" content="Effect UI Components" />`,
         `<meta property="og:title" content="${title}" />`,
         `<meta property="og:description" content="${description}" />`,
         `<meta property="og:url" content="${escape(url)}" />`,

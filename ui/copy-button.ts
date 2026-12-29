@@ -15,14 +15,14 @@ const Message = UiSchema.TaggedEnum({
 
 // `writeText` runs as the Command starts, still inside the click, so the
 // browser sees the press that asked for it.
-const WriteText = Command.make("fibre/WriteText", { args: { text: Schema.String } }, ({ text }) =>
+const WriteText = Command.make("effect-ui-components/WriteText", { args: { text: Schema.String } }, ({ text }) =>
   Effect.tryPromise(() => navigator.clipboard.writeText(text)).pipe(
     Effect.match({ onSuccess: () => Message.Copied(), onFailure: () => Message.FailedToCopy() })
   ))
 
 // Goes back to the copy icon after a while. `at` drops a reset that a later
 // press has made stale.
-const ResetLater = Command.make("fibre/ResetLater", { args: { at: Schema.Number } }, ({ at }) =>
+const ResetLater = Command.make("effect-ui-components/ResetLater", { args: { at: Schema.Number } }, ({ at }) =>
   Effect.sleep("2 seconds").pipe(Effect.as(Message.Reset({ at }))))
 
 /**

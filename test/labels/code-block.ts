@@ -7,7 +7,7 @@ export default {
   // One with a title and one without, for both names of the copy button.
   view: (h, labels) =>
     h.div.children(
-      CodeBlock(h, { key: "named", code: "bun add fibre-ui", title: "Terminal", labels }),
+      CodeBlock(h, { key: "named", code: "bun add effect-ui-components", title: "Terminal", labels }),
       CodeBlock(h, { key: "plain", code: "ls", labels })
     )
 } satisfies LabelFixture

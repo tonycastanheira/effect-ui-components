@@ -120,7 +120,7 @@ const reveal = (lesson: HTMLElement) => {
 // whenever `current` changes. It leaves it alone when it already shows, and
 // moves only the box the outline scrolls in, never the page.
 const ScrollToCurrent = Mount.makeStream(
-  "fibre/CourseOutlineScrollToCurrent",
+  "effect-ui-components/CourseOutlineScrollToCurrent",
   { args: { current: Schema.String } },
   (node: HTMLElement, _initial, changes) =>
     changes.pipe(

@@ -40,7 +40,7 @@ SearchInput(h, {
     "Results aren't announced. Say how many there are in a polite live region, such as \"12 results\", after people stop typing.",
     "The focus ring is on the whole group, around the icon and the buttons, not only the field."
   ],
-  motion: "The group's border and focus ring change over 150ms, and the clear button's colour does too. Fibre UI's stylesheet cuts every transition to almost nothing with `prefers-reduced-motion: reduce`.",
+  motion: "The group's border and focus ring change over 150ms, and the clear button's colour does too. Effect UI Components' stylesheet cuts every transition to almost nothing with `prefers-reduced-motion: reduce`.",
   responsive: "It fills its container's width and is 34px tall. The clear button is 24px square. On a phone, a search field shows a keyboard with a search key; hide the shortcut hint on touch screens, where it means nothing.",
   aiNotes: [
     "For another language pass `labels: { clear }`. `searchInputLabels` holds the English; `clearLabel` still works and wins over it.",

@@ -1,4 +1,4 @@
-// Fibre's styled parts over the Effect UI kit's layout and data components:
+// Styled parts over the Effect UI kit's layout and data components:
 // accordion, collapsible, scroll area, swipe, avatar, table, timeline and
 // the virtual list and grid.
 import { Effect, Schema } from "effect"

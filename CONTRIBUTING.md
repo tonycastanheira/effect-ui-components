@@ -1,4 +1,4 @@
-# Contributing to Fibre UI
+# Contributing to Effect UI Components
 
 Thank you for helping. Issues, ideas and pull requests are all welcome.
 
@@ -33,9 +33,9 @@ on every pull request, along with:
 
 ## What a component needs
 
-- **Built on the kit.** Read `effect/ui/kit` first, and the Fibre components
+- **Built on the kit.** Read `effect/ui/kit` first, and the components
   next to yours; reuse or follow what's there. Never copy another library's
-  code: write it from the kit and Fibre's own conventions.
+  code: write it from the kit and this project's own conventions.
 - **Keyboard and screen reader.** Every control works from the keyboard, has
   a name, and says what changed when that matters. Motion stops when reduced
   motion is asked for.

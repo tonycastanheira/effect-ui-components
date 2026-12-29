@@ -4,14 +4,14 @@ description: A themed page with a button, a field and a dialog, in one Effect UI
 
 # Your first app
 
-This page builds one small screen: a workspace's name, and a dialog to rename it. It uses four Fibre components, `button`, `input`, `field` and `dialog`, inside one `Html.component`, and mounts it with `BrowserHost.mount`.
+This page builds one small screen: a workspace's name, and a dialog to rename it. It uses four components, `button`, `input`, `field` and `dialog`, inside one `Html.component`, and mounts it with `BrowserHost.mount`.
 
 It assumes a project set up as in [Installation](installation.html), with a bundler such as Vite serving an `index.html` that has an element with the id `app` and loads `main.ts`.
 
 ## 1. Add the components
 
 ```bash
-bunx shadcn@latest add @fibre/button @fibre/input @fibre/field @fibre/dialog
+bunx shadcn@latest add @effect-ui-components/button @effect-ui-components/input @effect-ui-components/field @effect-ui-components/dialog
 ```
 
 The CLI writes each one to `ui/`, with what they import: `ui/spinner.ts` for the button, `ui/icon.ts` for the dialog's close button, and `lib/cn.ts`.
@@ -21,11 +21,11 @@ The CLI writes each one to `ui/`, with what they import: `ui/spinner.ts` for the
 If you wrote `themes.css` in Installation, the page already has a theme. To try one of your own without a build step, make it and write its CSS from the page:
 
 ```ts theme.ts
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 
 export const acme = Theme.make({
   name: "acme",
-  from: Theme.fibre,
+  from: Theme.base,
   light: { brand: "#7c3aed", ring: "#7c3aed" },
   dark: { brand: "#a78bfa", ring: "#a78bfa" }
 })
@@ -35,7 +35,7 @@ style.textContent = Theme.toCss({ theme: acme, isDefault: true })
 document.head.append(style)
 ```
 
-`Theme.make` starts from `Theme.fibre` and changes only the brand and the focus ring. `isDefault: true` applies it without a `data-theme` on the page.
+`Theme.make` starts from `Theme.base` and changes only the brand and the focus ring. `isDefault: true` applies it without a `data-theme` on the page.
 
 ## 3. Import what the page uses
 
@@ -62,7 +62,7 @@ import "./app.css"
 import "./theme.ts"
 ```
 
-`Dialog` and `Field` come from the kit, `effect/ui/kit`: they keep the state, the ids and the keyboard. Fibre's functions style their parts.
+`Dialog` and `Field` come from the kit, `effect/ui/kit`: they keep the state, the ids and the keyboard. Effect UI Components' functions style their parts.
 
 ## 4. Say what can happen
 
@@ -163,9 +163,9 @@ const Workspace = Html.component({
 })
 ```
 
-The dialog is controlled: `open` comes from the model, and the kit asks to open or close with `RequestedOpen` and `RequestedClose`, from the trigger, the close buttons, Escape or a press outside. `dialog.trigger` and `dialog.close` take a plain `h.button`, styled with `buttonVariants`, so they look like Fibre buttons.
+The dialog is controlled: `open` comes from the model, and the kit asks to open or close with `RequestedOpen` and `RequestedClose`, from the trigger, the close buttons, Escape or a press outside. `dialog.trigger` and `dialog.close` take a plain `h.button`, styled with `buttonVariants`, so they look like styled buttons.
 
-Save is a Fibre `Button`. Its `onPress` is a message, not a function: a click, Enter or Space sends `Saved`. `variant: "brand"` draws it in the theme's brand colour.
+Save is a styled `Button`. Its `onPress` is a message, not a function: a click, Enter or Space sends `Saved`. `variant: "brand"` draws it in the theme's brand colour.
 
 ## 8. Mount it
 
@@ -177,6 +177,6 @@ Open the page and press Rename. Focus moves into the dialog and Tab stays inside
 
 ## Next
 
-- [Components](components.html) explains the two shapes a Fibre component takes, as you saw with `Button` and `Dialog`.
+- [Components](components.html) explains the two shapes an Effect UI Components component takes, as you saw with `Button` and `Dialog`.
 - [Themes](themes.html) covers the theme in full, and checking its contrast.
 - The [dialog](../components/dialog.html) and [field](../components/field.html) pages show every option.

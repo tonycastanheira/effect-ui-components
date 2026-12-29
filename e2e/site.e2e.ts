@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, type Page, test } from "@playwright/test"
 import { readdirSync } from "node:fs"
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 
 // Every component's page, as the build wrote them.
 const componentPages = readdirSync("site/components").filter((file) => file.endsWith(".html")).sort()
@@ -21,7 +21,7 @@ const pages = [
 const open = async (page: Page, options: { readonly path: string; readonly theme: string; readonly dark: boolean }) => {
   // Only on the first page: later pages read what the visitor chose.
   await page.addInitScript((saved) => {
-    if (localStorage.getItem("fibre-site") === null) localStorage.setItem("fibre-site", JSON.stringify(saved))
+    if (localStorage.getItem("effect-ui-components-site") === null) localStorage.setItem("effect-ui-components-site", JSON.stringify(saved))
   }, {
     theme: options.theme,
     dark: options.dark
@@ -57,7 +57,7 @@ const scan = async (page: Page) => {
 // axe-core, the checker behind most accessibility tools, with real layout here,
 // so colour contrast is checked too.
 for (const { name, path } of pages) {
-  for (const theme of ["fibre", "effect"]) {
+  for (const theme of ["base", "effect"]) {
     for (const dark of [false, true]) {
       test(`${name} passes axe, ${theme} theme, ${dark ? "dark" : "light"}`, async ({ page }) => {
         // The icons page has 2,181 icons for axe to check, which takes it 15 seconds alone.
@@ -69,14 +69,14 @@ for (const { name, path } of pages) {
   }
 }
 
-// Each component's page, in the Fibre theme light and the Effect theme dark.
+// Each component's page, in the Base theme light and the Effect theme dark.
 for (const file of componentPages) {
   test(`components/${file} passes axe`, async ({ page }) => {
-    await open(page, { path: `components/${file}`, theme: "fibre", dark: false })
+    await open(page, { path: `components/${file}`, theme: "base", dark: false })
     // The page draws its demo first, then its docs: scan once they are there.
     await expect(page.locator("article[aria-busy=false]")).toBeVisible()
-    expect(await scan(page), "fibre, light").toEqual([])
-    await page.evaluate(() => localStorage.setItem("fibre-site", JSON.stringify({ theme: "effect", dark: true })))
+    expect(await scan(page), "base, light").toEqual([])
+    await page.evaluate(() => localStorage.setItem("effect-ui-components-site", JSON.stringify({ theme: "effect", dark: true })))
     await page.reload()
     await expect(page.locator("html")).toHaveClass(/dark/)
     await expect(page.locator("article[aria-busy=false]")).toBeVisible()
@@ -86,10 +86,10 @@ for (const file of componentPages) {
 
 for (const file of guidePages) {
   test(`guides/${file} passes axe`, async ({ page }) => {
-    await open(page, { path: `guides/${file}`, theme: "fibre", dark: false })
+    await open(page, { path: `guides/${file}`, theme: "base", dark: false })
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
-    expect(await scan(page), "fibre, light").toEqual([])
-    await page.evaluate(() => localStorage.setItem("fibre-site", JSON.stringify({ theme: "effect", dark: true })))
+    expect(await scan(page), "base, light").toEqual([])
+    await page.evaluate(() => localStorage.setItem("effect-ui-components-site", JSON.stringify({ theme: "effect", dark: true })))
     await page.reload()
     await expect(page.locator("html")).toHaveClass(/dark/)
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
@@ -98,12 +98,12 @@ for (const file of guidePages) {
 }
 
 test("the docs sidebar links to every docs page", async ({ page }) => {
-  await open(page, { path: "guides/index.html", theme: "fibre", dark: false })
+  await open(page, { path: "guides/index.html", theme: "base", dark: false })
   await expect(page.getByRole("navigation", { name: "Docs", exact: true }).getByRole("link")).toHaveCount(guidePages.length)
 })
 
 test("the docs search finds a section, opens it at that section, and passes axe while open", async ({ page }) => {
-  await open(page, { path: "guides/index.html", theme: "fibre", dark: false })
+  await open(page, { path: "guides/index.html", theme: "base", dark: false })
   await page.keyboard.press("ControlOrMeta+k")
   const search = page.getByRole("dialog", { name: "Search the docs" }).getByRole("combobox")
   await expect(search).toBeFocused()
@@ -134,17 +134,17 @@ test("the docs search says when nothing matches, and / opens it", async ({ page 
 })
 
 test("a link to a docs section opens at that section", async ({ page }) => {
-  await open(page, { path: "guides/tailwind.html#dark-mode", theme: "fibre", dark: false })
+  await open(page, { path: "guides/tailwind.html#dark-mode", theme: "base", dark: false })
   await expect(page.locator("#dark-mode")).toBeInViewport()
 })
 
 test("the overview links to every component's page", async ({ page }) => {
-  await open(page, { path: "components.html", theme: "fibre", dark: false })
+  await open(page, { path: "components.html", theme: "base", dark: false })
   await expect(page.locator('a[href*="components/"]')).toHaveCount(componentPages.length)
 })
 
 test("a component page links back and to its neighbours", async ({ page }) => {
-  await open(page, { path: "components.html", theme: "fibre", dark: false })
+  await open(page, { path: "components.html", theme: "base", dark: false })
   await page.getByRole("link", { name: /^Tree view/ }).click()
   await expect(page.getByRole("heading", { level: 1, name: "Tree view" })).toBeVisible()
   await expect(page.getByRole("navigation", { name: "Component pages" }).getByRole("link", { name: "Tree view" })).toHaveAttribute("aria-current", "page")
@@ -153,7 +153,7 @@ test("a component page links back and to its neighbours", async ({ page }) => {
 })
 
 test("a component page leads with the component, and folds its guidelines away", async ({ page }) => {
-  await open(page, { path: "components/button.html", theme: "fibre", dark: false })
+  await open(page, { path: "components/button.html", theme: "base", dark: false })
   const sections = ["Preview", "Playground", "Examples", "API reference", "Guidelines", "Related"]
   await expect(page.locator("article h2")).toHaveText(sections)
   await expect(page.getByRole("navigation", { name: "On this page" }).getByRole("link")).toHaveText(sections)
@@ -166,7 +166,7 @@ test("a component page leads with the component, and folds its guidelines away",
 })
 
 test("the playground redraws the component and its code as the controls change", async ({ page }) => {
-  await open(page, { path: "components/button.html", theme: "fibre", dark: false })
+  await open(page, { path: "components/button.html", theme: "base", dark: false })
   const preview = page.locator("#playground-button")
   const controls = page.getByRole("group", { name: "Controls" })
   await controls.getByLabel("Variant").selectOption("destructive")
@@ -179,7 +179,7 @@ test("the playground redraws the component and its code as the controls change",
 })
 
 test("the design page measures every theme's contrast", async ({ page }) => {
-  await open(page, { path: "design.html", theme: "fibre", dark: false })
+  await open(page, { path: "design.html", theme: "base", dark: false })
   const table = page.getByRole("table", { name: /Contrast of each pair/ })
   // A header row, then one row for each pair the themes are checked on.
   await expect(table.getByRole("row")).toHaveCount(1 + Theme.checks.length)
@@ -188,7 +188,7 @@ test("the design page measures every theme's contrast", async ({ page }) => {
 
 test("the icons page searches, moves by arrow key and shows the icon in focus", async ({ page }) => {
   test.slow()
-  await open(page, { path: "icons.html", theme: "fibre", dark: false })
+  await open(page, { path: "icons.html", theme: "base", dark: false })
   const board = page.getByRole("listbox", { name: "Icons" })
   const options = board.getByRole("option")
   await expect(options).toHaveCount(2181)
@@ -214,7 +214,7 @@ test("the icons page searches, moves by arrow key and shows the icon in focus", 
 })
 
 test("the theme and colour scheme are remembered across pages", async ({ page }) => {
-  await open(page, { path: "index.html", theme: "fibre", dark: false })
+  await open(page, { path: "index.html", theme: "base", dark: false })
   await page.getByRole("button", { name: "Dark colour scheme" }).click()
   await page.getByRole("combobox", { name: "Theme" }).selectOption("effect")
   await page.getByRole("link", { name: "Components", exact: true }).first().click()
@@ -224,7 +224,7 @@ test("the theme and colour scheme are remembered across pages", async ({ page })
 })
 
 test("the resizable panels move with a mouse drag and with the arrow keys", async ({ page }) => {
-  await open(page, { path: "components/resizable-panels.html", theme: "fibre", dark: false })
+  await open(page, { path: "components/resizable-panels.html", theme: "base", dark: false })
   const handle = page.locator("#demo").getByRole("separator")
   await handle.scrollIntoViewIfNeeded()
   const before = Number(await handle.getAttribute("aria-valuenow"))
@@ -241,7 +241,7 @@ test("the resizable panels move with a mouse drag and with the arrow keys", asyn
 })
 
 test("the command palette runs a command and gives focus back", async ({ page }) => {
-  await open(page, { path: "components/command-palette.html", theme: "fibre", dark: false })
+  await open(page, { path: "components/command-palette.html", theme: "base", dark: false })
   const trigger = page.getByRole("button", { name: "Open the palette" })
   await trigger.click()
   const search = page.getByRole("dialog").locator("input")
@@ -253,7 +253,7 @@ test("the command palette runs a command and gives focus back", async ({ page })
 })
 
 test("the tree view moves with the arrow keys", async ({ page }) => {
-  await open(page, { path: "components/tree-view.html", theme: "fibre", dark: false })
+  await open(page, { path: "components/tree-view.html", theme: "base", dark: false })
   const tree = page.locator("#demo").getByRole("tree")
   const first = tree.getByRole("treeitem").first()
   await first.focus()
@@ -262,7 +262,7 @@ test("the tree view moves with the arrow keys", async ({ page }) => {
 })
 
 test("the agent demo answers, asks for approval and finishes", async ({ page }) => {
-  await open(page, { path: "index.html", theme: "fibre", dark: false })
+  await open(page, { path: "index.html", theme: "base", dark: false })
   await page.getByRole("button", { name: "Summarise the scrolling docs and email the team" }).click()
   await expect(page.getByRole("button", { name: /approve/i })).toBeVisible({ timeout: 15_000 })
   await page.getByRole("button", { name: /approve/i }).click()
@@ -270,7 +270,7 @@ test("the agent demo answers, asks for approval and finishes", async ({ page }) 
   await expect(page.getByText("4 of 4 done").first()).toBeAttached({ timeout: 15_000 })
 })
 
-// The kit's overlays, as Fibre draws them: each opens from its trigger,
+// The kit's overlays, as Effect UI Components draws them: each opens from its trigger,
 // shows on screen inside the window, and closes on Escape with focus back on
 // the trigger.
 for (const overlay of [
@@ -281,7 +281,7 @@ for (const overlay of [
   { page: "popover", trigger: "Notifications", role: "dialog" }
 ] as const) {
   test(`the ${overlay.page} opens, fits the window and closes on Escape`, async ({ page }) => {
-    await open(page, { path: `components/${overlay.page}.html`, theme: "fibre", dark: false })
+    await open(page, { path: `components/${overlay.page}.html`, theme: "base", dark: false })
     const trigger = page.locator("#demo").getByRole("button", { name: overlay.trigger })
     await trigger.click()
     // Modal, so it's the one the trigger opened, not a playground's in-place one.

@@ -5,8 +5,8 @@
   "title": "Time field",
   "description": "A text input for a time of day in the locale's clock, which it reads when you leave the field.",
   "registryDependencies": [
-    "@fibre/date-field",
-    "@fibre/utils"
+    "@effect-ui-components/date-field",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

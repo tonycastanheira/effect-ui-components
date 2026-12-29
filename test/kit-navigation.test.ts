@@ -1,4 +1,4 @@
-// Fibre's navigation over the kit: menu, context menu, menubar, navigation
+// Styled navigation over the kit: menu, context menu, menubar, navigation
 // menu, navigation links, breadcrumb, pagination, tabs, toolbar and stepper.
 // Each is mounted with Effect UI's test host and checked for its roles,
 // names, states and keys.

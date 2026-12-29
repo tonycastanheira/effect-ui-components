@@ -1,4 +1,4 @@
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { ToolCall, toolCallLabels } from "../../ui/tool-call.ts"
 import type { LabelFixture } from "./fixture.ts"
 

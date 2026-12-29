@@ -5,7 +5,7 @@
   "title": "Area Chart",
   "description": "Series as filled lines, side by side or stacked to a total, with a legend and the numbers in a table.",
   "registryDependencies": [
-    "@fibre/chart"
+    "@effect-ui-components/chart"
   ],
   "files": [
     {

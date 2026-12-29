@@ -5,7 +5,7 @@
   "title": "Skeleton",
   "description": "A pulsing placeholder in the shape of content that is still loading. It is hidden from screen readers, so the region that loads says it is busy.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

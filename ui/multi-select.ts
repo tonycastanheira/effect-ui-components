@@ -90,7 +90,7 @@ const More = Html.ref("MultiSelectMore", "button")
 
 // The kit names its input with a ref of its own, so focus goes back to it by
 // its id. Nothing to do where there is no document, as in a test host.
-const FocusInput = Command.make("fibre/FocusMultiSelectInput", { args: { id: Schema.String } }, ({ id }) =>
+const FocusInput = Command.make("effect-ui-components/FocusMultiSelectInput", { args: { id: Schema.String } }, ({ id }) =>
   Effect.sync(() => {
     if (typeof document !== "undefined") document.getElementById(id)?.focus()
   }))

@@ -44,7 +44,7 @@ ChatComposer(h, {
     "Sending and replies aren't announced by the composer. Put a `chat-announcer` on the page for that.",
     "When something the person was using goes away, such as an approval once answered, move focus back to the field with `chatComposerRef(key)`."
   ],
-  motion: "The field grows with its text, with no animation. The buttons change colour over 150ms and move down 1px while pressed. Fibre UI's stylesheet cuts every transition to almost nothing with `prefers-reduced-motion: reduce`.",
+  motion: "The field grows with its text, with no animation. The buttons change colour over 150ms and move down 1px while pressed. Effect UI Components' stylesheet cuts every transition to almost nothing with `prefers-reduced-motion: reduce`.",
   responsive: "It fills its container's width. The field grows to 192px tall, then scrolls. The buttons are 28px tall; on a phone, keep the composer at the bottom of the screen, above the keyboard.",
   aiNotes: [
     "Translate its text with its own options: `label`, `placeholder`, `sendLabel`, `stopLabel` and `attachLabel`. It has no other fixed words.",

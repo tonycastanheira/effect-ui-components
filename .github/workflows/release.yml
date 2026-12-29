@@ -50,8 +50,8 @@ jobs:
       # a failure further down.
       - name: Publish to npm
         run: |
-          if [ "$(npm view "fibre-ui@$VERSION" version 2> /dev/null)" = "$VERSION" ]; then
-            echo "fibre-ui@$VERSION is already on npm"
+          if [ "$(npm view "effect-ui-components@$VERSION" version 2> /dev/null)" = "$VERSION" ]; then
+            echo "effect-ui-components@$VERSION is already on npm"
           else
             npm publish --access public
           fi

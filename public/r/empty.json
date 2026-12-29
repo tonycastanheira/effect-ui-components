@@ -5,7 +5,7 @@
   "title": "Empty",
   "description": "What a list or page shows when there is nothing in it yet: a title, a sentence on why, and what to do next.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

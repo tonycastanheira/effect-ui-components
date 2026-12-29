@@ -5,7 +5,7 @@
   "title": "Relative time",
   "description": "A moment as words such as 3 days ago or em 2 horas, from Intl in any locale, in a time element with the full date on hover; it can move on every minute while on the page.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

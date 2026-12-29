@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { Command, UiSchema } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ChatMessage } from "#ui/chat-message"
 import { MessageList, messageListRef } from "#ui/message-list"
 

@@ -5,7 +5,7 @@
   "title": "Card",
   "description": "A box that groups a heading, content and actions. Its title is a heading, so screen-reader users can jump between cards.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

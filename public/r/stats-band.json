@@ -5,7 +5,7 @@
   "title": "Stats Band",
   "description": "Headline numbers in a row, as a description list so each is read with what it counts.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

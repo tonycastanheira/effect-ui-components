@@ -1,42 +1,42 @@
 ---
-description: Add Fibre UI's theme, its Tailwind tokens and its component registry to an Effect UI project.
+description: Add Effect UI Components' theme, its Tailwind tokens and its component registry to an Effect UI project.
 ---
 
 # Installation
 
-Fibre UI comes in two parts. The `fibre-ui` package holds the themes, `Run` and the Tailwind stylesheet. The components are not in the package: the shadcn CLI copies each one into your project as source, from Fibre UI's registry.
+Effect UI Components comes in two parts. The `effect-ui-components` package holds the themes, `Run` and the Tailwind stylesheet. The components are not in the package: the shadcn CLI copies each one into your project as source, from Effect UI Components' registry.
 
 ## What you need
 
-- **Effect**, as a peer dependency: `effect` `~4.2.1`. Effect UI is part of it, as `effect/ui`, `effect/ui/html` and `effect/ui/kit`. Effect UI's APIs are still marked unstable, so Fibre UI follows one minor of `effect` at a time.
+- **Effect**, as a peer dependency: `effect` `~4.2.1`. Effect UI is part of it, as `effect/ui`, `effect/ui/html` and `effect/ui/kit`. Effect UI's APIs are still marked unstable, so Effect UI Components follows one minor of `effect` at a time.
 - **Tailwind CSS 4**, an optional peer dependency. The components are styled with Tailwind classes, so you need it for them. A theme on its own, written with `Theme.toCss`, is plain CSS and works without it.
 - **TypeScript.** The components are `.ts` files.
 
 ```bash
-bun add effect@~4.2.1 fibre-ui tailwindcss
+bun add effect@~4.2.1 effect-ui-components tailwindcss
 ```
 
 ## The stylesheet
 
-Import Tailwind, then Fibre UI's tokens, then your themes:
+Import Tailwind, then Effect UI Components' tokens, then your themes:
 
 ```css app.css
 @import "tailwindcss";
-@import "fibre-ui/tailwind.css";
+@import "effect-ui-components/tailwind.css";
 @import "./themes.css";
 ```
 
-`fibre-ui/tailwind.css` names every colour role as a Tailwind colour, with the radii, the shadows, the motion and a `dark:` variant. It also sets a few defaults every component relies on, such as the focus outline in the ring colour and no motion for people who ask for reduced motion.
+`effect-ui-components/tailwind.css` names every colour role as a Tailwind colour, with the radii, the shadows, the motion and a `dark:` variant. It also sets a few defaults every component relies on, such as the focus outline in the ring colour and no motion for people who ask for reduced motion.
 
 `themes.css` holds the values, and `Theme.toCss` writes it. A short script is enough:
 
 ```ts scripts/themes.ts
 import { writeFileSync } from "node:fs"
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 
 writeFileSync(
   "themes.css",
-  [Theme.toCss({ theme: Theme.fibre, isDefault: true }), Theme.toCss({ theme: Theme.effect })].join("\n")
+  [Theme.toCss({ theme: Theme.base, isDefault: true }), Theme.toCss({ theme: Theme.effect })].join("\n")
 )
 ```
 
@@ -51,9 +51,9 @@ Run it again whenever a theme changes. If your themes add custom tokens, add the
 `Theme.toCss` writes one block for light and one for dark, keyed on two things on the root element:
 
 - `data-theme="<name>"` picks a theme, such as `<html data-theme="effect">`. The theme written with `isDefault: true` also applies when no `data-theme` is set.
-- the `dark` class turns on dark mode. Tailwind's `dark:` variant, from `fibre-ui/tailwind.css`, follows the same class.
+- the `dark` class turns on dark mode. Tailwind's `dark:` variant, from `effect-ui-components/tailwind.css`, follows the same class.
 
-Fibre UI doesn't follow the system setting by itself. To do that, set the class from the browser's preference:
+Effect UI Components doesn't follow the system setting by itself. To do that, set the class from the browser's preference:
 
 ```ts
 const dark = window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -62,7 +62,7 @@ document.documentElement.classList.toggle("dark", dark)
 
 ## The registry
 
-The shadcn CLI reads `components.json` at your project's root. Name Fibre UI's registry there, and tell the CLI where components and `cn` go:
+The shadcn CLI reads `components.json` at your project's root. Name Effect UI Components' registry there, and tell the CLI where components and `cn` go:
 
 ```json components.json
 {
@@ -70,7 +70,7 @@ The shadcn CLI reads `components.json` at your project's root. Name Fibre UI's r
   "tailwind": { "css": "app.css", "baseColor": "neutral" },
   "aliases": { "components": "#ui", "ui": "#ui", "lib": "#lib", "utils": "#lib/cn" },
   "registries": {
-    "@fibre": "https://tonycastanheira.github.io/fibre-ui/r/{name}.json"
+    "@effect-ui-components": "https://tonycastanheira.github.io/effect-ui-components/r/{name}.json"
   }
 }
 ```
@@ -80,19 +80,19 @@ This is the file the install check writes. `tailwind.css` names your stylesheet.
 Then add a component by name:
 
 ```bash
-bunx shadcn@latest add @fibre/dialog
+bunx shadcn@latest add @effect-ui-components/dialog
 ```
 
-The CLI writes `ui/dialog.ts`, and also the Fibre components it imports, here `ui/icon.ts` and `lib/cn.ts`. It installs the npm packages they import, such as `lucide` for icons and `tailwind-merge` for `cn`.
+The CLI writes `ui/dialog.ts`, and also the components it imports, here `ui/icon.ts` and `lib/cn.ts`. It installs the npm packages they import, such as `lucide` for icons and `tailwind-merge` for `cn`.
 
-A few components need more. The agent pieces, such as `tool-call` and `approval-request`, import `fibre-ui` for `Run`. `rich-text-editor` brings Tiptap, `pdf-viewer` brings `pdfjs-dist` and `video-player` brings `hls.js`. The CLI adds these for you.
+A few components need more. The agent pieces, such as `tool-call` and `approval-request`, import `effect-ui-components` for `Run`. `rich-text-editor` brings Tiptap, `pdf-viewer` brings `pdfjs-dist` and `video-player` brings `hls.js`. The CLI adds these for you.
 
 ### Staying on one release
 
 The address above will follow the latest release. To stay on one, name its tag instead, such as:
 
 ```text
-https://raw.githubusercontent.com/tonycastanheira/fibre-ui/v0.1.0/public/r/{name}.json
+https://raw.githubusercontent.com/tonycastanheira/effect-ui-components/v0.1.0/public/r/{name}.json
 ```
 
 A component then changes only when you move the tag. Either way, a component you have added is your code from then on: a new release changes nothing in your project until you add it again.

@@ -5,7 +5,7 @@
   "title": "Virtual keyboard",
   "description": "Keeps a bar or a panel clear of a phone's on-screen keyboard; it changes only the layout, so nothing is announced.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

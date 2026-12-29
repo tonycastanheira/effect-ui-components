@@ -5,7 +5,7 @@
   "title": "Toolbar",
   "description": "A labelled row of controls with one Tab stop: the arrow keys move along it, and toggles say whether they're pressed.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

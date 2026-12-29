@@ -1,10 +1,10 @@
-// Adds every Fibre UI component to a new, empty project the way a user would,
+// Adds every Effect UI Components component to a new, empty project the way a user would,
 // with the shadcn CLI, then type checks that project. It catches a registry
 // entry that misses a file or a dependency, an import that only resolves
 // inside this repository, and a component that needs something the registry
 // doesn't publish.
 //
-// The registry is served from `public/r/` on a local port, and the `fibre-ui`
+// The registry is served from `public/r/` on a local port, and the `effect-ui-components`
 // package is this checkout, packed, so nothing has to be published first.
 // npm packages still come from the network.
 import { execFileSync, spawn } from "node:child_process"
@@ -28,7 +28,7 @@ const manifest = JSON.parse(readFileSync("package.json", "utf8"))
 run("bun", ["run", "registry:build"])
 run("bun", ["run", "build"])
 
-const project = mkdtempSync(join(tmpdir(), "fibre-install-"))
+const project = mkdtempSync(join(tmpdir(), "effect-ui-components-install-"))
 console.log(`install-check: a new project in ${project}`)
 
 // This checkout as the tarball npm would get.
@@ -49,11 +49,11 @@ const server = Bun.serve({
 
 try {
   writeFileSync(join(project, "package.json"), JSON.stringify({
-    name: "fibre-install-check",
+    name: "effect-ui-components-install-check",
     private: true,
     type: "module",
     imports: { "#ui/*": "./ui/*.ts", "#lib/*": "./lib/*.ts" },
-    dependencies: { "fibre-ui": `file:./${tarball}` }
+    dependencies: { "effect-ui-components": `file:./${tarball}` }
   }, null, 2))
   writeFileSync(join(project, "tsconfig.json"), JSON.stringify({
     compilerOptions: {
@@ -77,7 +77,7 @@ try {
     tailwind: { css: "app.css", baseColor: "neutral" },
     aliases: { components: "#ui", ui: "#ui", lib: "#lib", utils: "#lib/cn" },
     registries: {
-      "@fibre": `http://localhost:${server.port}/r/{name}.json`
+      "@effect-ui-components": `http://localhost:${server.port}/r/{name}.json`
     }
   }, null, 2))
   mkdirSync(join(project, "ui"))
@@ -87,7 +87,7 @@ try {
   run("bun", ["add", `effect@${effect}`, "tailwindcss", `typescript@${typescript}`], { cwd: project })
 
   const names = JSON.parse(readFileSync("public/r/registry.json", "utf8")).items.map((item) => item.name).filter((name) => name !== "utils")
-  await runAsync("bunx", ["--bun", "shadcn@4.24.1", "add", ...names.map((name) => `@fibre/${name}`), "--yes", "--overwrite"], { cwd: project })
+  await runAsync("bunx", ["--bun", "shadcn@4.24.1", "add", ...names.map((name) => `@effect-ui-components/${name}`), "--yes", "--overwrite"], { cwd: project })
 
   const missing = names.filter((name) => !readdirSync(join(project, "ui")).includes(`${name}.ts`))
   if (missing.length > 0) throw new Error(`Not installed: ${missing.join(", ")}`)

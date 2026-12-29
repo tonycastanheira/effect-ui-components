@@ -1,10 +1,10 @@
-// The design page: what Fibre UI's look stands for, and its tokens, drawn from
+// The design page: what Effect UI Components' look stands for, and its tokens, drawn from
 // the live theme. The contrast table is measured from the themes themselves
 // with `Theme.audit`, so it can't drift from what ships.
 import { Effect, Layer, Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 import { Kbd } from "#ui/kbd"
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from "#ui/table"
 import { cn } from "#lib/cn"
@@ -34,7 +34,7 @@ const principles = [
   },
   {
     title: "Your theme, checked",
-    text: "Make a theme from Fibre's, change what differs, and check it with `Theme.audit` in a test, so a colour that breaks contrast fails the build."
+    text: "Make a theme from the base theme, change what differs, and check it with `Theme.audit` in a test, so a colour that breaks contrast fails the build."
   }
 ] as const
 
@@ -72,7 +72,7 @@ const ratioCell = <Msg>(h: Html.H<Msg>, check: ReturnType<typeof Theme.audit>[nu
     )
   )
 
-const audits = [Theme.fibre, Theme.effect].map((theme) => ({ theme, checks: Theme.audit(theme) }))
+const audits = [Theme.base, Theme.effect].map((theme) => ({ theme, checks: Theme.audit(theme) }))
 const find = (options: { readonly checks: ReturnType<typeof Theme.audit>; readonly mode: "light" | "dark"; readonly at: number }) =>
   options.checks.filter((check) => check.mode === options.mode)[options.at]
 
@@ -85,7 +85,7 @@ const Design = Html.component({
   update: {},
   view: (h) => {
     const section = "border-b px-5 py-16 sm:px-10 lg:py-20"
-    const shape = Theme.fibre.shape
+    const shape = Theme.base.shape
     return page(h, {
       page: "design",
       content: [
@@ -97,7 +97,7 @@ const Design = Html.component({
               "A touch of design, on purpose"
             ),
             h.p.class("m-0 mt-5 max-w-2xl text-lg text-pretty text-muted-foreground").children(
-              "The Effect UI kit gives behaviour and accessibility with no look at all. Fibre adds one, with a point of view: technical and " +
+              "The Effect UI kit gives behaviour and accessibility with no look at all. Effect UI Components adds one, with a point of view: technical and " +
                 "calm, made for apps and dashboards, and accessible by default. Every component is written in it, from the button up."
             )
           )
@@ -197,7 +197,7 @@ const Design = Html.component({
           Eyebrow(h).children("// 05"),
           h.h2.class(sectionTitle).attr("id", "shape").children("Shape and depth"),
           h.p.class("m-0 mt-4 max-w-2xl text-[15px] text-pretty text-muted-foreground").children(
-            `One radius, ${shape.radius} in Fibre's theme, and three worked out from it. One hairline colour for every border. ` +
+            `One radius, ${shape.radius} in the base theme, and three worked out from it. One hairline colour for every border. ` +
               "Two shadows: a faint one for raised controls, and a float for anything above the page."
           ),
           h.div.class("mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4").children(

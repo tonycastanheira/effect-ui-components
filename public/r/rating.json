@@ -8,9 +8,9 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/icon",
-    "@fibre/radio-group",
-    "@fibre/utils"
+    "@effect-ui-components/icon",
+    "@effect-ui-components/radio-group",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

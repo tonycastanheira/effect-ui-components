@@ -8,12 +8,12 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/course-outline",
-    "@fibre/drawer",
-    "@fibre/icon",
-    "@fibre/tutor-panel",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/course-outline",
+    "@effect-ui-components/drawer",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/tutor-panel",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

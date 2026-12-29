@@ -8,9 +8,9 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/agent-status",
-    "@fibre/icon",
-    "@fibre/utils"
+    "@effect-ui-components/agent-status",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

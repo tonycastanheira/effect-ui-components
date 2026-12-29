@@ -12,7 +12,7 @@ export default {
     { text: "Comments or messages between people, with names and times.", instead: "activity-feed" }
   ],
   usage: `
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ChatMessage } from "#ui/chat-message"
 import { Markdown } from "#ui/markdown"
 

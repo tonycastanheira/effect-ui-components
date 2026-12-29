@@ -5,7 +5,7 @@
   "title": "OTP field",
   "description": "A one-time code split into slots; typing moves to the next slot, a paste fills them all, and each slot says its place.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

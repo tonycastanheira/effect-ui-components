@@ -1,4 +1,4 @@
-// Fibre's styled parts over the kit's text and form controls: input, textarea,
+// Styled parts over the kit's text and form controls: input, textarea,
 // field, fieldset, form, number field, one-time code and file drop.
 import { Effect, Redacted, Schema } from "effect"
 import { UiSchema } from "effect/ui"
@@ -56,7 +56,7 @@ const Page = Html.component({
 }).make({
   init: () => ({
     name: "",
-    site: "fibre-ui.dev",
+    site: "effect-ui-components.dev",
     bio: "",
     email: "",
     tried: false,
@@ -224,7 +224,7 @@ describe("Input", () => {
   test("InputGroup holds an input, a hidden icon, an addon and a named action", () =>
     play((p) =>
       Effect.gen(function*() {
-        yield* p.expect(textbox("Website")).toHaveValue("fibre-ui.dev")
+        yield* p.expect(textbox("Website")).toHaveValue("effect-ui-components.dev")
         // The group's icon and addon, and the alerts switch's thumb.
         yield* p.expect(Locator.and(Locator.tag("span"), Locator.attr("aria-hidden", "true"))).toHaveCount(3)
         const clear = HtmlLocator.role("button", { name: "Clear the website" })

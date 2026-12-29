@@ -147,7 +147,7 @@ export const readApi = (folder: string): Readonly<Record<string, ReadonlyArray<A
     noEmit: true,
     skipLibCheck: true,
     baseUrl: join(folder, ".."),
-    paths: { "#ui/*": ["./ui/*"], "#lib/*": ["./lib/*"], "fibre-ui": ["./src/index.ts"] }
+    paths: { "#ui/*": ["./ui/*"], "#lib/*": ["./lib/*"], "effect-ui-components": ["./src/index.ts"] }
   })
   const checker = program.getTypeChecker()
   return Object.fromEntries(files.map((path) => {

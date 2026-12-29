@@ -5,7 +5,7 @@
   "title": "Slider",
   "description": "Picks a number, or a range, by dragging or with the arrow keys, Page Up, Page Down, Home and End.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

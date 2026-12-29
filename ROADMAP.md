@@ -1,6 +1,6 @@
 # Roadmap
 
-Fibre UI aims to be the centre of a design system for Effect UI: the theme and
+Effect UI Components aims to be the centre of a design system for Effect UI: the theme and
 tokens a team's own components grow from, and components for agent interfaces
 on top.
 
@@ -9,21 +9,21 @@ on top.
 - [x] A theme as a Schema: the colour of each role in light and dark, the shape, and custom tokens
 - [x] `Theme.make`: a theme from another, changing only what is given, checked as a whole
 - [x] `Theme.toCss`: a theme as CSS variables, picked with `data-theme` and the `dark` class
-- [x] Role names shared with shadcn, so a shadcn-style component takes a Fibre UI theme as it is
-- [x] Two starter themes, `effect` and `fibre`, with text contrast checked in a test
-- [x] `fibre-ui/tailwind.css`: every role as a Tailwind colour, the radii, shadows and `dark:`; checked with Tailwind's own compiler
+- [x] Role names shared with shadcn, so a shadcn-style component takes an Effect UI Components theme as it is
+- [x] Two starter themes, `effect` and `base`, with text contrast checked in a test
+- [x] `effect-ui-components/tailwind.css`: every role as a Tailwind colour, the radii, shadows and `dark:`; checked with Tailwind's own compiler
 - [x] `Theme.toTailwindCss`: custom tokens as Tailwind colours
 - [x] Roles for an agent's state: `agentWorking`, `agentWaiting`, `agentDone` and `agentFailed`, each with a `…Wash`; readable as text on the background and on the wash
 - [x] Density (`spacing`, the unit Tailwind sizes everything from, with `Theme.density`) and motion (`durationFast`, `durationSlow`, `easing`)
 
 ## 1b. Components
 
-Fibre UI publishes every component itself, as a shadcn registry
-(`@fibre/<name>`): its own styled version of each Effect UI kit component, and
+Effect UI Components publishes every component itself, as a shadcn registry
+(`@effect-ui-components/<name>`): its own styled version of each Effect UI kit component, and
 the blocks built from them. It depends on nothing but Effect, Tailwind CSS and
 `tailwind-merge`.
 
-- [ ] Fibre's own version of all 63 Effect UI kit components, written on `effect/ui/kit` in Fibre's design, with `@fibre/utils` for `cn`; no dependency on effectcn
+- [ ] Styled versions of all 63 Effect UI kit components, written on `effect/ui/kit` in our design, with `@effect-ui-components/utils` for `cn`; no dependency on effectcn
 
 - [x] The registry: `public/r/`, built from `ui/` by `bun run registry:build`, with each item's dependencies worked out from its imports
 - [x] `agent-status`, `copy-button`, `code-block`
@@ -37,7 +37,7 @@ the blocks built from them. It depends on nothing but Effect, Tailwind CSS and
 
 ## 1c. The catalogue: 200+ components
 
-Fibre UI is a design system for whole products, not a chat kit. The target is
+Effect UI Components is a design system for whole products, not a chat kit. The target is
 over 200 components, counting the 63 kit components: everything below. Ticked ones are built.
 
 **Forms and input**

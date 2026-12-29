@@ -4,7 +4,7 @@ description: A theme is a Schema value. Make one from a starter theme, check it,
 
 # Themes
 
-A Fibre UI theme holds the colour of every role in light and dark, the shape (fonts, radius, spacing and motion), and any tokens your product adds. It is a value of the `Theme` Schema, so a theme that is wrong fails when it is made, not as a colour that quietly doesn't show.
+An Effect UI Components theme holds the colour of every role in light and dark, the shape (fonts, radius, spacing and motion), and any tokens your product adds. It is a value of the `Theme` Schema, so a theme that is wrong fails when it is made, not as a colour that quietly doesn't show.
 
 ## Make a theme
 
@@ -13,17 +13,17 @@ Start from the theme that is closest and give only what differs. `Theme.make` ta
 | Option | What it is |
 | --- | --- |
 | `name` | What `data-theme` on the page selects. Lower case, digits and hyphens, starting with a letter |
-| `from` | The theme to start from, such as `Theme.fibre` |
+| `from` | The theme to start from, such as `Theme.base` |
 | `light`, `dark` | Roles to change in each colour scheme. The rest come from `from` |
 | `shape` | `fontSans`, `fontMono`, `radius`, `spacing`, `durationFast`, `durationSlow`, `easing` |
 | `custom` | Tokens of your own, each with a `light` and a `dark` value |
 
 ```ts
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 
 export const acme = Theme.make({
   name: "acme",
-  from: Theme.fibre,
+  from: Theme.base,
   light: { brand: "#7c3aed", ring: "#7c3aed" },
   dark: { brand: "#a78bfa", ring: "#a78bfa" },
   shape: { radius: "6px" },
@@ -47,7 +47,7 @@ A theme is made once, when the app starts or the CSS is built, so throwing is th
 
 ## The starter themes
 
-- `Theme.fibre` is Fibre UI's own: ink on a cool paper, with a deep teal brand. Radius `6px`.
+- `Theme.base` is Effect UI Components' default theme: ink on a cool paper, with a deep teal brand. Radius `6px`.
 - `Theme.effect` is plain black on white, the same colours as effectcn's default theme, for a project that wants a neutral start. Radius `8px`.
 
 Both name Inter and JetBrains Mono first and fall back to the system's fonts. Load the fonts yourself if you want them.
@@ -92,7 +92,7 @@ The [design page](../design.html) shows every role, in both starter themes.
 
 ```ts
 const css = [
-  Theme.toCss({ theme: Theme.fibre, isDefault: true }),
+  Theme.toCss({ theme: Theme.base, isDefault: true }),
   Theme.toCss({ theme: acme })
 ].join("\n")
 ```
@@ -117,7 +117,7 @@ An element inside the page can take another theme with its own `data-theme`. It 
 Put it in a test, so a colour change that breaks contrast fails the build:
 
 ```ts
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 import { expect, it } from "vitest"
 import { acme } from "./theme.ts"
 

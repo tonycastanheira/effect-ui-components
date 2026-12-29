@@ -10,7 +10,7 @@ type Item = {
 }
 
 describe("the registry", () => {
-  test("has an item for every Fibre UI component: run `bun run registry:build` after adding one", () => {
+  test("has an item for every Effect UI Components component: run `bun run registry:build` after adding one", () => {
     const index: { readonly items: ReadonlyArray<{ readonly name: string }> } = JSON.parse(
       readFileSync("public/r/registry.json", "utf8")
     )
@@ -26,10 +26,10 @@ describe("the registry", () => {
     const item: Item = JSON.parse(readFileSync(`public/r/${name}.json`, "utf8"))
     const source = readFileSync(`ui/${name}.ts`, "utf8")
     for (const [, file] of source.matchAll(/from "#ui\/([a-z-]+)"/g)) {
-      expect(item.registryDependencies).toContain(`@fibre/${file}`)
+      expect(item.registryDependencies).toContain(`@effect-ui-components/${file}`)
     }
-    if (source.includes('from "#lib/cn"')) expect(item.registryDependencies).toContain("@fibre/utils")
-    expect(item.registryDependencies.filter((each) => !each.startsWith("@fibre/"))).toEqual([])
+    if (source.includes('from "#lib/cn"')) expect(item.registryDependencies).toContain("@effect-ui-components/utils")
+    expect(item.registryDependencies.filter((each) => !each.startsWith("@effect-ui-components/"))).toEqual([])
   })
 
   test("utils is up to date with lib/cn.ts", () => {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "fibre",
-  "homepage": "https://tonycastanheira.github.io/fibre-ui/",
+  "name": "effect-ui-components",
+  "homepage": "https://tonycastanheira.github.io/effect-ui-components/",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
@@ -29,8 +29,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -46,7 +46,7 @@
       "title": "Activity Feed",
       "description": "What people have done, newest first, with times and an optional block such as the comment itself.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -62,13 +62,13 @@
       "title": "Activity Log",
       "description": "What a run has done as a timeline of tool calls and steps, each with a state icon; activityOf builds it from a Run.",
       "dependencies": [
-        "fibre-ui"
+        "effect-ui-components"
       ],
       "registryDependencies": [
-        "@fibre/agent-status",
-        "@fibre/timeline",
-        "@fibre/tool-call",
-        "@fibre/utils"
+        "@effect-ui-components/agent-status",
+        "@effect-ui-components/timeline",
+        "@effect-ui-components/tool-call",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -87,8 +87,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -107,8 +107,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -124,8 +124,8 @@
       "title": "Alert dialog",
       "description": "A dialog that asks before something can't be undone: focus starts on Cancel, and a press outside doesn't close it.",
       "registryDependencies": [
-        "@fibre/dialog",
-        "@fibre/utils"
+        "@effect-ui-components/dialog",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -141,7 +141,7 @@
       "title": "App Shell",
       "description": "An app's frame: a sidebar, a top bar and a scrolling page, with a skip link; the sidebar goes on top on a phone.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -157,14 +157,14 @@
       "title": "Approval Request",
       "description": "A run paused for the person: the agent's question, the tool's arguments, and buttons to approve or deny, answered with Run.answer.",
       "dependencies": [
-        "fibre-ui"
+        "effect-ui-components"
       ],
       "registryDependencies": [
-        "@fibre/agent-status",
-        "@fibre/button",
-        "@fibre/input",
-        "@fibre/tool-call",
-        "@fibre/utils"
+        "@effect-ui-components/agent-status",
+        "@effect-ui-components/button",
+        "@effect-ui-components/input",
+        "@effect-ui-components/tool-call",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -180,7 +180,7 @@
       "title": "Area Chart",
       "description": "Series as filled lines, side by side or stacked to a total, with a legend and the numbers in a table.",
       "registryDependencies": [
-        "@fibre/chart"
+        "@effect-ui-components/chart"
       ],
       "files": [
         {
@@ -199,13 +199,13 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/alert",
-        "@fibre/button",
-        "@fibre/date-picker",
-        "@fibre/dialog",
-        "@fibre/icon",
-        "@fibre/multi-select",
-        "@fibre/switch"
+        "@effect-ui-components/alert",
+        "@effect-ui-components/button",
+        "@effect-ui-components/date-picker",
+        "@effect-ui-components/dialog",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/multi-select",
+        "@effect-ui-components/switch"
       ],
       "files": [
         {
@@ -224,9 +224,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -245,9 +245,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -263,7 +263,7 @@
       "title": "Avatar",
       "description": "A person's picture, with their initials until it loads. The picture has the person's name as its text, and a status dot says its status.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -282,8 +282,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -302,9 +302,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -323,14 +323,14 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/badge",
-        "@fibre/banner",
-        "@fibre/button",
-        "@fibre/card",
-        "@fibre/icon",
-        "@fibre/meter",
-        "@fibre/table",
-        "@fibre/utils"
+        "@effect-ui-components/badge",
+        "@effect-ui-components/banner",
+        "@effect-ui-components/button",
+        "@effect-ui-components/card",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/meter",
+        "@effect-ui-components/table",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -349,15 +349,15 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/empty",
-        "@fibre/icon",
-        "@fibre/menu",
-        "@fibre/shimmer",
-        "@fibre/sortable-list",
-        "@fibre/toast",
-        "@fibre/toolbar",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/empty",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/menu",
+        "@effect-ui-components/shimmer",
+        "@effect-ui-components/sortable-list",
+        "@effect-ui-components/toast",
+        "@effect-ui-components/toolbar",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -376,8 +376,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -393,7 +393,7 @@
       "title": "Bullet Chart",
       "description": "A number against its target with ranges behind it, a meter whose value text names the target.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -409,8 +409,8 @@
       "title": "Button",
       "description": "Runs one action when pressed with a click, Enter or Space; a loading button stays focusable so screen readers keep their place.",
       "registryDependencies": [
-        "@fibre/spinner",
-        "@fibre/utils"
+        "@effect-ui-components/spinner",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -426,7 +426,7 @@
       "title": "Button group",
       "description": "Two or more buttons joined into one control, which screen readers hear as a named group.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -445,8 +445,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -462,7 +462,7 @@
       "title": "Calendar Heatmap",
       "description": "A run of days as squares shaded by count, like a contributions graph, with month totals in a table.",
       "registryDependencies": [
-        "@fibre/chart"
+        "@effect-ui-components/chart"
       ],
       "files": [
         {
@@ -478,7 +478,7 @@
       "title": "Card",
       "description": "A box that groups a heading, content and actions. Its title is a heading, so screen-reader users can jump between cards.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -497,8 +497,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -514,7 +514,7 @@
       "title": "Changelog",
       "description": "Releases down a timeline with dates, anchors, and changes tagged Added, Changed, Fixed or Removed.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -528,9 +528,9 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "A bar or line chart in SVG from the theme's chart colours, with a legend, shaped markers and the same numbers as a table; also ChartFigure, the frame every Fibre UI chart shares.",
+      "description": "A bar or line chart in SVG from the theme's chart colours, with a legend, shaped markers and the same numbers as a table; also ChartFigure, the frame every chart shares.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -563,10 +563,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/textarea",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/textarea",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -582,11 +582,11 @@
       "title": "Chat Message",
       "description": "One message: the person's in a brand wash, the agent's the width of the column, with a caret while it streams and a copy button once done.",
       "dependencies": [
-        "fibre-ui"
+        "effect-ui-components"
       ],
       "registryDependencies": [
-        "@fibre/copy-button",
-        "@fibre/utils"
+        "@effect-ui-components/copy-button",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -605,8 +605,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -625,9 +625,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/checkbox",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/checkbox",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -643,7 +643,7 @@
       "title": "Choice Cards",
       "description": "Radio buttons drawn as cards with a title, a description and a price or detail, on the kit's RadioGroup.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -659,8 +659,8 @@
       "title": "Code Block",
       "description": "A block of code with a title and a copy button, scrolling sideways or wrapping.",
       "registryDependencies": [
-        "@fibre/copy-button",
-        "@fibre/utils"
+        "@effect-ui-components/copy-button",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -679,8 +679,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -696,7 +696,7 @@
       "title": "Color Picker",
       "description": "Swatches named in words, picked with the arrow keys, and any other colour from the browser's own picker.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -715,9 +715,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -736,10 +736,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/dialog",
-        "@fibre/icon",
-        "@fibre/kbd",
-        "@fibre/utils"
+        "@effect-ui-components/dialog",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/kbd",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -758,8 +758,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -775,8 +775,8 @@
       "title": "Context menu",
       "description": "A menu that opens at the pointer on a right click or long press, and from the keyboard with Shift+F10.",
       "registryDependencies": [
-        "@fibre/menu",
-        "@fibre/utils"
+        "@effect-ui-components/menu",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -795,9 +795,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -816,11 +816,11 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/card",
-        "@fibre/icon",
-        "@fibre/progress",
-        "@fibre/relative-time",
-        "@fibre/utils"
+        "@effect-ui-components/card",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/progress",
+        "@effect-ui-components/relative-time",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -839,11 +839,11 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/accordion",
-        "@fibre/icon",
-        "@fibre/progress",
-        "@fibre/tooltip",
-        "@fibre/utils"
+        "@effect-ui-components/accordion",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/progress",
+        "@effect-ui-components/tooltip",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -862,12 +862,12 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/course-outline",
-        "@fibre/drawer",
-        "@fibre/icon",
-        "@fibre/tutor-panel",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/course-outline",
+        "@effect-ui-components/drawer",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/tutor-panel",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -883,7 +883,7 @@
       "title": "CTA Band",
       "description": "A closing call to action across the page, on the brand colour or a quiet card.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -902,20 +902,20 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/alert-dialog",
-        "@fibre/badge",
-        "@fibre/button",
-        "@fibre/checkbox",
-        "@fibre/empty",
-        "@fibre/icon",
-        "@fibre/menu",
-        "@fibre/pagination",
-        "@fibre/search-input",
-        "@fibre/select",
-        "@fibre/skeleton",
-        "@fibre/spinner",
-        "@fibre/table",
-        "@fibre/utils"
+        "@effect-ui-components/alert-dialog",
+        "@effect-ui-components/badge",
+        "@effect-ui-components/button",
+        "@effect-ui-components/checkbox",
+        "@effect-ui-components/empty",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/menu",
+        "@effect-ui-components/pagination",
+        "@effect-ui-components/search-input",
+        "@effect-ui-components/select",
+        "@effect-ui-components/skeleton",
+        "@effect-ui-components/spinner",
+        "@effect-ui-components/table",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -931,7 +931,7 @@
       "title": "Date field",
       "description": "A text input for a date in the locale's order, such as dd/mm/yyyy, which it reads when you leave the field.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -950,11 +950,11 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/calendar",
-        "@fibre/date-field",
-        "@fibre/icon",
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/calendar",
+        "@effect-ui-components/date-field",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -973,13 +973,13 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/calendar",
-        "@fibre/date-field",
-        "@fibre/icon",
-        "@fibre/popover",
-        "@fibre/range-calendar",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/calendar",
+        "@effect-ui-components/date-field",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/popover",
+        "@effect-ui-components/range-calendar",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -995,7 +995,7 @@
       "title": "Description List",
       "description": "Facts about one thing as a <dl>: each term beside its details on a wide screen, under it on a narrow one.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1014,8 +1014,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1031,7 +1031,7 @@
       "title": "Diff Viewer",
       "description": "Two versions of a text with added and removed lines marked by colour, symbol and words, and diffLines to work it out.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1047,7 +1047,7 @@
       "title": "Direction Provider",
       "description": "A region whose `dir` matches the kit's DirectionProvider, so right-to-left text and keys agree.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1063,8 +1063,8 @@
       "title": "Donut Chart",
       "description": "Parts of a whole as a ring or pie, the total in the middle, and a legend with each part's number and share.",
       "registryDependencies": [
-        "@fibre/chart",
-        "@fibre/utils"
+        "@effect-ui-components/chart",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1080,7 +1080,7 @@
       "title": "Drawer",
       "description": "A panel that slides in from an edge: it is a dialog to a screen reader, and Escape or a swipe closes it.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1096,7 +1096,7 @@
       "title": "Empty",
       "description": "What a list or page shows when there is nothing in it yet: a title, a sentence on why, and what to do next.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1112,7 +1112,7 @@
       "title": "Error Page",
       "description": "A 404 or 500 page: what happened in words, what to do next, and a reference for support.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1131,8 +1131,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1148,7 +1148,7 @@
       "title": "Feature Grid",
       "description": "What a product does, as a grid of cards with an icon, a title, a sentence and an optional link.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1164,7 +1164,7 @@
       "title": "Field",
       "description": "A control with its label, hint and error tied to it, so screen readers hear all three and the error is announced.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1180,7 +1180,7 @@
       "title": "Fieldset",
       "description": "Several fields under one legend that screen readers announce, and that can all be disabled at once.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1196,8 +1196,8 @@
       "title": "File drop",
       "description": "A zone to drop files on, with a button that opens the file picker, so it works without a mouse too.",
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1216,10 +1216,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/progress",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/progress",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1238,13 +1238,13 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/card",
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/sortable-list",
-        "@fibre/textarea",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/card",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/sortable-list",
+        "@effect-ui-components/textarea",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1260,7 +1260,7 @@
       "title": "Form",
       "description": "A form that moves focus to the first field with an error after a submit, so keyboard and screen reader users land on it.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1276,7 +1276,7 @@
       "title": "Funnel Chart",
       "description": "How many make it through each step, with the number and the conversion from the step before in words.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1292,7 +1292,7 @@
       "title": "Gauge",
       "description": "One number on a half-circle scale with named bands, a meter that says which band it is in.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1308,7 +1308,7 @@
       "title": "Heatmap",
       "description": "A grid of numbers shaded by size, built as a real table with each number shown.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1324,7 +1324,7 @@
       "title": "Hero",
       "description": "The top of a landing page: eyebrow, h1, a sentence, actions and an optional picture, centred or to one side.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1343,7 +1343,7 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1359,7 +1359,7 @@
       "title": "Inline Edit",
       "description": "Text that turns into a field when pressed: Enter or leaving saves, Escape cancels, with refs to keep focus in place.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1375,7 +1375,7 @@
       "title": "Input",
       "description": "A one-line text box named by its label, with room for an icon or a fixed part such as a protocol beside it.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1394,16 +1394,16 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/badge",
-        "@fibre/button",
-        "@fibre/file-drop",
-        "@fibre/icon",
-        "@fibre/multi-select",
-        "@fibre/select",
-        "@fibre/table",
-        "@fibre/tabs",
-        "@fibre/textarea",
-        "@fibre/utils"
+        "@effect-ui-components/badge",
+        "@effect-ui-components/button",
+        "@effect-ui-components/file-drop",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/multi-select",
+        "@effect-ui-components/select",
+        "@effect-ui-components/table",
+        "@effect-ui-components/tabs",
+        "@effect-ui-components/textarea",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1422,8 +1422,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1439,7 +1439,7 @@
       "title": "Kbd",
       "description": "A key on the keyboard, drawn as a key, for shortcuts in help text and menus.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1458,10 +1458,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/menu",
-        "@fibre/select",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/menu",
+        "@effect-ui-components/select",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1477,7 +1477,7 @@
       "title": "Leaderboard",
       "description": "A ranked list with ranks read out, each number written, and a bar against the top entry.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1493,7 +1493,7 @@
       "title": "Log Viewer",
       "description": "Log lines in a scrolling, focusable box: time, level in words, and the message; filter by level.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1509,7 +1509,7 @@
       "title": "Logo Cloud",
       "description": "Customers' logos in a row under a short line, each named for a screen reader.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1525,9 +1525,9 @@
       "title": "Markdown",
       "description": "A model's Markdown reply, rendered with Effect UI's parser: no raw HTML, safe links only, code blocks with a copy button, images as links, and [n] citations of its sources.",
       "registryDependencies": [
-        "@fibre/code-block",
-        "@fibre/sources",
-        "@fibre/utils"
+        "@effect-ui-components/code-block",
+        "@effect-ui-components/sources",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1543,9 +1543,9 @@
       "title": "Members List",
       "description": "A team's members with a role picker and remove button named for each person, and invited people marked.",
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/input",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/input",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1564,10 +1564,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1586,9 +1586,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/menu",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/menu",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1607,10 +1607,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/copy-button",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/copy-button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1629,9 +1629,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1647,7 +1647,7 @@
       "title": "Meter",
       "description": "A measure within a known range, such as storage used. Screen readers hear it as a meter with its label and value.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1663,10 +1663,10 @@
       "title": "Multi-select",
       "description": "Choose several people and groups from search results the app passes in: chips in a list named \"Selected\", results under headings, Backspace to reach the last chip, a pasted list of emails sent to the app, and each add and remove said once.",
       "registryDependencies": [
-        "@fibre/avatar",
-        "@fibre/badge",
-        "@fibre/combobox",
-        "@fibre/utils"
+        "@effect-ui-components/avatar",
+        "@effect-ui-components/badge",
+        "@effect-ui-components/combobox",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1682,7 +1682,7 @@
       "title": "Navigation links",
       "description": "A labelled list of links that marks the page you're on, so a screen reader says \\\"current page\\\".",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1701,9 +1701,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1719,9 +1719,9 @@
       "title": "Newsletter Form",
       "description": "An email field and a button that announce how it went: subscribed politely, a failure assertively.",
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/input",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/input",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1737,7 +1737,7 @@
       "title": "Notification Settings",
       "description": "Which notifications go where: a table of topics by channels with a named checkbox in each cell.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1756,8 +1756,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1773,10 +1773,10 @@
       "title": "Onboarding",
       "description": "A new workspace's first-run setup, one step at a time: the steps in a row or stacked on a phone, Back, Skip on optional steps, and Continue that waits until the step is done and says Finish at the end; focus moves to each step's heading, which says Step 2 of 4.",
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/form",
-        "@fibre/stepper",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/form",
+        "@effect-ui-components/stepper",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1792,7 +1792,7 @@
       "title": "OTP field",
       "description": "A one-time code split into slots; typing moves to the next slot, a paste fills them all, and each slot says its place.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1808,7 +1808,7 @@
       "title": "Page Header",
       "description": "The top of a page: breadcrumbs, the title, a description, facts such as a status, and the page's actions.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1827,8 +1827,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1847,9 +1847,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1869,10 +1869,10 @@
         "pdfjs-dist@6.5.438"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1891,9 +1891,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/agent-status",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/agent-status",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1909,8 +1909,8 @@
       "title": "Popover",
       "description": "A small panel next to its button: the button says it is open, Escape closes it, and focus goes back.",
       "registryDependencies": [
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1926,7 +1926,7 @@
       "title": "Positioning",
       "description": "The floating surface every popup shares, an arrow, and a positioner for popups the kit doesn't have, on the kit's Positioning.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1942,8 +1942,8 @@
       "title": "Preview card",
       "description": "A card that previews a link on hover or focus; the link still works as a link, so nothing is hidden behind it.",
       "registryDependencies": [
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1962,8 +1962,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1979,7 +1979,7 @@
       "title": "Progress",
       "description": "A bar for how far a task has got. Screen readers hear its label and value, and an unknown value reads as busy.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -1995,7 +1995,7 @@
       "title": "Progress Ring",
       "description": "Progress as a ring with the number inside, a named progressbar a screen reader can read.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2014,12 +2014,12 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/progress",
-        "@fibre/progress-ring",
-        "@fibre/quiz-question",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/progress",
+        "@effect-ui-components/progress-ring",
+        "@effect-ui-components/quiz-question",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2038,16 +2038,16 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/checkbox",
-        "@fibre/checkbox-group",
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/radio-group",
-        "@fibre/segmented-control",
-        "@fibre/sortable-list",
-        "@fibre/textarea",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/checkbox",
+        "@effect-ui-components/checkbox-group",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/radio-group",
+        "@effect-ui-components/segmented-control",
+        "@effect-ui-components/sortable-list",
+        "@effect-ui-components/textarea",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2063,8 +2063,8 @@
       "title": "Radar Chart",
       "description": "Several scores on axes round a centre, to compare profiles, with a shape per series.",
       "registryDependencies": [
-        "@fibre/chart",
-        "@fibre/utils"
+        "@effect-ui-components/chart",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2080,7 +2080,7 @@
       "title": "Radio group",
       "description": "One choice from a short list; it is one Tab stop, and the arrow keys move and pick.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2096,8 +2096,8 @@
       "title": "Range calendar",
       "description": "A calendar that picks a first and a last day; it moves by keyboard like a calendar and shows the range as you go.",
       "registryDependencies": [
-        "@fibre/calendar",
-        "@fibre/utils"
+        "@effect-ui-components/calendar",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2116,9 +2116,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/radio-group",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/radio-group",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2134,13 +2134,13 @@
       "title": "Reasoning",
       "description": "The agent's reasoning folded away: a line that says it is thinking or has thought, opening to the text.",
       "dependencies": [
-        "fibre-ui",
+        "effect-ui-components",
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/agent-status",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/agent-status",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2156,7 +2156,7 @@
       "title": "Relative time",
       "description": "A moment as words such as 3 days ago or em 2 horas, from Intl in any locale, in a time element with the full date on hover; it can move on every minute while on the page.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2172,7 +2172,7 @@
       "title": "Resizable Panels",
       "description": "Two panels with a bar between them to drag, or to move with the arrow keys, which says its value to a screen reader.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2191,14 +2191,14 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/badge",
-        "@fibre/button",
-        "@fibre/chat-announcer",
-        "@fibre/icon",
-        "@fibre/menu",
-        "@fibre/relative-time",
-        "@fibre/tooltip",
-        "@fibre/utils"
+        "@effect-ui-components/badge",
+        "@effect-ui-components/button",
+        "@effect-ui-components/chat-announcer",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/menu",
+        "@effect-ui-components/relative-time",
+        "@effect-ui-components/tooltip",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2221,11 +2221,11 @@
         "@tiptap/extensions@^3.35.2"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/toolbar",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/toolbar",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2241,13 +2241,13 @@
       "title": "Run Notice",
       "description": "A row in the conversation for a run that failed or stopped, with a retry button for an error, and noticeOf(run) to pick it.",
       "dependencies": [
-        "fibre-ui",
+        "effect-ui-components",
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2263,7 +2263,7 @@
       "title": "Scatter Chart",
       "description": "Points on two axes, a colour and shape per group, every point a row in the data table.",
       "registryDependencies": [
-        "@fibre/chart"
+        "@effect-ui-components/chart"
       ],
       "files": [
         {
@@ -2279,7 +2279,7 @@
       "title": "Scroll area",
       "description": "A box that scrolls its content with a slim scrollbar. Once its content overflows it takes focus, so the arrow and page keys scroll it.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2298,10 +2298,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/kbd",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/kbd",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2317,7 +2317,7 @@
       "title": "Segmented Control",
       "description": "A row of options where exactly one is on, such as a view switcher, on the kit's RadioGroup.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2336,9 +2336,9 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2354,7 +2354,7 @@
       "title": "Separator",
       "description": "A thin rule between groups of content. Screen readers hear it as a separator, with its orientation.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2370,7 +2370,7 @@
       "title": "Settings Section",
       "description": "One part of a settings page: heading and sentence beside the fields, its own footer, and a danger variant.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2386,7 +2386,7 @@
       "title": "Shimmer",
       "description": "Text with a light passing over it, such as Thinking… before a reply's first word. Plain muted text with reduced motion.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2402,8 +2402,8 @@
       "title": "Shortcut List",
       "description": "Keyboard shortcuts in titled groups: Mod shows as ⌘ on a Mac and Ctrl elsewhere, and screen readers hear key names.",
       "registryDependencies": [
-        "@fibre/kbd",
-        "@fibre/utils"
+        "@effect-ui-components/kbd",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2422,8 +2422,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2439,10 +2439,10 @@
       "title": "Sign-in Form",
       "description": "Email and password with the autocomplete password managers need, other providers, and a failure that doesn't say which field.",
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/input",
-        "@fibre/password-input",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/input",
+        "@effect-ui-components/password-input",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2458,7 +2458,7 @@
       "title": "Skeleton",
       "description": "A pulsing placeholder in the shape of content that is still loading. It is hidden from screen readers, so the region that loads says it is busy.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2474,7 +2474,7 @@
       "title": "Slider",
       "description": "Picks a number, or a range, by dragging or with the arrow keys, Page Up, Page Down, Home and End.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2493,8 +2493,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2513,10 +2513,10 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/preview-card",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/preview-card",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2532,7 +2532,7 @@
       "title": "Sparkline",
       "description": "A tiny line or bar chart beside a number, named with a summary of the series in words.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2548,7 +2548,7 @@
       "title": "Spinner",
       "description": "A turning ring that says something is loading. It is a status with a name, or hidden when the text beside it already says so.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2564,8 +2564,8 @@
       "title": "Stacked Bar Chart",
       "description": "Bars split into parts, to 100% or by value, with a tooltip per part by hover or keyboard and the numbers in a table.",
       "registryDependencies": [
-        "@fibre/chart",
-        "@fibre/utils"
+        "@effect-ui-components/chart",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2584,8 +2584,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2601,7 +2601,7 @@
       "title": "Stats Band",
       "description": "Headline numbers in a row, as a description list so each is read with what it counts.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2617,7 +2617,7 @@
       "title": "Status Dot",
       "description": "A coloured dot that always has its word, such as Online or Deploying, with an optional pulse.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2636,8 +2636,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2653,7 +2653,7 @@
       "title": "Suggestions",
       "description": "Prompts to start from or follow a reply with, as a row of buttons that hand their prompt to the app.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2669,7 +2669,7 @@
       "title": "Swipe",
       "description": "Rows that a finger or mouse drags away to dismiss. Each row also has buttons, so keyboard and screen-reader users get the same actions.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2685,7 +2685,7 @@
       "title": "Switch",
       "description": "A setting that is on or off and takes effect at once; screen readers hear it as a switch.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2704,8 +2704,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2721,7 +2721,7 @@
       "title": "Table of Contents",
       "description": "On this page: links to a page's headings, the one being read marked as the current location.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2737,7 +2737,7 @@
       "title": "Tabs",
       "description": "Panels of content behind a row of tabs: one Tab stop, the arrow keys move between tabs, and each panel is named by its tab.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2756,8 +2756,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2773,7 +2773,7 @@
       "title": "Team Grid",
       "description": "The people behind a product, each headed by their name, with links that say whose they are.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2789,7 +2789,7 @@
       "title": "Testimonials",
       "description": "Quotes as figures with a blockquote and a caption naming who said them, in columns.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2805,7 +2805,7 @@
       "title": "Textarea",
       "description": "A text box for a few lines, whose label and hint are read out when it takes focus.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2821,8 +2821,8 @@
       "title": "Time field",
       "description": "A text input for a time of day in the locale's clock, which it reads when you leave the field.",
       "registryDependencies": [
-        "@fibre/date-field",
-        "@fibre/utils"
+        "@effect-ui-components/date-field",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2838,7 +2838,7 @@
       "title": "Timeline",
       "description": "Events in order along a line. It is an ordered list, so screen readers count the entries, and each time is machine-readable.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2857,8 +2857,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2874,7 +2874,7 @@
       "title": "Toggle",
       "description": "A button that stays pressed or not, such as Bold, and tells screen readers which.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2890,8 +2890,8 @@
       "title": "Toggle group",
       "description": "A row of toggles that share one value; it is one Tab stop, and the arrow keys move between them.",
       "registryDependencies": [
-        "@fibre/toggle",
-        "@fibre/utils"
+        "@effect-ui-components/toggle",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2907,13 +2907,13 @@
       "title": "Tool Call",
       "description": "One tool call as a native disclosure: its name and state, opening to the arguments and the result.",
       "dependencies": [
-        "fibre-ui",
+        "effect-ui-components",
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/agent-status",
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/agent-status",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2929,7 +2929,7 @@
       "title": "Toolbar",
       "description": "A labelled row of controls with one Tab stop: the arrow keys move along it, and toggles say whether they're pressed.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2945,8 +2945,8 @@
       "title": "Tooltip",
       "description": "A short label that shows on hover or keyboard focus, read out as the control's description; Escape hides it.",
       "registryDependencies": [
-        "@fibre/positioning",
-        "@fibre/utils"
+        "@effect-ui-components/positioning",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2965,8 +2965,8 @@
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/icon",
-        "@fibre/utils"
+        "@effect-ui-components/icon",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -2982,21 +2982,21 @@
       "title": "Tutor panel",
       "description": "A chat with a course's tutor in one panel, a landmark named by its title: starter questions, answers streamed with citations that preview their passage, Stop while it answers, and a finished answer said once; resizable beside the content on a wide screen, a drawer from the bottom on a narrow one.",
       "dependencies": [
-        "fibre-ui",
+        "effect-ui-components",
         "lucide"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/chat-announcer",
-        "@fibre/chat-composer",
-        "@fibre/chat-message",
-        "@fibre/drawer",
-        "@fibre/empty",
-        "@fibre/icon",
-        "@fibre/message-list",
-        "@fibre/sources",
-        "@fibre/suggestions",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/chat-announcer",
+        "@effect-ui-components/chat-composer",
+        "@effect-ui-components/chat-message",
+        "@effect-ui-components/drawer",
+        "@effect-ui-components/empty",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/message-list",
+        "@effect-ui-components/sources",
+        "@effect-ui-components/suggestions",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -3012,7 +3012,7 @@
       "title": "User Card",
       "description": "A person at a glance: picture or initials, name, role, status, facts and actions.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -3026,21 +3026,21 @@
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",
-      "description": "An MP4 or HLS video with Fibre's own controls, captions, playback speed and a transcript that follows and seeks, which tells the app how much was actually watched; hls.js loads only where the browser can't play HLS itself.",
+      "description": "An MP4 or HLS video with styled controls, captions, playback speed and a transcript that follows and seeks, which tells the app how much was actually watched; hls.js loads only where the browser can't play HLS itself.",
       "dependencies": [
         "lucide",
         "hls.js@^1.7.5"
       ],
       "registryDependencies": [
-        "@fibre/button",
-        "@fibre/icon",
-        "@fibre/input",
-        "@fibre/menu",
-        "@fibre/scroll-area",
-        "@fibre/slider",
-        "@fibre/spinner",
-        "@fibre/tooltip",
-        "@fibre/utils"
+        "@effect-ui-components/button",
+        "@effect-ui-components/icon",
+        "@effect-ui-components/input",
+        "@effect-ui-components/menu",
+        "@effect-ui-components/scroll-area",
+        "@effect-ui-components/slider",
+        "@effect-ui-components/spinner",
+        "@effect-ui-components/tooltip",
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -3056,7 +3056,7 @@
       "title": "Virtual grid",
       "description": "A table of any size that draws only the rows and columns in view. Cells tell screen readers their row and column, and the box scrolls from the keyboard.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -3072,7 +3072,7 @@
       "title": "Virtual keyboard",
       "description": "Keeps a bar or a panel clear of a phone's on-screen keyboard; it changes only the layout, so nothing is announced.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {
@@ -3088,7 +3088,7 @@
       "title": "Virtual list",
       "description": "A list of any length that draws only the rows in view. Each row tells screen readers its place in the whole list, and the box scrolls from the keyboard.",
       "registryDependencies": [
-        "@fibre/utils"
+        "@effect-ui-components/utils"
       ],
       "files": [
         {

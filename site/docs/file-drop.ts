@@ -43,7 +43,7 @@ FileDrop(h, {
     "While files are dragged over it, the zone's dashed border turns solid and brand coloured, and its background takes the brand wash. That's a visual cue for pointer users only.",
     "With `disabled`, the trigger is disabled and loses its underline, and the zone turns grey with a fainter border and a not-allowed cursor, its text still readable; drops are ignored."
   ],
-  motion: "The zone's border and background fade to the brand colours over 150ms as files are dragged over it, and the trigger's underline darkens over 150ms on hover. With `prefers-reduced-motion: reduce`, Fibre UI's stylesheet makes every change instant.",
+  motion: "The zone's border and background fade to the brand colours over 150ms as files are dragged over it, and the trigger's underline darkens over 150ms on hover. With `prefers-reduced-motion: reduce`, Effect UI Components' stylesheet makes every change instant.",
   responsive: "The zone fills its container's width and centres its text, which wraps on a narrow screen. Phones and tablets have no drag from a desktop, so the trigger is how people add files there. `FileDropTrigger` looks as tall as its line of text, with a 24px hit area; on touch screens prefer `FileDropButton`, which has a button's height and takes dropped files too.",
   aiNotes: [
     "Handle both `Picked` and `Rejected`. `Rejected` gives a `reason`: `\"too-many-files\"`, `\"invalid-type\"` or `\"file-too-large\"`; turn it into a sentence people understand.",

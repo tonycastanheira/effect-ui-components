@@ -110,11 +110,11 @@ const Events = UiSchema.TaggedEnum({
 })
 
 // Reads the clock, so `TestClock` drives the throttle in tests.
-const Now = Command.make("fibre/ReviewBarNow", {}, () => Clock.currentTimeMillis.pipe(Effect.map((at) => Message.Clocked({ at }))))
+const Now = Command.make("effect-ui-components/ReviewBarNow", {}, () => Clock.currentTimeMillis.pipe(Effect.map((at) => Message.Clocked({ at }))))
 
 // Empties the live region a while after it spoke. `at` drops a clear that a
 // later announcement has made stale.
-const ClearLater = Command.make("fibre/ReviewBarClearLater", { args: { at: Schema.Number } }, ({ at }) =>
+const ClearLater = Command.make("effect-ui-components/ReviewBarClearLater", { args: { at: Schema.Number } }, ({ at }) =>
   Effect.sleep(announceFor).pipe(Effect.as(Message.Cleared({ at }))))
 
 // The bar keeps what is the component's business: whether its menu and

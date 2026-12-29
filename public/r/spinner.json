@@ -5,7 +5,7 @@
   "title": "Spinner",
   "description": "A turning ring that says something is loading. It is a status with a name, or hidden when the text beside it already says so.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

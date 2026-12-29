@@ -5,7 +5,7 @@
   "title": "Input",
   "description": "A one-line text box named by its label, with room for an icon or a fixed part such as a protocol beside it.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

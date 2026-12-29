@@ -1,5 +1,5 @@
 import type { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ChatMessage } from "#ui/chat-message"
 import { Markdown } from "#ui/markdown"
 

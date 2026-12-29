@@ -5,7 +5,7 @@
   "title": "Textarea",
   "description": "A text box for a few lines, whose label and hint are read out when it takes focus.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

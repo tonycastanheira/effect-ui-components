@@ -5,7 +5,7 @@
   "title": "Scatter Chart",
   "description": "Points on two axes, a colour and shape per group, every point a row in the data table.",
   "registryDependencies": [
-    "@fibre/chart"
+    "@effect-ui-components/chart"
   ],
   "files": [
     {

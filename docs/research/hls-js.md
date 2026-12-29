@@ -1,4 +1,4 @@
-# Research: hls.js for Fibre's video player
+# Research: hls.js for the video player
 
 Status: research, nothing built. Question: should item 7 of the learning MVP
 work order, `video-player`, depend on hls.js to play HLS streams?
@@ -19,7 +19,7 @@ that does this.
 | --- | --- |
 | What | An HLS client in JavaScript, playing through Media Source Extensions into a plain `<video>`. It draws no UI. |
 | Version | 1.7.5 on npm |
-| Licence | Apache-2.0: compatible with Fibre's MIT licence and with a public registry item |
+| Licence | Apache-2.0: compatible with Effect UI Components' MIT licence and with a public registry item |
 | Size | Full build: 598 KB minified (179 KB gzip, per bundlephobia). Light build: 375 KB minified |
 | Entry points | `hls.js` (full) and `hls.js/light`, both ES modules |
 | Dependencies | None at runtime |
@@ -67,7 +67,7 @@ In the registry, `hls.js` is listed as an npm dependency of the
   other main browsers. It isn't enough for a product used on company laptops.
 - **Mux Player** (`@mux/mux-player`, MIT). It's a complete player web
   component, but it draws its own controls and theme. The work order asks for
-  Fibre's own controls, transcript and keyboard handling.
+  custom controls, transcript and keyboard handling.
 - **Serving MP4 instead of HLS.** Mux can serve static MP4 renditions. That
   would remove the dependency, but it loses adaptive quality on slow
   connections. It also needs a setting in Mux for each asset.

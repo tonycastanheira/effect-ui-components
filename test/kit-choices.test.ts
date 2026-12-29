@@ -1,4 +1,4 @@
-// Fibre's parts over the kit's choice and measure components: checkbox,
+// Styled parts over the kit's choice and measure components: checkbox,
 // checkbox group, radio group, switch, slider, rating, meter, progress and
 // the virtual keyboard's boxes.
 import { Effect, Schema } from "effect"

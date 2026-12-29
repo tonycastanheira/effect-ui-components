@@ -6,7 +6,7 @@ body:
     id: where
     attributes:
       label: Which component or module?
-      placeholder: "@fibre/chat-composer, Run.apply, Theme.toCss…"
+      placeholder: "@effect-ui-components/chat-composer, Run.apply, Theme.toCss…"
     validations:
       required: true
   - type: textarea
@@ -20,7 +20,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: "fibre-ui 0.1.0, effect 4.2.1, Chrome 140"
+      placeholder: "effect-ui-components 0.1.0, effect 4.2.1, Chrome 140"
   - type: dropdown
     id: access
     attributes:

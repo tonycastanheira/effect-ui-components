@@ -1,4 +1,4 @@
-// The title and description of each Fibre UI component in the registry.
+// The title and description of each Effect UI Components component in the registry.
 export const items = {
   "accordion": { title: "Accordion", description: "Stacked headings that each open a panel. Each heading is a button that says whether it is expanded; Tab moves between them and Enter or Space opens one." },
   "alert": { title: "Alert", description: "A callout in the flow of the page. It is plain text to a screen reader, so add role=\\\"alert\\\" only when it appears in response to something." },
@@ -85,7 +85,7 @@ export const items = {
   "virtual-grid": { title: "Virtual grid", description: "A table of any size that draws only the rows and columns in view. Cells tell screen readers their row and column, and the box scrolls from the keyboard." },
   "virtual-keyboard": { title: "Virtual keyboard", description: "Keeps a bar or a panel clear of a phone's on-screen keyboard; it changes only the layout, so nothing is announced." },
   "rich-text-editor": { title: "Rich text editor", description: "Formatted text editing on Tiptap: headings, bold, italic, lists, quotes, code and links from a toolbar or the keyboard, named like a field, with HTML and JSON out. Use it ready-made, or build it from parts with tools of your own, Tiptap extensions and commands from outside." },
-  "video-player": { title: "Video player", description: "An MP4 or HLS video with Fibre's own controls, captions, playback speed and a transcript that follows and seeks, which tells the app how much was actually watched; hls.js loads only where the browser can't play HLS itself." },
+  "video-player": { title: "Video player", description: "An MP4 or HLS video with styled controls, captions, playback speed and a transcript that follows and seeks, which tells the app how much was actually watched; hls.js loads only where the browser can't play HLS itself." },
   "pdf-viewer": { title: "PDF viewer", description: "A PDF's pages, drawn by pdf.js as you scroll to them, with page, zoom, rotate, find and download tools and the document's contents. Use it ready-made, or build it from parts with tools of your own, and hear page changes. The text can be selected and read by a screen reader, and links work." },
   "virtual-list": { title: "Virtual list", description: "A list of any length that draws only the rows in view. Each row tells screen readers its place in the whole list, and the box scrolls from the keyboard." },
   "hero": { title: "Hero", description: "The top of a landing page: eyebrow, h1, a sentence, actions and an optional picture, centred or to one side." },
@@ -313,6 +313,6 @@ export const items = {
   "chart": {
     title: "Chart",
     description:
-      "A bar or line chart in SVG from the theme's chart colours, with a legend, shaped markers and the same numbers as a table; also ChartFigure, the frame every Fibre UI chart shares."
+      "A bar or line chart in SVG from the theme's chart colours, with a legend, shaped markers and the same numbers as a table; also ChartFigure, the frame every chart shares."
   }
 }

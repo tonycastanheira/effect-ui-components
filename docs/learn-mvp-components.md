@@ -1,4 +1,4 @@
-# Fibre components to build for the learning MVP
+# Components to build for the learning MVP
 
 Status: order list, nothing built yet. Written 11 Dec 2026.
 
@@ -20,7 +20,7 @@ with an AI tutor that answers learners' questions from those documents. The
 name and brand aren't decided yet; this document calls it **the product**.
 
 The product's server already exists, taken from another product of ours
-(Nightingale). The web app is new and is built entirely from Fibre UI
+(Nightingale). The web app is new and is built entirely from Effect UI Components
 components. That is why these components are needed: every screen of the new
 app is made of them.
 
@@ -91,7 +91,7 @@ component that a caller can't replace.
 
 ---
 
-## Part 2. How to build a Fibre component
+## Part 2. How to build an Effect UI Components component
 
 ### Set up
 
@@ -110,10 +110,10 @@ Read these before writing code, in this order:
    functions that take `h` (an HTML builder typed by the app's message type)
    and return a view. There is no React, no JSX and no virtual DOM library.
 3. `node_modules/effect/src/ui/kit`: the kit, Effect UI's unstyled parts
-   (`Dialog`, `Combobox`, `SortableList`, `RadioGroup`…). Fibre styles them.
+   (`Dialog`, `Combobox`, `SortableList`, `RadioGroup`…). Effect UI Components styles them.
    When the kit has a part for your job, build on it; never rebuild what it
    does.
-4. The Fibre components named under "Builds on" in your item, in `ui/`.
+4. The components named under "Builds on" in your item, in `ui/`.
 
 ### The two shapes of component
 
@@ -215,7 +215,7 @@ bun run install-check   # every component installed into a new project and type 
 ### Rules that apply to every item
 
 - **Never copy code from another library**, even an MIT one, even a few
-  lines. Write it from the kit, its docs and Fibre's existing components.
+  lines. Write it from the kit, its docs and existing components.
   Reading other libraries for ideas is fine.
 - **No new npm dependency** without asking first. Where an item needs one
   (only item 7, `hls.js`), write a short research note in `docs/research/`
@@ -275,7 +275,7 @@ Total: 3 L, 13 M and 8 S items, roughly 14–18 weeks for one person.
 A **block** is a whole section of a screen built from other components, with
 no new behaviour of its own (like the existing `pricing-table` or `app-shell`).
 
-### Already in Fibre: don't build these
+### Already built: don't build these
 
 `app-shell`, `sidebar`, `sign-in-form`, `file-drop`, `rich-text-editor`,
 `pdf-viewer`, `sortable-list`, `stepper`, `progress`, `progress-ring`,
@@ -298,7 +298,7 @@ keyboard, accessibility, its text (the English defaults to put in
 
 ### 0. Translatable text in every existing component
 
-**Why.** Fibre has 143 components. Only 16 let a caller replace their text
+**Why.** Effect UI Components has 143 components. Only 16 let a caller replace their text
 (`sign-in-form`, `members-list`, `sortable-list`, `pdf-viewer`,
 `rich-text-editor` and a few others). The other 127 render fixed English:
 "Send", "Copied", "Close", "Next page", "Previous page", "Searching…",
@@ -341,7 +341,7 @@ writes them.
 **Where it's used.** Behind the tutor (item 10). Not a visible component.
 
 **Why.** The tutor's answers stream from the server as **AG-UI events** (an
-open protocol for agent UIs). Fibre already turns those events into a `Run`
+open protocol for agent UIs). Effect UI Components already turns those events into a `Run`
 value that the chat components draw (`src/Run.ts`, `Run.apply`). The server
 makes them with Effect's own `effect/ai` (`node_modules/effect/src/ai/AgUi.ts`
 and `AgUiServer.ts`). Two gaps remain, both listed open in `ROADMAP.md` §3:
@@ -382,7 +382,7 @@ server has got with each.
 **What it does.** One row per source: its name, type, size, state and
 progress. The app updates the rows as the server reports.
 
-**Builds on.** The kit's `Progress`; Fibre's `progress`, `button`, `icon`
+**Builds on.** The kit's `Progress`; `progress`, `button`, `icon`
 (Lucide icons). Sits next to `file-drop`, which already handles picking
 files.
 
@@ -462,7 +462,7 @@ editor (admin writes the question). The same component, two modes.
 **What it does.** One multiple-choice question.
 
 **Builds on.** The kit's `RadioGroup` (one answer) and `CheckboxGroup`
-(several answers); Fibre's `radio-group`, `checkbox-group`, `input`,
+(several answers); `radio-group`, `checkbox-group`, `input`,
 `textarea`, `sortable-list` (to reorder options in edit mode), `button`.
 
 **API.**
@@ -568,7 +568,7 @@ complete the course.
 **What it does.** Walks through several `quiz-question`s and shows the
 result.
 
-**Builds on.** Item 3, Fibre's `progress`, `button`, `stat-card` or
+**Builds on.** Item 3, `progress`, `button`, `stat-card` or
 `progress-ring` for the score.
 
 **API.**
@@ -647,8 +647,8 @@ at a time is a list of blocks.
 edit, reorder and delete them, and run AI actions on single blocks. This is
 the largest item on the list.
 
-**Builds on.** The kit's `SortableList` (through Fibre's `sortable-list`),
-Fibre's `rich-text-editor`, `toolbar`, `menu`, `shimmer`, `button`, `toast`
+**Builds on.** The kit's `SortableList` (through `sortable-list`),
+`rich-text-editor`, `toolbar`, `menu`, `shimmer`, `button`, `toast`
 (for undo), items 3 and 6, `pdf-viewer`, item 7.
 
 **The key design rule.** The editor doesn't know the block types. The app
@@ -762,7 +762,7 @@ terms (front: a term; back: its meaning).
 through the deck. The admin's edit view is a simple list of front/back
 fields, also part of this item.
 
-**Builds on.** Fibre's `button`, `card`; the kit's `Swipe` for swiping
+**Builds on.** `button`, `card`; the kit's `Swipe` for swiping
 between cards on touch.
 
 **API.**
@@ -818,7 +818,7 @@ a video. Videos are hosted by Mux and served as **HLS** streams (a URL ending
 **What it does.** Plays the video with captions and a transcript beside it,
 and tells the app how much was watched, so a lesson can count as done.
 
-**Builds on.** A native `<video>` element; Fibre's `button`, `slider`,
+**Builds on.** A native `<video>` element; `button`, `slider`,
 `menu`, `tooltip`, `scroll-area`. **New dependency:** `hls.js`, for browsers
 that can't play HLS natively (every browser but Safari). Write the research
 note in `docs/research/hls-js.md` first and wait for a yes: licence (it is
@@ -859,7 +859,7 @@ export const VideoPlayerEvents = UiSchema.TaggedEnum({
 
 **Behaviour.**
 
-- Controls drawn by Fibre, not the browser's: play/pause, a seek `slider`
+- Styled controls, not the browser's: play/pause, a seek `slider`
   showing time (`1:24 / 6:10`), volume and mute, captions menu (Off + each
   track), playback speed (0.75×–2×), transcript toggle, fullscreen.
 - Transcript: a panel beside the video (below it under 640px wide), the
@@ -893,7 +893,7 @@ seeks; captions switch; `Failed` on a bad URL.
 ### 8. Citation preview in `sources`
 
 **Where it's used.** Wherever a citation appears: in lessons and in tutor
-answers. Fibre's `sources` component already draws citations (`Citation`,
+answers. The `sources` component already draws citations (`Citation`,
 a numbered marker) and a list of sources.
 
 **What it does.** Today a citation links to a URL. For the product, a source
@@ -936,7 +936,7 @@ and the course's overview page.
 **What it does.** Shows a course's sections and lessons, where the learner
 is, and what they've finished.
 
-**Builds on.** Fibre's `accordion` or `collapsible`, `progress`, `icon`,
+**Builds on.** `accordion` or `collapsible`, `progress`, `icon`,
 `drawer`.
 
 **API.**
@@ -999,9 +999,9 @@ questions about the lesson; the tutor answers from the course's documents
 with citations.
 
 **What it does.** A complete chat panel in one component, assembled from
-Fibre's existing chat parts.
+the existing chat parts.
 
-**Builds on.** Fibre's `message-list`, `chat-message`, `chat-composer`,
+**Builds on.** `message-list`, `chat-message`, `chat-composer`,
 `chat-announcer`, `sources` (with item 8), `suggestions`, `empty`,
 `resizable-panels`, `drawer`; the `Run` value from `src/Run.ts`; item 1.
 
@@ -1170,7 +1170,7 @@ every report. Listed in `ROADMAP.md` §1c ("data-table (with effect-table)").
 rows, where the **server** does the sorting, filtering and paging: the
 component shows the current page and asks for changes.
 
-**Builds on.** Fibre's `table`, `checkbox`, `pagination`, `search-input`,
+**Builds on.** `table`, `checkbox`, `pagination`, `search-input`,
 `menu`, `select`, `skeleton`, `empty`, `button`. Check the `effect-table`
 project (ask us for access) before designing the column API; reuse its
 column description if it fits.
@@ -1268,7 +1268,7 @@ number formats in the range text.
 **Where it's used.** Choosing people and groups when assigning a course (item
 17) or inviting people to groups (item 18). Listed in `ROADMAP.md` §1c.
 
-**Builds on.** The kit's `Combobox`, Fibre's `combobox`, `badge`, `avatar`.
+**Builds on.** The kit's `Combobox`, `combobox`, `badge`, `avatar`.
 
 **API.**
 
@@ -1383,7 +1383,7 @@ reasons; duplicates removed.
 **Where it's used.** Report filters ("Assigned between…"). Listed in
 `ROADMAP.md` §1c.
 
-**Builds on.** The kit's `RangeCalendar`, Fibre's `range-calendar`,
+**Builds on.** The kit's `RangeCalendar`, `range-calendar`,
 `popover`, `button`, `date-field`.
 
 **API.** Options: `value?: { start: Date; end: Date }`, `presets?:
@@ -1407,7 +1407,7 @@ screens.
 **Where it's used.** The reports page: completion per course or per group,
 split into Not started, In progress, Done. Listed in `ROADMAP.md` §1c.
 
-**Builds on.** Fibre's existing charts (`ui/chart.ts`, `ui/area-chart.ts`):
+**Builds on.** the existing charts (`ui/chart.ts`, `ui/area-chart.ts`):
 reuse their axes, legend, colours and the hidden table fallback.
 
 **API.** Options: `label`, `categories: ReadonlyArray<{ id, label }>` (the

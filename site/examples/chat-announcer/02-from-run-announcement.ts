@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { Button } from "#ui/button"
 import { ChatAnnouncer } from "#ui/chat-announcer"
 

@@ -8,5 +8,5 @@ export default {
   component: "copy-button",
   english,
   view: (h, labels: typeof english) =>
-    CopyButton(h, { key: "fixture", props: { text: "bun add fibre-ui", label: "Copiar", showLabel: true, ...labels } })
+    CopyButton(h, { key: "fixture", props: { text: "bun add effect-ui-components", label: "Copiar", showLabel: true, ...labels } })
 } satisfies LabelFixture

@@ -7,7 +7,7 @@ description: Build a dashboard page from the shell, the page header, stat cards,
 A dashboard is a frame, a heading, a row of numbers, a chart or two and a table. This page builds one for a training team, piece by piece. Each piece is a function you call in a `view`, and keeps its state in your model, if it has any.
 
 ```bash
-bunx shadcn@latest add @fibre/app-shell @fibre/sidebar @fibre/page-header @fibre/stat-card @fibre/chart @fibre/area-chart @fibre/donut-chart @fibre/data-table @fibre/sparkline
+bunx shadcn@latest add @effect-ui-components/app-shell @effect-ui-components/sidebar @effect-ui-components/page-header @effect-ui-components/stat-card @effect-ui-components/chart @effect-ui-components/area-chart @effect-ui-components/donut-chart @effect-ui-components/data-table @effect-ui-components/sparkline
 ```
 
 ## The frame
@@ -77,7 +77,7 @@ Each card is a group named by its `label`, so a screen reader hears what the num
 
 ## The charts
 
-Every Fibre chart is a figure with the same frame: a `title` and a one-sentence `summary` that name it, a legend, the drawing as one image to a screen reader, and "Show data", which opens the same numbers as a table. The table serves everyone who can't read the picture, so write the summary as the point the chart makes, not a description of it.
+Every chart is a figure with the same frame: a `title` and a one-sentence `summary` that name it, a legend, the drawing as one image to a screen reader, and "Show data", which opens the same numbers as a table. The table serves everyone who can't read the picture, so write the summary as the point the chart makes, not a description of it.
 
 `Chart` draws bars for amounts side by side, or lines for change over time:
 

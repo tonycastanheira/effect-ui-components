@@ -4,7 +4,7 @@ description: One value sets how tight or roomy the interface is, and three set h
 
 # Density and motion
 
-A theme's `shape` holds what doesn't change between light and dark: the fonts, the radius, the spacing, and the motion. This page covers the last two. Both are written out by `Theme.toCss` as CSS variables, and `fibre-ui/tailwind.css` points Tailwind's own settings at them, so the classes you already write follow the theme.
+A theme's `shape` holds what doesn't change between light and dark: the fonts, the radius, the spacing, and the motion. This page covers the last two. Both are written out by `Theme.toCss` as CSS variables, and `effect-ui-components/tailwind.css` points Tailwind's own settings at them, so the classes you already write follow the theme.
 
 ## Density
 
@@ -19,11 +19,11 @@ A theme's `shape` holds what doesn't change between light and dark: the fonts, t
 | `spacious` | `0.275rem` | Pages read more than worked in |
 
 ```ts
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 
 const dense = Theme.make({
   name: "dense",
-  from: Theme.fibre,
+  from: Theme.base,
   shape: { spacing: Theme.density.compact }
 })
 ```
@@ -40,7 +40,7 @@ Density is a theme value, so it changes with `data-theme`. To make one panel den
 
 ```ts
 const css = [
-  Theme.toCss({ theme: Theme.fibre, isDefault: true }),
+  Theme.toCss({ theme: Theme.base, isDefault: true }),
   Theme.toCss({ theme: dense })
 ].join("\n")
 ```
@@ -51,7 +51,7 @@ An element with `data-theme="dense"` then lays out at the compact unit. The colo
 
 Three values set how things move:
 
-| Shape | CSS variable | What it is for | `Theme.fibre` | `Theme.effect` |
+| Shape | CSS variable | What it is for | `Theme.base` | `Theme.effect` |
 | --- | --- | --- | --- | --- |
 | `durationFast` | `--duration-fast` | Hovers, presses and colour changes | `140ms` | `150ms` |
 | `durationSlow` | `--duration-slow` | Things that open, close and move: menus, dialogs, drawers | `260ms` | `300ms` |
@@ -62,7 +62,7 @@ A duration has to be a CSS time, such as `150ms` or `0.2s`. `Theme.make` throws 
 ```ts
 const calm = Theme.make({
   name: "calm",
-  from: Theme.fibre,
+  from: Theme.base,
   shape: { durationFast: "180ms", durationSlow: "320ms" }
 })
 ```
@@ -92,8 +92,8 @@ The variables work in plain CSS, too:
 
 ## Reduced motion
 
-For people who ask their system for reduced motion, `fibre-ui/tailwind.css` makes every animation and transition finish at once, runs a looping animation once and stops it, and turns smooth scrolling off. The rule uses `!important`, so a class with its own duration can't bring motion back.
+For people who ask their system for reduced motion, `effect-ui-components/tailwind.css` makes every animation and transition finish at once, runs a looping animation once and stops it, and turns smooth scrolling off. The rule uses `!important`, so a class with its own duration can't bring motion back.
 
 Your theme's durations don't change this: reduced motion wins over any theme. Where something should look different rather than only stop, such as a spinner that becomes a still ring, use Tailwind's `motion-safe:` and `motion-reduce:` variants on it. Each component page's guidelines say what it does with reduced motion.
 
-The [design page](../design.html) shows the densities and the motion values of the theme you pick, and [Accessibility](accessibility.html) covers what else Fibre checks.
+The [design page](../design.html) shows the densities and the motion values of the theme you pick, and [Accessibility](accessibility.html) covers what else Effect UI Components checks.

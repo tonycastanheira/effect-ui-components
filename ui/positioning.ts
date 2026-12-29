@@ -47,7 +47,7 @@ const popupSizes = {
 } as const
 
 /**
- * The surface every floating thing in Fibre shares: popovers, menus, list
+ * The surface every floating surface shares: popovers, menus, list
  * boxes, cards on hover. A card-coloured box with a hairline border, the
  * theme's float shadow and medium corners. It never grows past the space
  * the positioner measured (`--available-height`), and scrolls inside

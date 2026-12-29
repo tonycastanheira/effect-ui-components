@@ -5,7 +5,7 @@
   "title": "Scroll area",
   "description": "A box that scrolls its content with a slim scrollbar. Once its content overflows it takes focus, so the arrow and page keys scroll it.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

@@ -1,6 +1,6 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { cn } from "#lib/cn"
 import { CopyButton } from "#ui/copy-button"
 

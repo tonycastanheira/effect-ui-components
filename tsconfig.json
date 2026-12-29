@@ -21,7 +21,7 @@
       "effect/ui/html/MarkdownContent"
     ],
     "paths": {
-      "fibre-ui": [
+      "effect-ui-components": [
         "./src/index.ts"
       ]
     },

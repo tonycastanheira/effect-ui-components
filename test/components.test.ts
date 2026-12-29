@@ -37,7 +37,7 @@ const Page = Html.component({
       AgentStatus(h, { state: "waiting" }),
       AgentStatus(h, { state: "working", label: "Searching the web", variant: "plain", live: true }),
       CopyButton(h, { key: "link", props: { text: "https://example.com", label: "Copy link" } }),
-      CodeBlock(h, { key: "install", code: "bun add fibre-ui", title: "Terminal" })
+      CodeBlock(h, { key: "install", code: "bun add effect-ui-components", title: "Terminal" })
     )
 })
 
@@ -125,10 +125,10 @@ describe("CodeBlock", () => {
       Effect.gen(function*() {
         yield* p.expect(Locator.tag("figcaption")).toHaveText("Terminal")
         yield* p.expect(HtmlLocator.role("figure", { name: "Terminal" })).toHaveCount(1)
-        yield* p.expect(Locator.and(HtmlLocator.role("region", { name: "Terminal" }), Locator.attr("tabindex", "0"))).toHaveText("bun add fibre-ui")
+        yield* p.expect(Locator.and(HtmlLocator.role("region", { name: "Terminal" }), Locator.attr("tabindex", "0"))).toHaveText("bun add effect-ui-components")
         yield* p.expect(Locator.and(Locator.tag("pre"), Locator.attr("aria-label"))).toHaveCount(0)
         yield* p.click(button("Copy Terminal"))
-        expect(clipboard).toEqual(["bun add fibre-ui"])
+        expect(clipboard).toEqual(["bun add effect-ui-components"])
       })
     ))
 })

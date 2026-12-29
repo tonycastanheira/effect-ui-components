@@ -1,5 +1,5 @@
 // The date and time components: calendar, range calendar, date field, time
-// field and date picker, drawn with Fibre's parts over the kit.
+// field and date picker, drawn with styled parts over the kit.
 import { DateTime, Effect, Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

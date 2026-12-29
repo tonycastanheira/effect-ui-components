@@ -5,7 +5,7 @@
   "title": "Kbd",
   "description": "A key on the keyboard, drawn as a key, for shortcuts in help text and menus.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

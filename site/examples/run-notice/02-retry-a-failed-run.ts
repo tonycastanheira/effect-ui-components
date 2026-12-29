@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { noticeOf, RunNotice } from "#ui/run-notice"
 import { Shimmer } from "#ui/shimmer"
 

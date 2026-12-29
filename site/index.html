@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Fibre UI: the design system for Effect UI, with themes you own, agent blocks for AG-UI, and components you install as source." />
-    <title>Fibre UI: the design system for Effect UI</title>
+    <meta name="description" content="Effect UI Components: the design system for Effect UI, with themes you own, agent blocks for AG-UI, and components you install as source." />
+    <title>Effect UI Components: the design system for Effect UI</title>
     <script>
       // The theme and colour scheme, set before the first paint: the visitor's choice, or else the system's.
-      const saved = (() => { try { return JSON.parse(localStorage.getItem("fibre-site") ?? "null") } catch { return null } })()
-      document.documentElement.dataset.theme = saved?.theme === "effect" ? "effect" : "fibre"
+      const saved = (() => { try { return JSON.parse(localStorage.getItem("effect-ui-components-site") ?? "null") } catch { return null } })()
+      document.documentElement.dataset.theme = saved?.theme === "effect" ? "effect" : "base"
       document.documentElement.classList.toggle("dark", saved === null ? matchMedia("(prefers-color-scheme: dark)").matches : saved.dark === true)
     </script>
   </head>

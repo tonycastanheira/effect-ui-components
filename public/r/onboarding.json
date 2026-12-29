@@ -5,10 +5,10 @@
   "title": "Onboarding",
   "description": "A new workspace's first-run setup, one step at a time: the steps in a row or stacked on a phone, Back, Skip on optional steps, and Continue that waits until the step is done and says Finish at the end; focus moves to each step's heading, which says Step 2 of 4.",
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/form",
-    "@fibre/stepper",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/form",
+    "@effect-ui-components/stepper",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

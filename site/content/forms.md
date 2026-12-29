@@ -4,17 +4,17 @@ description: Build forms from fields, validate them in update, and show errors t
 
 # Building forms
 
-A form in Fibre UI is three things working together. The Effect UI kit's `Field` and `Form` tie each label, hint and error to its control and move focus to the first error. `Validation` from `effect/ui` works out each field's errors from what the person did. Fibre's parts give it the look. This page builds a form to add a learner, then looks at the sign-in and settings blocks.
+A form in Effect UI Components is three things working together. The Effect UI kit's `Field` and `Form` tie each label, hint and error to its control and move focus to the first error. `Validation` from `effect/ui` works out each field's errors from what the person did. Effect UI Components' parts give it the look. This page builds a form to add a learner, then looks at the sign-in and settings blocks.
 
 ```bash
-bunx shadcn@latest add @fibre/field @fibre/form @fibre/input @fibre/button
+bunx shadcn@latest add @effect-ui-components/field @effect-ui-components/form @effect-ui-components/input @effect-ui-components/button
 ```
 
 ## How the parts fit
 
-Fibre doesn't wrap the kit's `Field` and `Form`. You call the kit's component, which keeps the state and writes the ids and ARIA, and draw each part it hands your `view` with Fibre's function of the same name:
+Effect UI Components doesn't wrap the kit's `Field` and `Form`. You call the kit's component, which keeps the state and writes the ids and ARIA, and draw each part it hands your `view` with the styled function of the same name:
 
-| Fibre part | What it draws |
+| Styled part | What it draws |
 | --- | --- |
 | `FieldRoot` | The box around a field. `orientation: "horizontal"` puts the text at the start and a small control at the end, for a settings row |
 | `FieldLabel` | The visible name, a `<label>` pointing at the control. It turns the destructive colour while the field is invalid |

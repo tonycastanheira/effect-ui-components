@@ -204,7 +204,7 @@ const PlaybackArgs = {
 // is the fallback, where there are no Media Source Extensions for hls.js. It puts the player's state on
 // the element, and reports the element's events back as messages.
 const Playback = Mount.makeStream(
-  "fibre/VideoPlayback",
+  "effect-ui-components/VideoPlayback",
   { args: PlaybackArgs },
   (video: HTMLVideoElement, _initial, changes) => {
     const sources = changes.pipe(
@@ -324,7 +324,7 @@ const Playback = Mount.makeStream(
 // Keeps the current transcript line in view in its scrolling box, without
 // scrolling the page: only the box moves.
 const FollowLine = Mount.make(
-  "fibre/VideoTranscriptLine",
+  "effect-ui-components/VideoTranscriptLine",
   { args: { current: Schema.Number } },
   (list: HTMLElement, _initial, changes) =>
     Stream.runForEach(changes, ({ current }) =>
@@ -506,7 +506,7 @@ const keyMessage = (options: { readonly key: string; readonly ctrl: boolean; rea
 // listens on the frame itself, and takes the letters alone: the sliders keep
 // their arrows, Home, End and Page keys, and the menu buttons theirs.
 const KitKeys = Mount.makeStream(
-  "fibre/VideoKitKeys",
+  "effect-ui-components/VideoKitKeys",
   {},
   (frame: HTMLElement) =>
     Stream.callback<Message>((queue) =>
@@ -529,7 +529,7 @@ const KitKeys = Mount.makeStream(
 )
 
 /**
- * A video player with Fibre's own controls: play and pause, a seek slider
+ * A video player with styled controls: play and pause, a seek slider
  * with the time, volume and mute, a captions menu, playback speed, a
  * transcript beside the video that follows it and seeks, and full screen.
  *

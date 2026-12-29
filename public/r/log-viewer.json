@@ -5,7 +5,7 @@
   "title": "Log Viewer",
   "description": "Log lines in a scrolling, focusable box: time, level in words, and the message; filter by level.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

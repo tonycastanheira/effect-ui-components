@@ -5,7 +5,7 @@
   "title": "Calendar Heatmap",
   "description": "A run of days as squares shaded by count, like a contributions graph, with month totals in a table.",
   "registryDependencies": [
-    "@fibre/chart"
+    "@effect-ui-components/chart"
   ],
   "files": [
     {

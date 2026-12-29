@@ -41,7 +41,7 @@ const InputDemo = Html.component({
   model: Schema.Struct({ email: Schema.String, search: Schema.String, site: Schema.String }),
   message: InputMessage
 }).make({
-  init: () => ({ email: "", search: "", site: "fibre-ui.dev" }),
+  init: () => ({ email: "", search: "", site: "effect-ui-components.dev" }),
   update: {
     TypedEmail: ($, { value }) => $.evolve({ email: value }),
     TypedSearch: ($, { value }) => $.evolve({ search: value }),
@@ -142,7 +142,7 @@ const FieldDemo = Html.component({
               props: { value: model.username },
               onUpdate: ({ value }) => FieldMessage.TypedUsername({ value })
             }).attrs({ name: "username", autocomplete: "username", spellcheck: "false" }),
-            FieldDescription(h, field).children("Your profile lives at fibre-ui.dev/@", model.username),
+            FieldDescription(h, field).children("Your profile lives at effect-ui-components.dev/@", model.username),
             FieldError(h, field)?.children(error ?? "")
           )
       }),

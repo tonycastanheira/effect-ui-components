@@ -34,7 +34,7 @@ export interface Doc {
   readonly related: ReadonlyArray<string>
   /**
    * Descriptions for options the code doesn't document, by export then option,
-   * such as `{ TabsList: { variant: "…" } }`. Fibre UI's own components
+   * such as `{ TabsList: { variant: "…" } }`. Effect UI Components' own components
    * document their options in their source instead.
    */
   readonly options?: Readonly<Record<string, Readonly<Record<string, string>>>>

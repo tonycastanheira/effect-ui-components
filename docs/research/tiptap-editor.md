@@ -1,8 +1,8 @@
-# Research: Tiptap as Fibre's rich-text editor
+# Research: Tiptap as the rich-text editor
 
 Status: research, nothing built. Question: what is the Tiptap Editor
 (tiptap.dev/product/editor), and could it back a rich-text editor component
-in Fibre UI?
+in Effect UI Components?
 
 ## Short answer
 
@@ -16,8 +16,8 @@ All four are MIT and on the public npm registry, at 3.35.2.
 
 Tiptap has no UI of its own and runs in plain JavaScript. The Effect UI kit
 already has the hook to attach it: `Mount.makeStream`. The kit's own example
-for `Mount.makeStream` is a third-party editor attached to a node, and Fibre's
-`ui/pdf-viewer.ts` wraps pdf.js the same way. Fibre would draw the toolbar,
+for `Mount.makeStream` is a third-party editor attached to a node, and our
+`ui/pdf-viewer.ts` wraps pdf.js the same way. Effect UI Components would draw the toolbar,
 menus and states itself, with its own components.
 
 Leave out these parts, because they need a paid plan or are React-only:
@@ -81,14 +81,14 @@ Each part can be configured or turned off:
 ### Writing extensions
 
 `Extension.create`, `Node.create` and `Mark.create` each take a name and
-hooks. These hooks matter for Fibre:
+hooks. These hooks matter for Effect UI Components:
 - **Behaviour:** `addCommands`, `addKeyboardShortcuts`, `addInputRules`,
   `addPasteRules` and `addProseMirrorPlugins`.
 - **Rendering:** `parseHTML` and `renderHTML`.
 - **State:** `addAttributes`, `addOptions` and `addStorage`.
 
 Commands are typed by extending the `Commands` interface in `@tiptap/core`.
-Typed commands would let a Fibre toolbar stay fully typed.
+Typed commands would let our toolbar stay fully typed.
 
 ## Free and paid
 
@@ -105,7 +105,7 @@ The paid plans add real-time collaboration in Tiptap Cloud, comments, history,
 inline AI, import and export (DOCX, PDF, ODT, EPUB, Markdown), hosting in the
 US or EU, and webhook and REST APIs. SOC 2 Type II is Enterprise only.
 
-## How it would fit Fibre
+## How it would fit Effect UI Components
 
 - **Mount:** a `Mount.makeStream` creates the `Editor` on an empty element,
   which the view must never give children. It streams `update` and
@@ -119,21 +119,21 @@ US or EU, and webhook and REST APIs. SOC 2 Type II is Enterprise only.
 - **Controlled or not:** the model holds the last JSON and the active marks.
   Content doesn't flow back into the editor on each keystroke, because that
   would fight the cursor. Only an explicit "set content" message does.
-- **Toolbar:** Fibre's `Toolbar` with `Toggle`s, which already rove focus
+- **Toolbar:** our `Toolbar` with `Toggle`s, which already rove focus
   with the arrow keys. Each toggle shows `aria-pressed` from `isActive`, is
   disabled from `can()`, and keeps its Lucide icon (Bold, Italic, List,
-  Heading2…). A link popover uses Fibre's `Popover` and `Input`.
+  Heading2…). A link popover uses our `Popover` and `Input`.
 - **Bubble and floating menus:** Tiptap's menu extensions position elements
-  themselves. Fibre has its own positioning, so it would place them from the
+  themselves. Effect UI Components has its own positioning, so it would place them from the
   selection's coordinates rather than use those extensions.
 - **Registry:** the item depends on `@tiptap/core`, `@tiptap/pm` and
   `@tiptap/starter-kit`. `scripts/registry.mjs` would need those added to its
   list of known packages, as it has for `lucide`.
 
-## Accessibility: Fibre's to provide
+## Accessibility: ours to provide
 
 Tiptap's docs say nothing about accessibility; `/docs/editor/accessibility`
-returns 404. ProseMirror gives a `contenteditable` region, and Fibre would add
+returns 404. ProseMirror gives a `contenteditable` region, and Effect UI Components would add
 the rest:
 - **Name:** `role="textbox"`, `aria-multiline="true"`, and `aria-label` or
   `aria-labelledby` from a `Field`, all set through
@@ -141,7 +141,7 @@ the rest:
   the field.
 - **Toolbar:** a named toolbar with `aria-controls` pointing to the editor.
   Pressed states come from the selection.
-- **Keyboard:** Tiptap binds Tab to list indentation by default. Fibre must
+- **Keyboard:** Tiptap binds Tab to list indentation by default. Effect UI Components must
   keep a way out of the editor, for example Escape then Tab, and document it.
   This is WCAG 2.1.2, no keyboard trap.
 - **Announcements:** formatting changes made with shortcuts have no visible
@@ -172,5 +172,5 @@ the rest:
   Markdown, Pro extensions and the UI Components overview.
 - **Code:** github.com/ueberdosis/tiptap, and `npm view` for each package's
   version and licence.
-- **Fibre:** `node_modules/effect/src/ui/Mount.ts` (the `Mount.makeStream`
+- **Effect UI Components:** `node_modules/effect/src/ui/Mount.ts` (the `Mount.makeStream`
   editor example) and `ui/pdf-viewer.ts`.

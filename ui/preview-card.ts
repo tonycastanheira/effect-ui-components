@@ -70,7 +70,7 @@ export const PreviewCardPositioner = <Msg>(
 ) => parts.positioner(h.div.class(cn("z-50 overflow-visible bg-transparent outline-none", options.class)))
 
 /**
- * The card: Fibre's floating surface, with muted text and a strong heading.
+ * The card: the shared floating surface, with muted text and a strong heading.
  * It fades and grows from the link; opened by keyboard focus or closed with
  * Escape, it changes at once.
  */

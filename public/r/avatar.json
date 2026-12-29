@@ -5,7 +5,7 @@
   "title": "Avatar",
   "description": "A person's picture, with their initials until it loads. The picture has the person's name as its text, and a status dot says its status.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

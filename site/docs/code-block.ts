@@ -18,7 +18,7 @@ import { CodeBlock } from "#ui/code-block"
 CodeBlock(h, {
   key: "install",
   title: "Terminal",
-  code: "bun add fibre-ui"
+  code: "bun add effect-ui-components"
 })
 
 // Coloured code: still pass \`code\`, which is what the button copies.

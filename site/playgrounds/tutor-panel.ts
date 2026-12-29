@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { buttonVariants } from "#ui/button"
 import type { Source } from "#ui/sources"
 import { TutorPanel, tutorPanelOpenerRef, tutorPanelReturnFocus } from "#ui/tutor-panel"

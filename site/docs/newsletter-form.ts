@@ -40,7 +40,7 @@ NewsletterForm(h, {
     "The browser's own validation is off (`novalidate`), so the app checks the address and says what's wrong in `Failed`'s `message`.",
     "Write a failure message that says how to fix it, such as \"Enter an email address, like name@example.com\"."
   ],
-  motion: "The field's border and the button's colour change over 150ms, and the button moves down 1px while pressed. Fibre UI's stylesheet cuts every transition to almost nothing with `prefers-reduced-motion: reduce`.",
+  motion: "The field's border and the button's colour change over 150ms, and the button moves down 1px while pressed. Effect UI Components' stylesheet cuts every transition to almost nothing with `prefers-reduced-motion: reduce`.",
   responsive: "On a narrow screen the button sits under the field, both full width. From 640px up, they sit side by side, the field taking the space. The field is 34px tall.",
   aiNotes: [
     "Translate its own words with `submitLabel`, `sendingLabel`, `subscribedLabel` and `placeholder`; `label`, `note` and the failure message are yours already. There is no `labels` option.",

@@ -5,8 +5,8 @@
   "title": "Toggle group",
   "description": "A row of toggles that share one value; it is one Tab stop, and the arrow keys move between them.",
   "registryDependencies": [
-    "@fibre/toggle",
-    "@fibre/utils"
+    "@effect-ui-components/toggle",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

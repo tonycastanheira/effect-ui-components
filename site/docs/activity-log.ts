@@ -14,7 +14,7 @@ export default {
   usage: `
 import { ActivityLog, activityOf } from "#ui/activity-log"
 
-// In the model: \`run: Run.Run\` (from "fibre-ui"), folded from the agent's events with \`Run.apply\`.
+// In the model: \`run: Run.Run\` (from "effect-ui-components"), folded from the agent's events with \`Run.apply\`.
 ActivityLog(h, {
   label: "What the agent did",
   activities: activityOf(model.run)

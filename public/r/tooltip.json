@@ -5,8 +5,8 @@
   "title": "Tooltip",
   "description": "A short label that shows on hover or keyboard focus, read out as the control's description; Escape hides it.",
   "registryDependencies": [
-    "@fibre/positioning",
-    "@fibre/utils"
+    "@effect-ui-components/positioning",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

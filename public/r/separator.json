@@ -5,7 +5,7 @@
   "title": "Separator",
   "description": "A thin rule between groups of content. Screen readers hear it as a separator, with its orientation.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

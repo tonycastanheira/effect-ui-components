@@ -274,13 +274,13 @@ const BarEvents = UiSchema.TaggedEnum({
 })
 
 // Waits for typing to stop. `switch` drops the wait a newer key press started over.
-const Debounce = Command.make("fibre/DataTableSearch", { args: { value: Schema.String }, mode: "switch" }, ({ value }) =>
+const Debounce = Command.make("effect-ui-components/DataTableSearch", { args: { value: Schema.String }, mode: "switch" }, ({ value }) =>
   Effect.sleep("300 millis").pipe(Effect.as(BarMessage.Settled({ value }))))
 
 // "Clear filters", the selection's buttons and a confirmed action go away
 // once pressed, and focus would go with them to the page. It goes to the
 // search instead, which starts the bar.
-const KeepFocus = Mount.make("fibre/DataTableKeepFocus", {}, (bar: HTMLElement) =>
+const KeepFocus = Mount.make("effect-ui-components/DataTableKeepFocus", {}, (bar: HTMLElement) =>
   Stream.callback<never>(() =>
     Effect.acquireRelease(
       Effect.sync(() => {
@@ -639,7 +639,7 @@ const control = "a[href], button, input, select, textarea, label, summary, [cont
 // control in the cell: a link follows its address and a button does its own
 // work, and neither opens the row. The host's handlers can't tell where in a
 // cell a click landed, so this listens on the row itself.
-const OpenOnClick = Mount.makeStream("fibre/DataTableOpenOnClick", {}, (row: HTMLElement) =>
+const OpenOnClick = Mount.makeStream("effect-ui-components/DataTableOpenOnClick", {}, (row: HTMLElement) =>
   Stream.callback<void>((queue) =>
     Effect.acquireRelease(
       Effect.sync(() => {

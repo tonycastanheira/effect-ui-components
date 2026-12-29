@@ -1,4 +1,4 @@
-# Fibre UI
+# Effect UI Components
 
 The centre of a design system for Effect UI: themes as Schemas, tokens as CSS
 variables, and (next) components for agent interfaces. `ROADMAP.md` lists what
@@ -8,11 +8,11 @@ is done and planned.
 
 1. **Check Effect UI first.** Before building any part, read the installed
    source in `node_modules/effect/src/ui` (the kit is in `ui/kit`) and
-   `node_modules/effect/src/ai`, and the Fibre components that already exist.
+   `node_modules/effect/src/ai`, and the components in `ui/` that already exist.
    Reuse where one fits, follow its conventions where none does, and say in
    the step's summary what was checked.
 2. **Never copy another library's code.** effectcn in particular has no
-   licence. Write from the kit, its docs and Fibre's own conventions. Role
+   licence. Write from the kit, its docs and this project's own conventions. Role
    names follow shadcn's CSS variable names: add roles, never rename one.
 3. **Every theme is checked.** Themes go through the `Theme` Schema, and the
    starter themes keep 4.5:1 for text and 3:1 for the ring and status colours
@@ -22,10 +22,10 @@ is done and planned.
 
 ## Components
 
-Every file in `ui/` is Fibre UI's: its own styled version of each Effect UI
+Every file in `ui/` is Effect UI Components' own styled version of each Effect UI
 kit component (button, input, dialog, menu…), written on `effect/ui/kit`, and
 the blocks built from them. They import each other as `#ui/<name>` and `cn`
-from `#lib/cn` (published as `@fibre/utils`). Nothing comes from another
+from `#lib/cn` (published as `@effect-ui-components/utils`). Nothing comes from another
 registry. Each component has a doc page, `site/docs/<name>.ts`, which
 `test/docs.test.ts` and `test/docs-options.test.ts` keep complete.
 
@@ -37,7 +37,7 @@ Adding a component: write `ui/<name>.ts`, add its title and description to
 
 - `src/Run.ts` — an agent's run as a Schema value, and `apply`, which folds AG-UI events into it
 - `src/Theme.ts` — the `Theme` Schema, `make`, `toCss`, `toTailwindCss`, and the starter themes
-- `styles/tailwind.css` — published as `fibre-ui/tailwind.css`: the roles as Tailwind
+- `styles/tailwind.css` — published as `effect-ui-components/tailwind.css`: the roles as Tailwind
   colours. Adding a role means adding its line here; `test/tailwind.test.ts` fails until then
 - `ui/` — every component; `lib/cn.ts` — `cn`
 - `public/r/` — the registry the shadcn CLI reads, written by `bun run registry:build`

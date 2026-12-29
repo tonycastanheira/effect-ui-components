@@ -86,7 +86,7 @@ type Gesture = "flip" | "left" | "right"
  * drawing the next card under a new key.
  */
 const TrackCard = Mount.makeStream(
-  "fibre/FlashcardTrackCard",
+  "effect-ui-components/FlashcardTrackCard",
   { args: { directions: Schema.Array(Swipe.Direction) } },
   (node: HTMLElement, args, changes) => {
     let swiped = false

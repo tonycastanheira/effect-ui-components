@@ -89,7 +89,7 @@ The kit already has the pieces:
 - **`VirtualList`** takes exact per-item `sizes`. pdf.js gives each page's size
   from `getViewport` before it renders, so a long document scrolls with the
   right scrollbar from the start.
-- **Toolbar, NumberField, Select, Popover, Tabs, Tooltip:** Fibre already
+- **Toolbar, NumberField, Select, Popover, Tabs, Tooltip:** Effect UI Components already
   styles all of them. Together they make the page box, the zoom menu, the
   search popover and the sidebar tabs.
 
@@ -119,7 +119,7 @@ Schema data, so it can't live in a component's model. The plan:
   - **Out:** messages for page changes.
 - **`PdfSearch`:** reads each page's text with `getTextContent`, searches it with plain substring matching (match case and whole word), counts the matches, and steps to the next or previous one.
 
-**Fibre-styled, in the registry:**
+**Styled, in the registry:**
 - **`PdfViewer`**, made of:
   - **`PdfToolbar`:** page box, zoom menu, rotate, search, download and print, built from the existing Toolbar parts;
   - **`PdfPages`:** the virtual list of pages;
@@ -133,7 +133,7 @@ Schema data, so it can't live in a component's model. The plan:
 - **Links:** real `<a>` elements from `getAnnotations`, not click handlers on a canvas.
 - **Keyboard:** PageUp/PageDown, Home/End, Ctrl/Cmd + and −, and Ctrl/Cmd+F into our own search. Every toolbar button has a name, the toolbar uses its arrow keys, and focus is visible.
 - **Announcements:** a polite live region reads the page changes ("Page 4 of 12") and the match count ("3 of 17 matches").
-- **Holding ourselves to it:** we can state WCAG 2.2 AA and test it with axe, the same as every other Fibre component.
+- **Holding ourselves to it:** we can state WCAG 2.2 AA and test it with axe, the same as every other component.
 
 ## Scope
 
@@ -145,9 +145,9 @@ Schema data, so it can't live in a component's model. The plan:
 
 ## Risks and unknowns
 
-- **Size:** the pdf.js API plus the worker is large; I haven't measured it yet. It has to stay a separate install, never part of Fibre's core.
+- **Size:** the pdf.js API plus the worker is large; I haven't measured it yet. It has to stay a separate install, never part of the core package.
 - **Version lock:** the API and the worker must match exactly. The registry item should pin `pdfjs-dist` and load the worker from the same package.
-- **Browsers:** v5 and later need recent browsers (Chrome 125+, Safari 18+ for the legacy build). That's fine for Fibre, but it needs saying in the docs.
+- **Browsers:** v5 and later need recent browsers (Chrome 125+, Safari 18+ for the legacy build). That's fine for Effect UI Components, but it needs saying in the docs.
 - **CSP:** the worker should load from the same origin, with no `blob:` URLs.
 - **Unverified:**
   - the viewer-layer event names;
@@ -158,12 +158,12 @@ Schema data, so it can't live in a component's model. The plan:
 
 Where it lives:
 
-1. **A Fibre registry component**, `bunx shadcn add @fibre/pdf-viewer`, with
-   `pdfjs-dist` as its own dependency. It ships with the rest of Fibre and
+1. **A registry component**, `bunx shadcn add @effect-ui-components/pdf-viewer`, with
+   `pdfjs-dist` as its own dependency. It ships with the rest of the registry and
    uses its parts directly.
 2. **Its own repo and package**, `effect-pdf-viewer`, like `effect-table`.
    Headless parts and the `PdfDocuments` service would be published there, and
-   Fibre would style them.
+   Effect UI Components would style them.
 
 ## Sources
 

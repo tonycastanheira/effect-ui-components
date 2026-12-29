@@ -8,10 +8,10 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/icon",
-    "@fibre/input",
-    "@fibre/kbd",
-    "@fibre/utils"
+    "@effect-ui-components/icon",
+    "@effect-ui-components/input",
+    "@effect-ui-components/kbd",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

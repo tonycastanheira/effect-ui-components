@@ -5,7 +5,7 @@
   "title": "Date field",
   "description": "A text input for a date in the locale's order, such as dd/mm/yyyy, which it reads when you leave the field.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

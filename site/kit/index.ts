@@ -1,4 +1,4 @@
-// Fibre's styled Effect UI kit components, one demo per component, on the
+// Styled Effect UI kit components, one demo per component, on the
 // components site. Each file covers a few groups; this gathers them.
 import type { Html } from "effect/ui/html"
 import type { Entry } from "../catalogue.ts"

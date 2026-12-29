@@ -87,7 +87,7 @@ export interface ChartTable {
 }
 
 /**
- * The frame every Fibre UI chart shares: a `<figure>` named by its title and
+ * The frame every chart shares: a `<figure>` named by its title and
  * summary, an optional legend, the drawing as one image, and "Show data"
  * opening the same numbers as a table. For a chart of your own.
  */

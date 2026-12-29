@@ -1,6 +1,6 @@
 import { Effect, Schema, Stream } from "effect"
 import { AgUi, AgUiSchema, IdGenerator, LanguageModel, Prompt, Response, Tool, Toolkit } from "effect/ai"
-import { Bridge, Run } from "fibre-ui"
+import { Bridge, Run } from "effect-ui-components"
 import { describe, expect, it } from "vitest"
 
 // A tool that needs the person's approval before it runs.

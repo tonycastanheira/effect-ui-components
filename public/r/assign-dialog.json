@@ -8,13 +8,13 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/alert",
-    "@fibre/button",
-    "@fibre/date-picker",
-    "@fibre/dialog",
-    "@fibre/icon",
-    "@fibre/multi-select",
-    "@fibre/switch"
+    "@effect-ui-components/alert",
+    "@effect-ui-components/button",
+    "@effect-ui-components/date-picker",
+    "@effect-ui-components/dialog",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/multi-select",
+    "@effect-ui-components/switch"
   ],
   "files": [
     {

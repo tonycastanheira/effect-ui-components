@@ -24,7 +24,7 @@ export const writePages = (folder: string): ReadonlyArray<string> => {
   mkdirSync(out)
   return pageNames(folder).map(({ name, title }) => {
     const html = template
-      .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}: Fibre UI components</title>`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}: Effect UI Components</title>`)
       .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${escape(title)}, live, with the command that adds it."`)
       .replace("<body>", `<body data-component="${escape(name)}" data-root="../">`)
       .replace('src="./gallery.ts"', 'src="../gallery.ts"')

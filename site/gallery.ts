@@ -1,4 +1,4 @@
-// The components gallery: every Fibre UI component, live, with the command
+// The components gallery: every Effect UI Components component, live, with the command
 // that installs it.
 import { Clock, Effect, Layer, Schema } from "effect"
 import { Command, UiSchema } from "effect/ui"
@@ -90,7 +90,7 @@ import { Input } from "#ui/input"
 import { Quiz, QuizResult } from "#ui/quiz"
 import type { AgUiSchema } from "effect/ai"
 import { Field } from "effect/ui/kit"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { Billing } from "#ui/billing"
 import { Button } from "#ui/button"
 import { CourseCard } from "#ui/course-card"
@@ -711,7 +711,7 @@ const Page = Html.component({
     rows: ["Theme builder", "Command palette", "Docs site", "First release", "Charts"].map((label, index) => ({ id: `r${index}`, label })),
     tags: ["effect", "design-system"],
     draft: "",
-    title: "Fibre UI roadmap",
+    title: "Effect UI Components roadmap",
     editing: false,
     titleDraft: "",
     open: false,
@@ -1087,7 +1087,7 @@ const Page = Html.component({
     const group = (id: GroupId, about: string, ...entries: ReadonlyArray<Omit<Entry, "group" | "source">>) => ({
       id,
       about,
-      entries: entries.map((entry): Entry => ({ ...entry, group: id, source: "fibre" }))
+      entries: entries.map((entry): Entry => ({ ...entry, group: id, source: "blocks" }))
     })
     const call = (state: "running" | "done" | "denied", result?: unknown) => ({
       _tag: "ToolCall" as const,
@@ -1097,7 +1097,7 @@ const Page = Html.component({
       state,
       ...(result === undefined ? {} : { result })
     })
-    const fibre = [
+    const blocks = [
           group(
             "editing",
             "Fields, choices and pickers, and changing things in place.",
@@ -1107,7 +1107,7 @@ const Page = Html.component({
               about: "Copies text and says so: the label changes to Copied, and a screen reader hears it.",
               children: [
                 h.div.class("flex flex-wrap items-center gap-3").children(
-                  CopyButton(h, { key: "copy-demo-label", props: { text: "bunx shadcn@latest add @fibre/copy-button", label: "Copy the command", showLabel: true, variant: "outline" } }),
+                  CopyButton(h, { key: "copy-demo-label", props: { text: "bunx shadcn@latest add @effect-ui-components/copy-button", label: "Copy the command", showLabel: true, variant: "outline" } }),
                   CopyButton(h, { key: "copy-demo-icon", props: { text: "#7c3aed", label: "Copy the colour", size: "icon", variant: "ghost" } })
                 )
               ]
@@ -1623,7 +1623,7 @@ const Page = Html.component({
                     { time: "14:02:14", level: "debug", message: "45 entries in public/r/registry.json" },
                     { time: "14:02:19", level: "warn", message: "Chunk index.js is larger than 500 kB after minification" },
                     { time: "14:02:20", level: "error", message: "Upload failed: 503 from the Pages API; retrying in 5 s" },
-                    { time: "14:02:26", level: "info", message: "Deployed to https://example.github.io/fibre-ui/" }
+                    { time: "14:02:26", level: "info", message: "Deployed to https://example.github.io/effect-ui-components/" }
                   ]
                 })
               ]
@@ -1780,15 +1780,15 @@ const Page = Html.component({
                 }),
                 Chart(h, {
                   title: "Components",
-                  summary: "Fibre UI components grew fastest; agent blocks levelled off from Wednesday.",
+                  summary: "UI components grew fastest; agent blocks levelled off from Wednesday.",
                   kind: "line",
-                  series: [{ key: "fibre", label: "Fibre UI" }, { key: "agent", label: "Agent blocks" }, { key: "tests", label: "Tests ÷ 10" }],
+                  series: [{ key: "components", label: "Components" }, { key: "agent", label: "Agent blocks" }, { key: "tests", label: "Tests ÷ 10" }],
                   data: [
-                    { label: "Mon", values: { fibre: 3, agent: 0, tests: 1.9 } },
-                    { label: "Tue", values: { fibre: 5, agent: 0, tests: 6.3 } },
-                    { label: "Wed", values: { fibre: 11, agent: 6, tests: 8.8 } },
-                    { label: "Thu", values: { fibre: 16, agent: 6, tests: 10.2 } },
-                    { label: "Fri", values: { fibre: 22, agent: 6, tests: 12.2 } }
+                    { label: "Mon", values: { components: 3, agent: 0, tests: 1.9 } },
+                    { label: "Tue", values: { components: 5, agent: 0, tests: 6.3 } },
+                    { label: "Wed", values: { components: 11, agent: 6, tests: 8.8 } },
+                    { label: "Thu", values: { components: 16, agent: 6, tests: 10.2 } },
+                    { label: "Fri", values: { components: 22, agent: 6, tests: 12.2 } }
                   ]
                 })
               ]
@@ -2487,7 +2487,7 @@ const Page = Html.component({
                   title: "Start with the parts you need",
                   description: "Add one component, or all of them. They're yours either way.",
                   actions: [
-                    h.a.class(buttonVariants({ variant: "secondary", size: "lg" })).attr("href", "#demo").children("Install Fibre UI"),
+                    h.a.class(buttonVariants({ variant: "secondary", size: "lg" })).attr("href", "#demo").children("Install Effect UI Components"),
                     h.a.class(buttonVariants({ variant: "ghost", size: "lg", class: "text-brand-foreground hover:bg-brand-foreground/10 hover:text-brand-foreground" })).attr("href", "#demo").children("Read the docs")
                   ]
                 })
@@ -2786,7 +2786,7 @@ const Page = Html.component({
           ),
           group(
             "agent",
-            "Blocks that draw Run, the model Fibre UI folds effect/ai's AG-UI events into. The message list, chat " +
+            "Blocks that draw Run, the model Effect UI Components folds effect/ai's AG-UI events into. The message list, chat " +
               "message, composer, announcer and activity log run together in the home page's chat.",
             demo({
               name: "message-list",
@@ -2857,7 +2857,7 @@ const Page = Html.component({
                 Markdown(h, {
                   key: "gallery-md",
                   sources: gallerySources,
-                  source: "Fibre UI renders a reply's **Markdown** as it streams [1]:\n\n- lists, *emphasis* and `code`\n- tables and task lists [2]\n\n```ts\nMarkdown(h, { key, source: message.text, sources })\n```"
+                  source: "Effect UI Components renders a reply's **Markdown** as it streams [1]:\n\n- lists, *emphasis* and `code`\n- tables and task lists [2]\n\n```ts\nMarkdown(h, { key, source: message.text, sources })\n```"
                 }),
                 Sources(h, { sources: gallerySources })
               ]
@@ -3038,7 +3038,7 @@ const Page = Html.component({
             })
           )
     ]
-    return render(h, fibre, model.docs ? pageDocs() : undefined)
+    return render(h, blocks, model.docs ? pageDocs() : undefined)
   }
 })
 

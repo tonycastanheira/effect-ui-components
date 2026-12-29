@@ -139,7 +139,7 @@ const Sidebar = (h: Html.H<Message>, options: { readonly label: string }) =>
     )
   )
 
-// What a reader of the welcome page can do with Fibre UI, by area.
+// What a reader of the welcome page can do with Effect UI Components, by area.
 const features = [
   ["Themes as Schemas", "A theme is checked when it is made, and written out as CSS variables."],
   ["Contrast, measured", "Theme.audit fails a test when a colour change breaks 4.5:1 or 3:1."],

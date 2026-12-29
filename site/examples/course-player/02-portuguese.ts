@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import type { CourseOutlineLabels, LessonState, OutlineSection } from "#ui/course-outline"
 import { CoursePlayer, type CoursePlayerLabels } from "#ui/course-player"
 import type { TutorPanelLabels } from "#ui/tutor-panel"

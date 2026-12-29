@@ -1,4 +1,4 @@
-// The icons page: every Lucide icon on one board, drawn with Fibre's `Icon`
+// The icons page: every Lucide icon on one board, drawn with our `Icon`
 // part, so the board shows them as an app will. Search matches names and
 // Lucide's own tags. The board is one Tab stop: the arrow keys move across
 // and down, and the icon in focus is the one shown in detail.
@@ -183,14 +183,14 @@ const Board = Html.component({
             h.p.class("m-0 mt-5 max-w-2xl text-lg text-pretty text-muted-foreground").children(
               "Every icon from ",
               h.a.attr("href", "https://lucide.dev").class("text-foreground underline underline-offset-4").children("Lucide"),
-              ", drawn with Fibre's Icon part: they take the text colour and the theme's stroke, so they change with it. " +
+              ", drawn with our Icon part: they take the text colour and the theme's stroke, so they change with it. " +
                 "Lucide is ISC licensed."
             ),
             h.div.class("mt-6 flex max-w-xl items-center gap-1 rounded-md border bg-card py-1 pr-1 pl-3").children(
-              h.code.class("truncate font-mono text-xs").children("bunx shadcn@latest add @fibre/icon"),
+              h.code.class("truncate font-mono text-xs").children("bunx shadcn@latest add @effect-ui-components/icon"),
               CopyButton(h, {
                 key: "copy-install",
-                props: { text: "bunx shadcn@latest add @fibre/icon", label: "Copy the command that adds Icon", size: "icon-sm", variant: "ghost" }
+                props: { text: "bunx shadcn@latest add @effect-ui-components/icon", label: "Copy the command that adds Icon", size: "icon-sm", variant: "ghost" }
               })
             )
           )

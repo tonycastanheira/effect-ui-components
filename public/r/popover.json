@@ -5,8 +5,8 @@
   "title": "Popover",
   "description": "A small panel next to its button: the button says it is open, Escape closes it, and focus goes back.",
   "registryDependencies": [
-    "@fibre/positioning",
-    "@fibre/utils"
+    "@effect-ui-components/positioning",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

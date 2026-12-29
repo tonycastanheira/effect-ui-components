@@ -12,7 +12,7 @@ export default {
     { text: "Saying a run failed or was stopped.", instead: "run-notice" }
   ],
   usage: `
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { ApprovalRequest } from "#ui/approval-request"
 
 // In the model: \`run: Run.Run\`, \`reason: Schema.String\`, \`answering: Schema.Boolean\`.

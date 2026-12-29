@@ -237,7 +237,7 @@ export const AutocompleteStatus = <Msg>(
 
 /**
  * With `inline`, the box that holds the input group and the list in place
- * of a popup, as in a command palette: Fibre's card surface, with the list
+ * of a popup, as in a command palette: the card surface, with the list
  * scrolling under the input, in the same 13px text as the popup.
  */
 export const AutocompletePanel = <Msg>(h: Html.H<Msg>, options: { readonly class?: string | undefined } = {}) =>

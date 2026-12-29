@@ -5,7 +5,7 @@
   "title": "Toggle",
   "description": "A button that stays pressed or not, such as Bold, and tells screen readers which.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

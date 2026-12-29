@@ -5,14 +5,14 @@
 //   OPENAI_API_KEY=sk-… bun site/agent-server.ts
 //
 // The key is read from the environment when the server starts, and only the
-// server sees it: the page never holds it. `FIBRE_AGENT_MODEL` picks the
-// model ("gpt-5-mini" by default) and `FIBRE_AGENT_PORT` the port (5210).
+// server sees it: the page never holds it. `EFFECT_UI_COMPONENTS_AGENT_MODEL` picks the
+// model ("gpt-5-mini" by default) and `EFFECT_UI_COMPONENTS_AGENT_PORT` the port (5210).
 // The static site doesn't build or need this file.
 import { Effect, Layer, Schema, Stream } from "effect"
 import { AgUiServer, AiError, Chat, IdGenerator, LanguageModel, Prompt, Tool, Toolkit } from "effect/ai"
 import type { Response as AiResponse } from "effect/ai"
 import { HttpRouter, HttpServer } from "effect/http"
-import { Bridge } from "fibre-ui"
+import { Bridge } from "effect-ui-components"
 
 declare const Bun: {
   readonly serve: (options: { readonly port: number; readonly fetch: (request: Request) => Promise<Response> }) => unknown
@@ -28,8 +28,8 @@ if (key === undefined) {
   console.error("Set OPENAI_API_KEY to an OpenAI API key, then run this again: OPENAI_API_KEY=sk-… bun site/agent-server.ts")
   process.exit(1)
 }
-const modelName = env("FIBRE_AGENT_MODEL") ?? "gpt-5-mini"
-const port = Number(env("FIBRE_AGENT_PORT") ?? "5210")
+const modelName = env("EFFECT_UI_COMPONENTS_AGENT_MODEL") ?? "gpt-5-mini"
+const port = Number(env("EFFECT_UI_COMPONENTS_AGENT_PORT") ?? "5210")
 
 // The tool: it changes something, so the person approves it first.
 const Enrol = Tool.make("enrol", {

@@ -1,6 +1,6 @@
 ## What this changes
 
-<!-- What a person using Fibre UI will notice, and why. Link the issue. -->
+<!-- What a person using Effect UI Components will notice, and why. Link the issue. -->
 
 ## Checks
 

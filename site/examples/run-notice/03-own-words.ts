@@ -1,5 +1,5 @@
 import type { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { noticeOf, RunNotice } from "#ui/run-notice"
 
 export const meta = { title: "Stopped, in your words", about: "`noticeOf(run, labels)` takes the titles for a stopped or failed run, such as to translate them." }

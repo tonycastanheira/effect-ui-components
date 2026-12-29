@@ -1,6 +1,6 @@
 // The real-model page: a chat that talks to a real model through
 // `effect/ai`'s `AgUiServer`, served by `site/agent-server.ts`. The site is
-// static, so the page only knows the server's address: `VITE_FIBRE_AGENT_URL`
+// static, so the page only knows the server's address: `VITE_EFFECT_UI_COMPONENTS_AGENT_URL`
 // at build time, or the script's own address on this machine. The API key
 // stays with the server. Without the server the page says how to start it,
 // and a message sent fails with the same advice.
@@ -9,7 +9,7 @@ import { AgUiSchema } from "effect/ai"
 import { Sse } from "effect/encoding"
 import { Command, UiSchema } from "effect/ui"
 import { BrowserHost, Html, HtmlCommand } from "effect/ui/html"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { AgentStatus } from "#ui/agent-status"
 import { ApprovalRequest } from "#ui/approval-request"
 import { ChatAnnouncer } from "#ui/chat-announcer"
@@ -24,7 +24,7 @@ import { ToolCall } from "#ui/tool-call"
 import { prose } from "./doc-page.ts"
 import { Eyebrow, page, sectionTitle } from "./shell.ts"
 
-const configured: unknown = import.meta.env["VITE_FIBRE_AGENT_URL"]
+const configured: unknown = import.meta.env["VITE_EFFECT_UI_COMPONENTS_AGENT_URL"]
 const agentUrl = typeof configured === "string" && configured !== "" ? configured : "http://localhost:5210/agent"
 
 const start = "OPENAI_API_KEY=sk-… bun site/agent-server.ts"
@@ -230,7 +230,7 @@ const Agent = Html.component({ name: "RealAgent", model: Model, message: Msg }).
 
 const steps = [
   "Get an OpenAI API key. Keep it out of the repository: it goes in your shell, not a file.",
-  "In the repository, start the agent's server. It reads the key, and the model from `FIBRE_AGENT_MODEL` (`gpt-5-mini` unless set).",
+  "In the repository, start the agent's server. It reads the key, and the model from `EFFECT_UI_COMPONENTS_AGENT_MODEL` (`gpt-5-mini` unless set).",
   "Keep the server running, and send the tutor a message below. Ask it to enrol you in a course to see an approval."
 ] as const
 
@@ -258,7 +258,7 @@ const RealModel = Html.component({ name: "RealModelPage", model: Schema.Struct({
           ),
           h.div.class("mt-6 max-w-2xl").children(CodeBlock(h, { key: "start", code: start, title: "Terminal" })),
           h.p.class("m-0 mt-4 max-w-2xl text-[13px] text-muted-foreground").children(
-            ...prose(h, `This page looks for it at \`${agentUrl}\`. Set \`VITE_FIBRE_AGENT_URL\` when you build the site to point it elsewhere.`)
+            ...prose(h, `This page looks for it at \`${agentUrl}\`. Set \`VITE_EFFECT_UI_COMPONENTS_AGENT_URL\` when you build the site to point it elsewhere.`)
           )
         ),
         h.section.class("px-5 py-12 sm:px-10").attr("aria-labelledby", "chat").children(

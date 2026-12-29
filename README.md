@@ -1,4 +1,4 @@
-# Fibre UI
+# Effect UI Components
 
 [![Effect 4.2](https://img.shields.io/badge/effect-~4.2.1-000)](https://effect.website)
 [![Tailwind CSS 4](https://img.shields.io/badge/tailwind%20css-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -11,22 +11,22 @@ your project as source.
 
 <a href="https://buymeacoffee.com/tonycast"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=tonycast&button_colour=FFDD00&font_colour=000000&font_family=Inter&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="28"></a>
 
-**Fibre UI is free, MIT licensed and built in spare evenings.** If it saves you
+**Effect UI Components is free, MIT licensed and built in spare evenings.** If it saves you
 time, [a coffee](https://buymeacoffee.com/tonycast) keeps it going. ☕
 
-**[Docs](https://tonycastanheira.github.io/fibre-ui/guides/index.html)** ·
-**[Components](https://tonycastanheira.github.io/fibre-ui/components.html)** ·
-**[Design](https://tonycastanheira.github.io/fibre-ui/design.html)** ·
-**[Icons](https://tonycastanheira.github.io/fibre-ui/icons.html)** ·
-**[llms.txt](https://tonycastanheira.github.io/fibre-ui/llms.txt)**
+**[Docs](https://tonycastanheira.github.io/effect-ui-components/guides/index.html)** ·
+**[Components](https://tonycastanheira.github.io/effect-ui-components/components.html)** ·
+**[Design](https://tonycastanheira.github.io/effect-ui-components/design.html)** ·
+**[Icons](https://tonycastanheira.github.io/effect-ui-components/icons.html)** ·
+**[llms.txt](https://tonycastanheira.github.io/effect-ui-components/llms.txt)**
 
 Using an AI assistant? Point it at
-[`llms.txt`](https://tonycastanheira.github.io/fibre-ui/llms.txt), or
-[`llms-full.txt`](https://tonycastanheira.github.io/fibre-ui/llms-full.txt) for
+[`llms.txt`](https://tonycastanheira.github.io/effect-ui-components/llms.txt), or
+[`llms-full.txt`](https://tonycastanheira.github.io/effect-ui-components/llms-full.txt) for
 every docs page and component in one file. Every docs page and component also
 has a Markdown copy beside it: add `.md` in place of `.html`.
 
-> **Status: early.** Fibre UI is at 0.x. Effect UI
+> **Status: early.** Effect UI Components is at 0.x. Effect UI
 > is itself marked experimental, so these APIs will change with it. This is a
 > community project and is not affiliated with Effectful Technologies.
 
@@ -34,16 +34,16 @@ has a Markdown copy beside it: add `.md` in place of `.html`.
 
 - **Themes you can check.** `Theme.make` checks every colour role, radius and
   token when the theme is made, and `Theme.toCss` writes it out as CSS
-  variables. Start from Fibre's theme and change only what differs.
+  variables. Start from the base theme and change only what differs.
 - **Contrast, measured.** `Theme.audit` measures every pair a component relies
   on, in light and dark. Put it in a test and a colour that breaks 4.5:1 for
   text, or 3:1 for rings, status and charts, fails the build.
-- **Tokens for Tailwind CSS.** `fibre-ui/tailwind.css` names every role as a
+- **Tokens for Tailwind CSS.** `effect-ui-components/tailwind.css` names every role as a
   Tailwind colour: `bg-brand` and `text-muted-foreground` follow whichever
   theme the page picks, with density and motion from the theme too.
 - **Every kit control, styled.** Button, field, select, dialog, menu, date
   picker and the rest of `effect/ui/kit`. The kit gives the behaviour, the
-  keyboard and the ARIA; Fibre gives the look.
+  keyboard and the ARIA; Effect UI Components gives the look.
 - **Agent interfaces.** `Run` folds AG-UI events from `effect/ai` into one
   value, and the agent components draw it: a streaming conversation, tool
   calls, approvals, reasoning, plans and sources.
@@ -54,11 +54,15 @@ has a Markdown copy beside it: add `.md` in place of `.html`.
 
 ## Install
 
-Fibre UI needs `effect` 4.2 and, for the components, Tailwind CSS 4.
+Effect UI Components needs `effect` 4.2 and, for the components, Tailwind CSS 4.
+
+```bash
+bun add effect@~4.2.1 effect-ui-components tailwindcss
+```
 
 ```css
 @import "tailwindcss";
-@import "fibre-ui/tailwind.css";
+@import "effect-ui-components/tailwind.css";
 @import "./themes.css"; /* what Theme.toCss writes */
 ```
 
@@ -67,21 +71,21 @@ Name the registry in your `components.json`:
 ```json
 {
   "registries": {
-    "@fibre": "https://tonycastanheira.github.io/fibre-ui/r/{name}.json"
+    "@effect-ui-components": "https://tonycastanheira.github.io/effect-ui-components/r/{name}.json"
   }
 }
 ```
 
-Then add a component. The Fibre components it builds on come with it:
+Then add a component. The components it builds on come with it:
 
 ```bash
-bunx shadcn@latest add @fibre/button @fibre/dialog
+bunx shadcn@latest add @effect-ui-components/button @effect-ui-components/dialog
 ```
 
 That address follows the latest release. To stay on one release, name its tag
 instead, such as
-`https://raw.githubusercontent.com/tonycastanheira/fibre-ui/v0.1.0/public/r/{name}.json`.
-[Installation](https://tonycastanheira.github.io/fibre-ui/guides/installation.html)
+`https://raw.githubusercontent.com/tonycastanheira/effect-ui-components/v0.1.0/public/r/{name}.json`.
+[Installation](https://tonycastanheira.github.io/effect-ui-components/guides/installation.html)
 has every step.
 
 ## A theme of your own
@@ -90,11 +94,11 @@ Start from a theme that is close, change what differs, and add the tokens only
 your product needs:
 
 ```ts
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 
 export const acme = Theme.make({
   name: "acme",
-  from: Theme.fibre,
+  from: Theme.base,
   light: { brand: "#7c3aed", ring: "#7c3aed" },
   dark: { brand: "#a78bfa", ring: "#a78bfa" },
   shape: { radius: "6px" },
@@ -114,7 +118,7 @@ Check it in a test, so a colour change that breaks contrast fails the build:
 expect(Theme.audit(acme).filter((check) => !check.passes)).toEqual([])
 ```
 
-[Themes](https://tonycastanheira.github.io/fibre-ui/guides/themes.html) covers
+[Themes](https://tonycastanheira.github.io/effect-ui-components/guides/themes.html) covers
 the roles, density, motion and the agent-state and chart colours.
 
 ## An agent's run
@@ -125,22 +129,22 @@ waiting for you, done or failed. `Run.apply` folds each AG-UI event from
 `effect/ai` into it, so a component keeps a `Run` in its model:
 
 ```ts
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 
 // In `update`, for each event from the server:
 const next = Run.apply(model.run, event)
 ```
 
-The agent components draw it. [Build a chat](https://tonycastanheira.github.io/fibre-ui/guides/chat.html)
+The agent components draw it. [Build a chat](https://tonycastanheira.github.io/effect-ui-components/guides/chat.html)
 puts them together.
 
 ## How it is put together
 
 | Import | What it is |
 | :-- | :-- |
-| `fibre-ui` | `Theme`: make, check and write out themes. `Run`: an agent's run, folded from AG-UI events. `Bridge`: the server's half of a tool approval, for `effect/ai`. Depends only on `effect`. |
-| `fibre-ui/tailwind.css` | The roles as Tailwind colours, the radii, shadows, density and motion, and the base defaults every component relies on. |
-| `@fibre/<name>` | A component, added as source by the shadcn CLI into your project's `ui/`, written on `effect/ui/kit`. |
+| `effect-ui-components` | `Theme`: make, check and write out themes. `Run`: an agent's run, folded from AG-UI events. `Bridge`: the server's half of a tool approval, for `effect/ai`. Depends only on `effect`. |
+| `effect-ui-components/tailwind.css` | The roles as Tailwind colours, the radii, shadows, density and motion, and the base defaults every component relies on. |
+| `@effect-ui-components/<name>` | A component, added as source by the shadcn CLI into your project's `ui/`, written on `effect/ui/kit`. |
 
 The components, by area. Each has a page with a live preview, a playground,
 examples, its API and its keyboard:
@@ -157,17 +161,17 @@ examples, its API and its keyboard:
 | App blocks | `sign-in-form`, `settings-section`, `members-list`, `notification-settings`, `billing` |
 | Agent apps | `message-list`, `chat-composer`, `tool-call`, `approval-request`, `reasoning`, `plan`, `sources` |
 
-See them all in the [gallery](https://tonycastanheira.github.io/fibre-ui/components.html).
+See them all in the [gallery](https://tonycastanheira.github.io/effect-ui-components/components.html).
 
 ## Coming from shadcn
 
 The roles use shadcn's CSS variable names (`--background`, `--primary`,
 `--muted-foreground`, `--radius`, …), so most components written for a
-shadcn-style theme take a Fibre UI theme as it is, `--card-foreground` and
+shadcn-style theme take an Effect UI Components theme as it is, `--card-foreground` and
 `--popover-foreground` included. shadcn's `--sidebar-…` variables have no role
 here: a sidebar is drawn with `--card`.
 `Theme.effect` is plain black on white, for a project that wants a neutral
-start. [Coming from shadcn](https://tonycastanheira.github.io/fibre-ui/guides/coming-from-shadcn.html)
+start. [Coming from shadcn](https://tonycastanheira.github.io/effect-ui-components/guides/coming-from-shadcn.html)
 lists every role.
 
 ## Development
@@ -191,10 +195,10 @@ plugin; `site/guides-nav.ts` lists them in order.
 
 ## Versions
 
-Fibre UI is at 0.x. Until 1.0, a minor release (0.1 → 0.2) can break what
+Effect UI Components is at 0.x. Until 1.0, a minor release (0.1 → 0.2) can break what
 you built on the last one, and [the changelog](CHANGELOG.md) says how to move
 over; a patch release never does. Effect UI's APIs are still marked unstable,
-so Fibre UI follows one minor of `effect` at a time (`~4.2.1` today), and a new
+so Effect UI Components follows one minor of `effect` at a time (`~4.2.1` today), and a new
 minor of `effect` is always a minor release here.
 
 The registry on the site is the latest release's. A component you add is your
@@ -209,7 +213,7 @@ an issue.
 
 ## Support
 
-Fibre UI is built in spare evenings, one component at a time. If it saved you
+Effect UI Components is built in spare evenings, one component at a time. If it saved you
 an afternoon, or you'd just like to see it reach 1.0 sooner, you can
 [☕ buy me a coffee](https://buymeacoffee.com/tonycast). Every cup turns into
 more code, and is hugely appreciated.

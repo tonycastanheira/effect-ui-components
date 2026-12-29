@@ -4,12 +4,12 @@ description: Any Lucide icon, drawn in the theme's colour and stroke, and hidden
 
 # Icons
 
-`@fibre/icon` draws any of [Lucide](https://lucide.dev)'s icons with Fibre's look. It takes the text colour around it and the theme's stroke width, so every icon on a page changes together. The other components use it for their own icons, so yours match them.
+`@effect-ui-components/icon` draws any of [Lucide](https://lucide.dev)'s icons in the theme's style. It takes the text colour around it and the theme's stroke width, so every icon on a page changes together. The other components use it for their own icons, so yours match them.
 
 ## Add it
 
 ```bash
-bunx shadcn@latest add @fibre/icon
+bunx shadcn@latest add @effect-ui-components/icon
 ```
 
 The CLI copies `icon.ts` into your project and installs the `lucide` package with it. Components that draw icons bring it with them, so you may have it already.
@@ -53,7 +53,7 @@ The stroke is `currentColor`, so the icon takes the text colour of what it sits 
 
 ## Stroke
 
-Every icon's stroke width is the theme's `--icon-stroke`. `fibre-ui/tailwind.css` sets it to 1.75, a touch finer than Lucide's 2. Without the stylesheet it falls back to 2.
+Every icon's stroke width is the theme's `--icon-stroke`. `effect-ui-components/tailwind.css` sets it to 1.75, a touch finer than Lucide's 2. Without the stylesheet it falls back to 2.
 
 Set the variable to change every icon at once, on the page or on one part of it:
 
@@ -97,4 +97,4 @@ Lucide draws its icons from six SVG shapes: `path`, `circle`, `rect`, `line`, `e
 
 ## Licence
 
-Lucide's icons are ISC licensed. They come from Lucide's own package, installed in your project, not copied into Fibre's code.
+Lucide's icons are ISC licensed. They come from Lucide's own package, installed in your project, not copied into Effect UI Components' code.

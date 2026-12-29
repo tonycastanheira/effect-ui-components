@@ -273,7 +273,7 @@ describe("RichText parts", () => {
         yield* p.expect(without(tool("Add sign-off"), "data-disabled")).toHaveCount(1)
         yield* p.click(tool("Add sign-off"))
         const ran = p.root.log().flatMap((entry) => ("commands" in entry ? entry.commands : []))
-          .flatMap((command) => ("args" in command && command.name === "fibre/RichTextCommand" ? [command.args] : []))
+          .flatMap((command) => ("args" in command && command.name === "effect-ui-components/RichTextCommand" ? [command.args] : []))
         // On the editor that started, by its id.
         expect(ran.map((args) => (args as { readonly editor: string }).editor)).toEqual(["editor"])
       })

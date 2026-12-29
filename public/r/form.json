@@ -5,7 +5,7 @@
   "title": "Form",
   "description": "A form that moves focus to the first field with an error after a submit, so keyboard and screen reader users land on it.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

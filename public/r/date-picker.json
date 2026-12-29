@@ -8,11 +8,11 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/calendar",
-    "@fibre/date-field",
-    "@fibre/icon",
-    "@fibre/positioning",
-    "@fibre/utils"
+    "@effect-ui-components/calendar",
+    "@effect-ui-components/date-field",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/positioning",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

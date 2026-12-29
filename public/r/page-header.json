@@ -5,7 +5,7 @@
   "title": "Page Header",
   "description": "The top of a page: breadcrumbs, the title, a description, facts such as a status, and the page's actions.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

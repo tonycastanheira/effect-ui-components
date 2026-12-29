@@ -5,7 +5,7 @@
   "title": "Fieldset",
   "description": "Several fields under one legend that screen readers announce, and that can all be disabled at once.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

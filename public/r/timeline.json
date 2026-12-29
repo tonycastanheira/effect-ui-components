@@ -5,7 +5,7 @@
   "title": "Timeline",
   "description": "Events in order along a line. It is an ordered list, so screen readers count the entries, and each time is machine-readable.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

@@ -1,6 +1,6 @@
 import { Effect, Schema, Stream } from "effect"
 import { AgUi, AgUiSchema, IdGenerator, Response } from "effect/ai"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { describe, expect, it } from "vitest"
 
 // A model's response as `effect/ai` streams it, turned into AG-UI events by

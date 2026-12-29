@@ -1,8 +1,8 @@
-// Writes Fibre UI's registry: one JSON file per component in `public/r/`,
+// Writes Effect UI Components' registry: one JSON file per component in `public/r/`,
 // the files the shadcn CLI reads, and `public/r/registry.json`, the index.
 // Every `ui/*.ts` file is a component. What it needs comes from its imports:
-// `#ui/<name>` is another component (`@fibre/<name>`), `#lib/cn` is
-// `@fibre/utils`, and importing `fibre-ui` adds the npm package.
+// `#ui/<name>` is another component (`@effect-ui-components/<name>`), `#lib/cn` is
+// `@effect-ui-components/utils`, and importing `effect-ui-components` adds the npm package.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { items } from "./registry-items.mjs"
 
@@ -14,7 +14,7 @@ if (missing.length > 0) throw new Error(`Add a title and description to scripts/
 // pdf.js is pinned: its API and its worker must be the same version.
 // Tiptap's packages move together: one version for all of them.
 const packages = {
-  "fibre-ui": "fibre-ui",
+  "effect-ui-components": "effect-ui-components",
   lucide: "lucide",
   "pdfjs-dist": "pdfjs-dist@6.5.438",
   // The video player loads hls.js's light build, `hls.js/light`, from the one package.
@@ -33,7 +33,7 @@ const dependencies = (content) =>
 const itemOf = (name) => {
   const content = readFileSync(`ui/${name}.ts`, "utf8")
   const imports = [...content.matchAll(/from "#(ui|lib)\/([a-z-]+)"/g)].map(([, folder, file]) =>
-    folder === "lib" ? "@fibre/utils" : `@fibre/${file}`
+    folder === "lib" ? "@effect-ui-components/utils" : `@effect-ui-components/${file}`
   )
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -67,8 +67,8 @@ writeFileSync(
   JSON.stringify(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "fibre",
-      homepage: "https://tonycastanheira.github.io/fibre-ui/",
+      name: "effect-ui-components",
+      homepage: "https://tonycastanheira.github.io/effect-ui-components/",
       items: built.map(({ files, ...item }) => ({ ...item, files: files.map(({ content: _, ...file }) => file) }))
     },
     null,

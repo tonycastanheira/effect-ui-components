@@ -8,12 +8,12 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/icon",
-    "@fibre/progress",
-    "@fibre/progress-ring",
-    "@fibre/quiz-question",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/progress",
+    "@effect-ui-components/progress-ring",
+    "@effect-ui-components/quiz-question",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

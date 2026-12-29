@@ -5,7 +5,7 @@
   "title": "Field",
   "description": "A control with its label, hint and error tied to it, so screen readers hear all three and the error is announced.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

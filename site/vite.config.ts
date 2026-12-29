@@ -19,7 +19,7 @@ const guides = writeGuidePages(import.meta.dirname)
 // Each component's API, read from its source, as `api/<name>.json`: served on
 // request while developing, so it follows edits, and written out by the build.
 const api = (): Plugin => ({
-  name: "fibre-api",
+  name: "effect-ui-components-api",
   configureServer: (server) => {
     server.middlewares.use((request, response, next) => {
       const name = request.url?.match(/\/api\/([a-z0-9-]+)\.json(\?|$)/)?.[1]
@@ -49,7 +49,7 @@ const search = (): Plugin => {
     }))
   const types: Record<string, string> = { js: "text/javascript", json: "application/json", css: "text/css" }
   return {
-    name: "fibre-search",
+    name: "effect-ui-components-search",
     configureServer: (server) => {
       server.watcher.on("change", (file) => {
         if (/[/\\](content[/\\][^/\\]+\.md|ROADMAP\.md)$/.test(file)) files = undefined
@@ -76,8 +76,8 @@ const search = (): Plugin => {
 // Every page the build writes.
 const input = ["site/index.html", "site/components.html", "site/design.html", "site/icons.html", "site/agent.html", ...pages, ...guides]
 
-// Fibre's own source: the components, `cn`, and the package's modules.
-const fibreSource = new RegExp(`^${join(import.meta.dirname, "..").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\\\/](ui|lib|src)[\\\\/]`)
+// The package's own source: the components, `cn`, and the package's modules.
+const packageSource = new RegExp(`^${join(import.meta.dirname, "..").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\\\/](ui|lib|src)[\\\\/]`)
 
 // The showcase site: `bun run dev` serves it on port 5200, and
 // `bun run site:build` writes it to `dist-site/` for GitHub Pages.
@@ -109,7 +109,7 @@ export default defineConfig({
       input,
       // Left to itself, the bundler gives each component its own file, as the
       // examples share them, so a page asked for 250 files: a second or more
-      // on a real connection even when they were cached. Effect, and Fibre's
+      // on a real connection even when they were cached. Effect, and our
       // own source, each go in one file instead. The PDF, editor and video
       // libraries keep their own files, loaded when a page uses them.
       // `e2e/page-weight.e2e.ts` keeps the count down.
@@ -117,7 +117,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: "effect", test: /[\\/]node_modules[\\/]effect[\\/]/, priority: 2 },
-            { name: "fibre", test: fibreSource, priority: 1 }
+            { name: "components", test: packageSource, priority: 1 }
           ]
         }
       }

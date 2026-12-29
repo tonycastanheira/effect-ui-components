@@ -4,15 +4,15 @@ description: One stylesheet names every role, radius and shadow for Tailwind CSS
 
 # Tailwind CSS
 
-`fibre-ui/tailwind.css` is a stylesheet for Tailwind CSS 4. It names every colour role as a Tailwind colour, maps the radii, shadows, fonts, spacing and motion to the theme's variables, adds a `dark:` variant for the `dark` class, and sets a few base defaults every component relies on. It holds no colours of its own: the values come from the CSS that [`Theme.toCss`](themes.html) writes.
+`effect-ui-components/tailwind.css` is a stylesheet for Tailwind CSS 4. It names every colour role as a Tailwind colour, maps the radii, shadows, fonts, spacing and motion to the theme's variables, adds a `dark:` variant for the `dark` class, and sets a few base defaults every component relies on. It holds no colours of its own: the values come from the CSS that [`Theme.toCss`](themes.html) writes.
 
 ## Set it up
 
-Import Tailwind, then Fibre's stylesheet, then your themes:
+Import Tailwind, then Effect UI Components' stylesheet, then your themes:
 
 ```css
 @import "tailwindcss";
-@import "fibre-ui/tailwind.css";
+@import "effect-ui-components/tailwind.css";
 @import "./themes.css";
 ```
 
@@ -20,13 +20,13 @@ Import Tailwind, then Fibre's stylesheet, then your themes:
 
 ```ts
 import { writeFileSync } from "node:fs"
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 import { acme } from "./theme.ts"
 
 writeFileSync("src/themes.css", [
-  Theme.toCss({ theme: Theme.fibre, isDefault: true }),
+  Theme.toCss({ theme: Theme.base, isDefault: true }),
   Theme.toCss({ theme: acme }),
-  Theme.toTailwindCss({ themes: [Theme.fibre, acme] })
+  Theme.toTailwindCss({ themes: [Theme.base, acme] })
 ].join("\n"))
 ```
 
@@ -90,18 +90,18 @@ The stylesheet also sets, in Tailwind's base layer:
 - **Balanced headings.** `h1` to `h4` balance their lines, and paragraphs, list items and quotes avoid a lone last word.
 - **Links in running text**, a link with no class, take the text colour with a thin underline set clear of the letters.
 - **Reduced motion.** For people who ask for it, every animation and transition finishes at once, a looping animation runs once and stops, and smooth scrolling is turned off.
-- A disabled control shows the not-allowed cursor, selected text takes a tint of `brand`, and Lucide icons drawn by `@fibre/icon` get a stroke of 1.75 through `--icon-stroke` (see [Icons](icons.html)).
+- A disabled control shows the not-allowed cursor, selected text takes a tint of `brand`, and Lucide icons drawn by `@effect-ui-components/icon` get a stroke of 1.75 through `--icon-stroke` (see [Icons](icons.html)).
 
 They sit in Tailwind's base layer, and most are wrapped in `:where()`, so any class you put on an element wins over them. The reduced-motion rule is the exception: it uses `!important`, so a class with its own duration can't bring motion back.
 
 ## Custom tokens
 
-The roles are named once, in `fibre-ui/tailwind.css`. A token you add in a theme's `custom` needs naming too. `Theme.toTailwindCss` writes the `@theme` block for it:
+The roles are named once, in `effect-ui-components/tailwind.css`. A token you add in a theme's `custom` needs naming too. `Theme.toTailwindCss` writes the `@theme` block for it:
 
 ```ts
 const acme = Theme.make({
   name: "acme",
-  from: Theme.fibre,
+  from: Theme.base,
   custom: { "highlight": { light: "#7c3aed", dark: "#a78bfa" } }
 })
 
@@ -114,8 +114,8 @@ Theme.toTailwindCss({ themes: [acme] })
 }
 ```
 
-Add the output to the same stylesheet, after Fibre's, and `bg-highlight`, `text-highlight` and the rest follow the theme. Give it every theme the page can pick. A token that one theme lacks is still named, and shows as no colour under that theme.
+Add the output to the same stylesheet, after Effect UI Components' stylesheet, and `bg-highlight`, `text-highlight` and the rest follow the theme. Give it every theme the page can pick. A token that one theme lacks is still named, and shows as no colour under that theme.
 
 ## Coming from shadcn
 
-The names follow shadcn's CSS variables, so `bg-background`, `text-muted-foreground`, `border-input` and `ring-ring` mean what they do there. Fibre adds roles of its own, such as `brand`, `success`, `warning` and the agent states, and never renames one. The [design page](../design.html) shows the whole system in the theme you pick.
+The names follow shadcn's CSS variables, so `bg-background`, `text-muted-foreground`, `border-input` and `ring-ring` mean what they do there. Effect UI Components adds roles of its own, such as `brand`, `success`, `warning` and the agent states, and never renames one. The [design page](../design.html) shows the whole system in the theme you pick.

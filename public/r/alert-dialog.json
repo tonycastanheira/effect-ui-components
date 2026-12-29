@@ -5,8 +5,8 @@
   "title": "Alert dialog",
   "description": "A dialog that asks before something can't be undone: focus starts on Cancel, and a press outside doesn't close it.",
   "registryDependencies": [
-    "@fibre/dialog",
-    "@fibre/utils"
+    "@effect-ui-components/dialog",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

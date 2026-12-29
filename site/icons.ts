@@ -1,5 +1,5 @@
 // The site's icons, by the names the pages use, drawn from Lucide with
-// Fibre's `Icon` part, so they follow the theme's stroke like any app's.
+// our `Icon` part, so they follow the theme's stroke like any app's.
 // Each is decoration: the button or link around it carries the name.
 import type { Html } from "effect/ui/html"
 import {

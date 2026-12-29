@@ -34,7 +34,7 @@ h.button.attrs({ type: "button", "aria-label": "Download" }).children(Icon(h, { 
     "It draws in `currentColor`, so it takes the text colour around it and meets the same contrast. Don't let colour alone carry meaning: a red icon still needs a word or a label.",
     "Its strokes are `stroke` lines, so Windows high contrast draws them in the system's text colour."
   ],
-  motion: "Nothing moves. Animate it only with classes of your own, and let Fibre UI's stylesheet stop them when reduced motion is asked for.",
+  motion: "Nothing moves. Animate it only with classes of your own, and let Effect UI Components' stylesheet stop them when reduced motion is asked for.",
   responsive: "It is `size-4` (16px) unless `class` sets another size, and doesn't shrink in a flex row. Its stroke is the theme's `--icon-stroke` on Lucide's 24 unit grid, so a smaller icon draws thinner lines; `absoluteStroke` keeps them the same width in pixels at any size. As part of a button, the button sets the size to tap, not the icon.",
   aiNotes: [
     "Import icons by name from `lucide`, such as `import { ChevronDown } from \"lucide\"`, never from `lucide-react`: this is not React.",

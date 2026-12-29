@@ -27,7 +27,7 @@ export const writeGuidePages = (folder: string): ReadonlyArray<string> => {
   return order.map((slug) => {
     const { description, title } = readPage(folder, slug)
     const html = template
-      .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}: Fibre UI docs</title>`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}: Effect UI Components docs</title>`)
       .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${escape(description)}"`)
       .replace("<body>", `<body data-page="${escape(slug)}" data-root="../">`)
       .replace('src="./gallery.ts"', 'src="../guide.ts"')

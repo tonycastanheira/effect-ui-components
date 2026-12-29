@@ -5,8 +5,8 @@
   "title": "Range calendar",
   "description": "A calendar that picks a first and a last day; it moves by keyboard like a calendar and shows the range as you go.",
   "registryDependencies": [
-    "@fibre/calendar",
-    "@fibre/utils"
+    "@effect-ui-components/calendar",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

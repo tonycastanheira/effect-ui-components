@@ -5,16 +5,16 @@ import { Effect, Schema } from "effect"
 import type { View } from "effect/ui"
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 import { version } from "../package.json"
 import { cn } from "#lib/cn"
 import { Icon } from "./icons.ts"
 
 const style = document.createElement("style")
-style.textContent = [Theme.toCss({ theme: Theme.fibre, isDefault: true }), Theme.toCss({ theme: Theme.effect })].join("\n")
+style.textContent = [Theme.toCss({ theme: Theme.base, isDefault: true }), Theme.toCss({ theme: Theme.effect })].join("\n")
 document.head.append(style)
 
-export const repository = "https://github.com/tonycastanheira/fibre-ui"
+export const repository = "https://github.com/tonycastanheira/effect-ui-components"
 
 /**
  * The way back to the site's top folder: "./" on the home and overview
@@ -44,7 +44,7 @@ export const buttonLink = (variant: "primary" | "secondary" = "secondary"): stri
 /** A section's heading, in the size every section of the site uses. */
 export const sectionTitle = "m-0 mt-3 max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-[39px] sm:leading-[1.15]"
 
-const ThemeName = Schema.Literals(["fibre", "effect"])
+const ThemeName = Schema.Literals(["base", "effect"])
 
 // The colour scheme and theme go on the root element, and are remembered.
 // Each page's head reads them back before the first paint.
@@ -53,7 +53,7 @@ const Apply = Command.make("site/Apply", { args: { theme: ThemeName, dark: Schem
     document.documentElement.dataset.theme = theme
     document.documentElement.classList.toggle("dark", dark)
     try {
-      localStorage.setItem("fibre-site", JSON.stringify({ theme, dark }))
+      localStorage.setItem("effect-ui-components-site", JSON.stringify({ theme, dark }))
     } catch {
       // Private browsing can refuse storage; the choice lasts the visit.
     }
@@ -89,7 +89,7 @@ const Header = Html.component({
   message: Message
 }).make({
   init: () => ({
-    theme: document.documentElement.dataset.theme === "effect" ? "effect" as const : "fibre" as const,
+    theme: document.documentElement.dataset.theme === "effect" ? "effect" as const : "base" as const,
     dark: document.documentElement.classList.contains("dark")
   }),
   update: {
@@ -102,7 +102,7 @@ const Header = Html.component({
       h.div.class("flex min-h-16 flex-wrap items-center gap-x-2 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0").children(
         h.a.attr("href", `${root}index.html`).class(
           "mr-4 flex items-center gap-2 text-[17px] font-semibold tracking-tight whitespace-nowrap text-foreground no-underline"
-        ).children(Logo(h), "Fibre UI"),
+        ).children(Logo(h), "Effect UI Components"),
         // On a phone the links take a row of their own, under the logo.
         h.nav.attr("aria-label", "Site").class("order-last -mx-2 w-full overflow-x-auto sm:order-none sm:mx-0 sm:w-auto").children(
           h.ul.class("m-0 flex list-none items-center gap-1 p-0").children(
@@ -123,9 +123,9 @@ const Header = Html.component({
                 "uppercase hover:text-foreground"
             )
             .attr("aria-label", "Theme")
-            .on("change", ({ value }) => Message.PickedTheme({ theme: value === "effect" ? "effect" : "fibre" }))
+            .on("change", ({ value }) => Message.PickedTheme({ theme: value === "effect" ? "effect" : "base" }))
             .children(
-              h.option.attrs({ value: "fibre" }).selected(model.theme === "fibre").children("Fibre"),
+              h.option.attrs({ value: "base" }).selected(model.theme === "base").children("Base"),
               h.option.attrs({ value: "effect" }).selected(model.theme === "effect").children("Effect")
             ),
           h.a.attr("href", repository).class(
@@ -210,11 +210,11 @@ const Footer = <Msg>(h: Html.H<Msg>) =>
       ),
       h.div.class("mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-8").children(
         h.a.attr("href", `${root}index.html`).class("flex items-center gap-2 text-[17px] font-semibold tracking-tight text-foreground no-underline")
-          .children(Logo(h), "Fibre UI"),
+          .children(Logo(h), "Effect UI Components"),
         h.p.class("m-0 text-[13px] text-muted-foreground").children("MIT licensed")
       ),
       h.p.class("m-0 mt-6 max-w-2xl text-[13px] text-muted-foreground").children(
-        "Fibre UI is a community project. It is not affiliated with or endorsed by Effectful Technologies."
+        "Effect UI Components is a community project. It is not affiliated with or endorsed by Effectful Technologies."
       )
     )
   )

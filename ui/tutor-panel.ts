@@ -3,7 +3,7 @@ import { Command, Mount, UiSchema } from "effect/ui"
 import type { View } from "effect/ui"
 import { Html, HtmlCommand, type HtmlKeyboard, HtmlSubscription } from "effect/ui/html"
 import { Dismissal, Drawer } from "effect/ui/kit"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import { X } from "lucide"
 import { cn } from "#lib/cn"
 import { buttonVariants } from "#ui/button"
@@ -170,7 +170,7 @@ const Events = UiSchema.TaggedEnum({
  * page keeps its own.
  */
 const TrackEscape = Mount.makeStream(
-  "fibre/TutorPanelTrackEscape",
+  "effect-ui-components/TutorPanelTrackEscape",
   { args: {} },
   (node: HTMLElement) => {
     const argsOf = (inside: boolean): Dismissal.TrackDismissalArgs => ({ reasons: inside ? ["escape-key"] : [] })

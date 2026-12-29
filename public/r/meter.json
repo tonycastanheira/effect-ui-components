@@ -5,7 +5,7 @@
   "title": "Meter",
   "description": "A measure within a known range, such as storage used. Screen readers hear it as a meter with its label and value.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

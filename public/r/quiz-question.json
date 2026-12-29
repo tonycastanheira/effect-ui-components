@@ -8,16 +8,16 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/checkbox",
-    "@fibre/checkbox-group",
-    "@fibre/icon",
-    "@fibre/input",
-    "@fibre/radio-group",
-    "@fibre/segmented-control",
-    "@fibre/sortable-list",
-    "@fibre/textarea",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/checkbox",
+    "@effect-ui-components/checkbox-group",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/input",
+    "@effect-ui-components/radio-group",
+    "@effect-ui-components/segmented-control",
+    "@effect-ui-components/sortable-list",
+    "@effect-ui-components/textarea",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

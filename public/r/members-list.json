@@ -5,9 +5,9 @@
   "title": "Members List",
   "description": "A team's members with a role picker and remove button named for each person, and invited people marked.",
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/input",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/input",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

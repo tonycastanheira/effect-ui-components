@@ -8,10 +8,10 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/icon",
-    "@fibre/progress",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/progress",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

@@ -37,7 +37,7 @@ const markedClass = "ps-8"
 const chevron = <Msg>(h: Html.H<Msg>, icon: IconNode, className: string) => Icon(h, { icon, class: className })
 
 /**
- * The button that opens the menu, drawn as a Fibre `Button` (`outline` by
+ * The button that opens the menu, drawn as a styled `Button` (`outline` by
  * default). It says it opens a menu and whether it is open, and keeps the
  * accent fill while the menu is open. Put a `MenuChevron` after the label.
  */
@@ -99,7 +99,7 @@ export const MenuPositioner = <Msg>(
   menu.positioner(h.div.class(cn("z-50 m-0 overflow-visible border-0 bg-transparent p-0 text-inherit outline-none", options.class)))
 
 /**
- * The menu's surface, Fibre's shared floating box. It is at least 200px or
+ * The menu's surface, the shared floating box. It is at least 200px or
  * the trigger's width, at most 320px or the room beside the trigger, and
  * scrolls when it is taller than the room left. Opened from the keyboard it
  * shows at once; with the pointer it fades and grows from the trigger.

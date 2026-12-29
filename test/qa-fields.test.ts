@@ -133,7 +133,7 @@ describe("form", () => {
       })
     ))
 
-  test("the card example uses Fibre's 6px radius", () => {
+  test("the card example uses the base 6px radius", () => {
     expect(readFileSync("site/examples/form/02-in-a-card-with-cancel.ts", "utf8")).toContain("rounded-md border bg-card")
   })
 })

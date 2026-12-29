@@ -82,7 +82,7 @@ Menu(h, {
     "List every item's `value` and `label` in `props.items`, in the order they're drawn. Typeahead and filtering read `label` from there, not from the markup.",
     "A checkbox or radio item is checked by `checked: true` in its `items` entry. Update it from `Picked`, which reports `checked`.",
     "`MenuItem` closes the menu when picked; link, checkbox and radio items don't. Pass `closeOnClick` to change that.",
-    "`MenuTrigger` is a Fibre `Button`, `outline` by default: pass `variant` and `size` as you would to `Button`.",
+    "`MenuTrigger` is a styled `Button`, `outline` by default: pass `variant` and `size` as you would to `Button`.",
     "A submenu is another `Menu` drawn inside the popup, with `parentItem` set to the item's value, opened by `MenuSubTrigger`. Own its `open` like the root's.",
     "`MenuEmpty` returns `undefined` while there are matches: chain with `?.children(...)`.",
     "Use `MenuLinkItem` for items that go to another page, so they are real links.",

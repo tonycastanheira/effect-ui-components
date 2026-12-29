@@ -1,12 +1,12 @@
 ---
-description: What Fibre UI promises about contrast, keyboard, focus, colour and motion, how each promise is checked, and what stays your app's job.
+description: What Effect UI Components promises about contrast, keyboard, focus, colour and motion, how each promise is checked, and what stays your app's job.
 ---
 
 # Accessibility
 
-Fibre UI aims to be accessible by default: you shouldn't have to fix a component before everyone can use it. This page says what it promises, how each promise is tested, and what only your app can do.
+Effect UI Components aims to be accessible by default: you shouldn't have to fix a component before everyone can use it. This page says what it promises, how each promise is tested, and what only your app can do.
 
-## What Fibre promises
+## What Effect UI Components promises
 
 ### Contrast you can read
 
@@ -16,7 +16,7 @@ These numbers are measured, not eyeballed. `Theme.audit` works out every pair fr
 
 ### Everything works by keyboard
 
-Each component is written on the Effect UI kit, `effect/ui/kit`. The kit gives the behaviour, the keyboard and the ARIA: roles, states, labels and where focus goes. Fibre gives the look. Even `sortable-list`, which you reorder by dragging, is the kit's `SortableList` underneath, so every row also moves with the arrow keys.
+Each component is written on the Effect UI kit, `effect/ui/kit`. The kit gives the behaviour, the keyboard and the ARIA: roles, states, labels and where focus goes. Effect UI Components gives the look. Even `sortable-list`, which you reorder by dragging, is the kit's `SortableList` underneath, so every row also moves with the arrow keys.
 
 ### Focus you can see
 
@@ -24,7 +24,7 @@ Everything reached by keyboard shows a 2 pixel outline in the theme's `ring` col
 
 ### Status is never colour alone
 
-Calm colour is one of Fibre's principles: neutrals carry the page, and colour marks what matters. But a colour doesn't tell everyone, so status always comes with a word or an icon:
+Calm colour is one of Effect UI Components' principles: neutrals carry the page, and colour marks what matters. But a colour doesn't tell everyone, so status always comes with a word or an icon:
 
 - `agent-status` shows a run's state as an icon and a word;
 - `status-dot` always comes with its word;
@@ -54,7 +54,7 @@ Every component takes all of its text through its options, with English defaults
 - `test/Theme.test.ts` audits the starter themes' contrast.
 - `test/components.test.ts` and the tests beside it mount components with Effect UI's test host, `TestHost` from `effect/ui/testing`, then press keys, type and click, and check roles, names, ARIA attributes and where focus goes.
 - `test/labels.test.ts` draws each component with every label replaced, and fails if any English default still shows, as text or as an attribute a person can hear or read.
-- `test/tailwind.test.ts` runs Tailwind's compiler over `fibre-ui/tailwind.css` and checks the classes it writes.
+- `test/tailwind.test.ts` runs Tailwind's compiler over `effect-ui-components/tailwind.css` and checks the classes it writes.
 
 ### In a real browser
 
@@ -65,7 +65,7 @@ bun run test:browser
 This builds the site, serves it on port 5201 and runs `e2e/site.e2e.ts` and the other Playwright tests in Chromium. It runs axe-core, the checker behind most accessibility tools, with real layout, so colour contrast is measured on the page:
 
 - the home, components, design, icons and agent pages, in both themes, light and dark;
-- every component page, in the Fibre theme light and the Effect theme dark.
+- every component page, in the Base theme light and the Effect theme dark.
 
 The same tests check what the unit tests' host can't show: real focus, dragging, and the keyboard in the command palette, the tree view, the resizable panels and the icons page.
 

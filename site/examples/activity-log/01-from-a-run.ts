@@ -1,5 +1,5 @@
 import type { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ActivityLog, activityOf } from "#ui/activity-log"
 
 export const meta = { title: "From a run", about: "`activityOf(run)` lists each tool call, then each step under way. Map the result to name tools for people." }

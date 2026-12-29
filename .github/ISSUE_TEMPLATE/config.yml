@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: A security problem
-    url: https://github.com/tonycastanheira/fibre-ui/security/advisories/new
+    url: https://github.com/tonycastanheira/effect-ui-components/security/advisories/new
     about: Report it privately, not in an issue.

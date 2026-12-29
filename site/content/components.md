@@ -1,24 +1,24 @@
 ---
-description: How a Fibre component is built, styled, translated and added to your project.
+description: How an Effect UI Components component is built, styled, translated and added to your project.
 ---
 
 # Components
 
-A Fibre component is a TypeScript file in your project's `ui/` folder. The shadcn CLI copies it there, with the components it uses, and from then on it is your code: change it as you like.
+An Effect UI Components component is a TypeScript file in your project's `ui/` folder. The shadcn CLI copies it there, with the components it uses, and from then on it is your code: change it as you like.
 
-## The kit gives the behaviour, Fibre gives the look
+## The kit gives the behaviour, Effect UI Components gives the look
 
-Most components are written on Effect UI's kit, `effect/ui/kit`. The kit is headless: it keeps the state, generates the ids, handles the keyboard and focus, and sets the ARIA attributes, but draws nothing of its own. Fibre adds the classes, from the theme's roles, and the blocks built from them, such as a pricing table or a tool call.
+Most components are written on Effect UI's kit, `effect/ui/kit`. The kit is headless: it keeps the state, generates the ids, handles the keyboard and focus, and sets the ARIA attributes, but draws nothing of its own. Effect UI Components adds the classes, from the theme's roles, and the blocks built from them, such as a pricing table or a tool call.
 
-So a Fibre dialog traps focus, closes on Escape and gives focus back to its trigger because the kit's `Dialog` does. What Fibre decides is how it looks: the backdrop, the popup's surface and shadow, the size and the motion.
+So a dialog traps focus, closes on Escape and gives focus back to its trigger because the kit's `Dialog` does. What Effect UI Components decides is how it looks: the backdrop, the popup's surface and shadow, the size and the motion.
 
 ## Two shapes
 
-Fibre components come in two shapes, depending on how many elements the kit component has.
+Components come in two shapes, depending on how many elements the kit component has.
 
 ### Parts around a kit component
 
-A kit component with several parts, such as `Dialog`, `Field`, `Menu`, `Popover`, `Select`, `Tabs` or `Tooltip`, hands its parts to a `view` function. You call the kit component yourself, and Fibre gives one function per part that styles it:
+A kit component with several parts, such as `Dialog`, `Field`, `Menu`, `Popover`, `Select`, `Tabs` or `Tooltip`, hands its parts to a `view` function. You call the kit component yourself, and Effect UI Components gives one function per part that styles it:
 
 ```ts
 import { Field } from "effect/ui/kit"
@@ -47,7 +47,7 @@ import { Button } from "#ui/button"
 Button(h, { variant: "outline", size: "sm", onPress: Message.Saved() }).children("Save")
 ```
 
-Fibre's own blocks are whole components too. Most are plain functions of `h` and options, such as `CodeBlock`. A few keep state of their own and are Effect UI components, such as `CopyButton`, which remembers whether it has just copied. These take a `key` and `props`:
+Our blocks are whole components too. Most are plain functions of `h` and options, such as `CodeBlock`. A few keep state of their own and are Effect UI components, such as `CopyButton`, which remembers whether it has just copied. These take a `key` and `props`:
 
 ```ts
 CopyButton(h, { key: "copy-command", props: { text: "bun add effect", label: "Copy the command" } })
@@ -84,9 +84,9 @@ CodeBlock(h, {
 
 ## Components that use other components
 
-Components import each other as `#ui/<name>` and `cn` as `#lib/cn`. The registry reads those imports: each one becomes a `registryDependencies` entry, so adding `@fibre/code-block` also adds `@fibre/copy-button` and `@fibre/utils`. An npm package a component imports, such as `lucide`, becomes a `dependencies` entry, and the CLI installs it. [Installation](installation.html) shows the `imports` in `package.json` that make `#ui/` and `#lib/` resolve.
+Components import each other as `#ui/<name>` and `cn` as `#lib/cn`. The registry reads those imports: each one becomes a `registryDependencies` entry, so adding `@effect-ui-components/code-block` also adds `@effect-ui-components/copy-button` and `@effect-ui-components/utils`. An npm package a component imports, such as `lucide`, becomes a `dependencies` entry, and the CLI installs it. [Installation](installation.html) shows the `imports` in `package.json` that make `#ui/` and `#lib/` resolve.
 
-A new release of Fibre UI changes nothing in your project. Your copy only changes when you add the component again.
+A new release of Effect UI Components changes nothing in your project. Your copy only changes when you add the component again.
 
 ## What there is
 
@@ -114,4 +114,4 @@ Each component has a page in the gallery, and every page reads the same way:
 4. the API, read from the component's source, so it can't drift from it;
 5. the guidelines: when to use it, how it reads to a screen reader, and its keyboard.
 
-The page also gives the command that adds it, such as `bunx shadcn@latest add @fibre/dialog`.
+The page also gives the command that adds it, such as `bunx shadcn@latest add @effect-ui-components/dialog`.

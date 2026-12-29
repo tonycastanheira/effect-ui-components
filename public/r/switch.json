@@ -5,7 +5,7 @@
   "title": "Switch",
   "description": "A setting that is on or off and takes effect at once; screen readers hear it as a switch.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

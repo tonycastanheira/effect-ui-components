@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 import type { OutlineSection } from "#ui/course-outline"
 import { CoursePlayer } from "#ui/course-player"
 import { playground } from "../playground.ts"

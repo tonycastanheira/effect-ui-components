@@ -13,7 +13,7 @@ export default {
     { text: "A full log of every event in a run.", instead: "activity-log" }
   ],
   usage: `
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ToolCall } from "#ui/tool-call"
 
 // \`call\` is a \`Run.ToolCall\` from the run's items:

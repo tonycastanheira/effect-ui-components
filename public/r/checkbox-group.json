@@ -8,9 +8,9 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/checkbox",
-    "@fibre/icon",
-    "@fibre/utils"
+    "@effect-ui-components/checkbox",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

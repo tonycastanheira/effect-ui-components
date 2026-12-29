@@ -5,8 +5,8 @@
   "title": "Button",
   "description": "Runs one action when pressed with a click, Enter or Space; a loading button stays focusable so screen readers keep their place.",
   "registryDependencies": [
-    "@fibre/spinner",
-    "@fibre/utils"
+    "@effect-ui-components/spinner",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

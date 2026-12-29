@@ -316,7 +316,7 @@ const Events = UiSchema.TaggedEnum({
 
 // Reads the dropped file in a command, as `HtmlFiles` asks. A new file
 // cancels the read of the one before.
-const ReadCsv = Command.make("fibre/InviteFormReadCsv", { args: { file: Schema.instanceOf(File) }, mode: "switch" }, ({ file }) =>
+const ReadCsv = Command.make("effect-ui-components/InviteFormReadCsv", { args: { file: Schema.instanceOf(File) }, mode: "switch" }, ({ file }) =>
   HtmlFiles.readAsText(file).pipe(
     Effect.match({
       onSuccess: (text) => Message.Read({ name: file.name, text }),
@@ -663,7 +663,7 @@ const Internal = Html.component({
 // After a send the app gives the form a new `id`, so the pressed button goes
 // with the old form and focus would go to the page. It goes to the new
 // form's tab instead, ready for the next invites.
-const KeepFocus = Mount.make("fibre/InviteFormKeepFocus", {}, (form: HTMLElement) =>
+const KeepFocus = Mount.make("effect-ui-components/InviteFormKeepFocus", {}, (form: HTMLElement) =>
   Effect.acquireRelease(
     Effect.sync(() => form.parentElement),
     (parent) =>

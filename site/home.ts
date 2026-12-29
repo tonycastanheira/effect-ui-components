@@ -1,4 +1,4 @@
-// The home page: what Fibre UI is, a board of live components from across the
+// The home page: what Effect UI Components is, a board of live components from across the
 // catalogue, every group with a few of its components, a live agent, the
 // theme's colours, and how to install it.
 import { Effect, Layer, Schema } from "effect"
@@ -69,12 +69,12 @@ import { buttonLink, Eyebrow, page, sectionTitle } from "./shell.ts"
 
 const registries = `{
   "registries": {
-    "@fibre": "https://tonycastanheira.github.io/fibre-ui/r/{name}.json"
+    "@effect-ui-components": "https://tonycastanheira.github.io/effect-ui-components/r/{name}.json"
   }
 }`
 
 // The command in the hero, which a visitor copies to add their first components.
-const one = "bunx shadcn@latest add @fibre/app-shell @fibre/data-table"
+const one = "bunx shadcn@latest add @effect-ui-components/app-shell @effect-ui-components/data-table"
 
 const swatches = [
   ["background", "Background"],
@@ -140,10 +140,10 @@ const solves: ReadonlyArray<{
 ]
 
 const steps = [
-  ["Name the registry", "Add Fibre UI's to components.json, as on the right."],
-  ["Add a component", "The shadcn CLI copies it into your project, with the Fibre pieces it builds on."],
-  ["Pick a theme", "Start from Fibre or Effect, or make your own from either and write it out as CSS."],
-  ["Build the screens", "Forms, data, navigation and layout come as source; an agent app adds the fibre-ui package for Run."]
+  ["Name the registry", "Add Effect UI Components' registry to components.json, as on the right."],
+  ["Add a component", "The shadcn CLI copies it into your project, with the components it builds on."],
+  ["Pick a theme", "Start from Base or Effect, or make your own from either and write it out as CSS."],
+  ["Build the screens", "Forms, data, navigation and layout come as source; an agent app adds the effect-ui-components package for Run."]
 ] as const
 
 const check = "mt-0.5 size-4 shrink-0 text-agent-done"
@@ -167,14 +167,14 @@ Icon(h, { icon: Rocket, label: "Launch" })`
 const question: QuizQuestionData = {
   id: "home-question",
   kind: "single",
-  prompt: "Where does a Fibre UI component's code live once you add it?",
+  prompt: "Where does an Effect UI Components component's code live once you add it?",
   options: [
     { id: "package", text: "In a package you can't change" },
     { id: "project", text: "In your own project, as source" },
     { id: "cdn", text: "On a CDN, loaded at run time" }
   ],
   correct: ["project"],
-  explanation: "The shadcn CLI copies the file into your project, with the Fibre pieces it builds on, so you can change any of it."
+  explanation: "The shadcn CLI copies the file into your project, with the components it builds on, so you can change any of it."
 }
 
 const quizId = "home-quiz"
@@ -266,7 +266,7 @@ const Home = Html.component({
             h.h1.class("mx-auto mt-5 mb-0 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-[54px] sm:leading-[1.1]")
               .children("The design system for Effect UI apps"),
             h.p.class("mx-auto mt-5 mb-0 max-w-2xl text-lg text-pretty text-muted-foreground").children(
-              "Every Effect UI kit control in Fibre's style, and what's built from them: forms, tables, charts, ",
+              "Every Effect UI kit control styled to match, and what's built from them: forms, tables, charts, ",
               "a rich text editor, a PDF viewer, landing pages, app screens, courses, agent blocks and every Lucide icon. ",
               "Themes you own, checked by Schema. All of it installs as source."
             ),
@@ -296,7 +296,7 @@ const Home = Html.component({
           )
         ),
         // The numbers
-        h.section.attr("aria-label", "Fibre UI in numbers").class("border-b px-5 py-10 sm:px-10").children(
+        h.section.attr("aria-label", "Effect UI Components in numbers").class("border-b px-5 py-10 sm:px-10").children(
           StatsBand(h, {
             stats: [
               { value: String(componentCount), label: "Components" },
@@ -473,7 +473,7 @@ const Home = Html.component({
                   placeholder: "Write the release notes…",
                   content:
                     "<h2>Release 0.2</h2><p>Every component now follows the <strong>density</strong> token, and the " +
-                    "<a href=\"https://github.com/tonycastanheira/fibre-ui\">changelog</a> lists the rest.</p>" +
+                    "<a href=\"https://github.com/tonycastanheira/effect-ui-components\">changelog</a> lists the rest.</p>" +
                     "<ul><li><p>A PDF viewer with find and zoom</p></li><li><p>Charts with their numbers as a table</p></li></ul>" +
                     "<h3>Fixed</h3><ol><li><p>The sidebar keeps its place between pages</p></li>" +
                     "<li><p>A late echo from the video no longer undoes a newer request</p></li></ol>",
@@ -663,7 +663,7 @@ const Home = Html.component({
                 "Browse components"
               ),
               h.a.attr("href", "./guides/index.html").class(buttonLink()).children("Read the docs"),
-              h.a.attr("href", "https://github.com/tonycastanheira/fibre-ui/blob/main/ROADMAP.md").class(buttonLink()).children("Read the roadmap")
+              h.a.attr("href", "https://github.com/tonycastanheira/effect-ui-components/blob/main/ROADMAP.md").class(buttonLink()).children("Read the roadmap")
             )
           )
         )

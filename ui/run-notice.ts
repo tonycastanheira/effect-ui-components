@@ -1,6 +1,6 @@
 import type { Html } from "effect/ui/html"
 import { CircleStop, type IconNode, Info, TriangleAlert } from "lucide"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { cn } from "#lib/cn"
 import { buttonVariants } from "#ui/button"
 import { Icon } from "#ui/icon"

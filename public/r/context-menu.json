@@ -5,8 +5,8 @@
   "title": "Context menu",
   "description": "A menu that opens at the pointer on a right click or long press, and from the keyboard with Shift+F10.",
   "registryDependencies": [
-    "@fibre/menu",
-    "@fibre/utils"
+    "@effect-ui-components/menu",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

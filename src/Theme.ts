@@ -2,14 +2,14 @@
  * A theme as a Schema: the colours of each role in light and dark, the shape
  * (fonts and radius), and any tokens of your own.
  *
- * A design system built on Fibre UI starts here. Take a theme that is close,
+ * A design system built on Effect UI Components starts here. Take a theme that is close,
  * change what differs with `make`, add the tokens only your product needs in
  * `custom`, and write it out with `toCss`. Every value is checked when the
  * theme is made, so a missing role or a misspelt token name fails at once,
  * not as a colour that quietly doesn't show.
  *
  * The roles use the same names as effectcn's CSS variables, so effectcn's
- * components take a Fibre UI theme as it is.
+ * components take an Effect UI Components theme as it is.
  *
  * @since 0.1.0
  */
@@ -17,7 +17,7 @@ import { Schema } from "effect"
 
 /**
  * A CSS colour: any value CSS accepts, such as `#18181a`, `oklch(…)` or
- * `color-mix(…)`. Fibre UI doesn't parse it; it has to be there and trimmed.
+ * `color-mix(…)`. Effect UI Components doesn't parse it; it has to be there and trimmed.
  *
  * @since 0.1.0
  */
@@ -162,11 +162,11 @@ const decode = Schema.decodeUnknownSync(Theme, { onExcessProperty: "error" })
  *
  * @example
  * ```ts
- * import { Theme } from "fibre-ui"
+ * import { Theme } from "effect-ui-components"
  *
  * const acme = Theme.make({
  *   name: "acme",
- *   from: Theme.fibre,
+ *   from: Theme.base,
  *   light: { brand: "#7c3aed", ring: "#7c3aed" },
  *   dark: { brand: "#a78bfa", ring: "#a78bfa" },
  *   custom: { "highlight": { light: "#7c3aed", dark: "#a78bfa" } }
@@ -241,7 +241,7 @@ export const toCss = ({ theme, isDefault = false }: { theme: Theme; isDefault?: 
 /**
  * Names your custom tokens as Tailwind colours, so `highlight` gives
  * `bg-highlight`, `text-highlight` and the rest. The roles are named once, in
- * `fibre-ui/tailwind.css`; this covers only what your themes add. Give every
+ * `effect-ui-components/tailwind.css`; this covers only what your themes add. Give every
  * theme the page can pick: a token that one of them lacks is still named, and
  * shows as no colour under that theme.
  *
@@ -464,12 +464,12 @@ export const effect: Theme = decode({
 })
 
 /**
- * Fibre UI's own theme: ink on a cool paper, with a deep teal brand.
+ * Effect UI Components' default theme: ink on a cool paper, with a deep teal brand.
  *
  * @since 0.1.0
  */
-export const fibre: Theme = decode({
-  name: "fibre",
+export const base: Theme = decode({
+  name: "base",
   shape: {
     ...fonts,
     radius: "6px",

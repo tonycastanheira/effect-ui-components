@@ -5,7 +5,7 @@
   "title": "App Shell",
   "description": "An app's frame: a sidebar, a top bar and a scrolling page, with a skip link; the sidebar goes on top on a phone.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

@@ -1,5 +1,5 @@
 // The feedback batch: dialog, alert dialog, drawer, toast, alert, empty,
-// skeleton and card, drawn with the kit and Fibre's styled parts.
+// skeleton and card, drawn with the kit and styled parts.
 import { Effect, Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

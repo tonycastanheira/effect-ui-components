@@ -5,7 +5,7 @@
   "title": "Button group",
   "description": "Two or more buttons joined into one control, which screen readers hear as a named group.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

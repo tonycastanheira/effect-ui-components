@@ -1,5 +1,5 @@
 import type { Html } from "effect/ui/html"
-import type { Run } from "fibre-ui"
+import type { Run } from "effect-ui-components"
 import { ChevronDown } from "lucide"
 import { cn } from "#lib/cn"
 import { AgentStateIcon } from "#ui/agent-status"

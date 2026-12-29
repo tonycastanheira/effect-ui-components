@@ -16,8 +16,8 @@ import { Eyebrow, page, root } from "./shell.ts"
 export { type GroupId, groups } from "./groups.ts"
 
 /**
- * One component's page. Every one installs as `@fibre/<name>`. `source`
- * says what it is: one of Fibre's blocks (`"fibre"`), or Fibre's styled
+ * One component's page. Every one installs as `@effect-ui-components/<name>`. `source`
+ * says what it is: one of our blocks (`"blocks"`), or a styled
  * version of an Effect UI kit component (`"kit"`).
  */
 export interface Entry<Msg> {
@@ -25,7 +25,7 @@ export interface Entry<Msg> {
   readonly title: string
   readonly about: string
   readonly group: GroupId
-  readonly source: "fibre" | "kit"
+  readonly source: "blocks" | "kit"
   readonly wide?: boolean
   readonly children: ReadonlyArray<View.Content<Msg>>
 }
@@ -62,7 +62,7 @@ export const docsLoaded: Promise<void> = current === undefined
 /** This page's docs, once `docsLoaded` has resolved. */
 export const pageDocs = (): PageDocs | undefined => loaded
 
-const navKey = "fibre-components-nav"
+const navKey = "effect-ui-components-nav"
 
 /**
  * Keeps the sidebar's place between component pages. Each page is a new
@@ -83,25 +83,25 @@ const KeepPlace = Mount.make("components/KeepPlace", {}, (nav: HTMLElement) =>
     return Component.noop
   }))
 
-const install = (entry: { readonly name: string }) => `bunx shadcn@latest add @fibre/${entry.name}`
+const install = (entry: { readonly name: string }) => `bunx shadcn@latest add @effect-ui-components/${entry.name}`
 
-const sourceLabel = { fibre: "Fibre UI", kit: "Fibre UI · on the Effect UI kit" } as const
+const sourceLabel = { blocks: "Effect UI Components", kit: "Effect UI Components · on the Effect UI kit" } as const
 
-/** Fibre UI's blocks and the kit components together, each group sorted by title. */
-const merge = <Msg>(fibre: ReadonlyArray<{ readonly id: GroupId; readonly entries: ReadonlyArray<Entry<Msg>> }>, extra: ReadonlyArray<Entry<Msg>>) =>
+/** The blocks and the kit components together, each group sorted by title. */
+const merge = <Msg>(blocks: ReadonlyArray<{ readonly id: GroupId; readonly entries: ReadonlyArray<Entry<Msg>> }>, extra: ReadonlyArray<Entry<Msg>>) =>
   groups.map((group) => ({
     ...group,
-    entries: [...(fibre.find((each) => each.id === group.id)?.entries ?? []), ...extra.filter((entry) => entry.group === group.id)]
+    entries: [...(blocks.find((each) => each.id === group.id)?.entries ?? []), ...extra.filter((entry) => entry.group === group.id)]
       .sort((a, b) => a.title.localeCompare(b.title))
   })).filter((group) => group.entries.length > 0)
 
 /** Draws the page the HTML asked for: the overview, or one component's page. */
 export const render = <Msg>(
   h: Html.H<Msg>,
-  fibre: ReadonlyArray<{ readonly id: GroupId; readonly entries: ReadonlyArray<Entry<Msg>> }>,
+  blocks: ReadonlyArray<{ readonly id: GroupId; readonly entries: ReadonlyArray<Entry<Msg>> }>,
   docs: PageDocs | undefined
 ) => {
-  const catalogue = merge(fibre, kitEntries(h))
+  const catalogue = merge(blocks, kitEntries(h))
   const all = catalogue.flatMap((group) => group.entries)
   const entry = all.find((each) => each.name === current)
   return page(h, {
@@ -132,7 +132,7 @@ const overview = <Msg>(
         `${options.count} components`
       ),
       h.p.class("m-0 mt-5 max-w-2xl text-lg text-pretty text-muted-foreground").children(
-        "Every component Fibre UI publishes: the controls the Effect UI kit provides, styled with Fibre's look, and the blocks built " +
+        "Every component Effect UI Components publishes: the controls the Effect UI kit provides, styled with our look, and the blocks built " +
           "from them. Each has its own page with a live demo and full documentation, and installs as source with the shadcn CLI."
       ),
       h.nav.attr("aria-label", "Groups").class("mt-8").children(
@@ -161,7 +161,7 @@ const overview = <Msg>(
             ).children(
               h.span.class("flex items-center justify-between gap-2").children(
                 h.span.class("font-semibold text-foreground").children(entry.title),
-                h.span.class("font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase").children(entry.source === "fibre" ? "fibre" : "kit")
+                h.span.class("font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase").children(entry.source === "blocks" ? "block" : "kit")
               ),
               h.span.class("text-pretty text-muted-foreground").children(entry.about)
             )

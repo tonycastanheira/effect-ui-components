@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
 import { dirname } from "node:path"
-import { Theme } from "fibre-ui"
+import { Theme } from "effect-ui-components"
 import { compile } from "tailwindcss"
 import { describe, expect, it } from "vitest"
 
@@ -17,16 +17,16 @@ const build = async ({ css, classes }: { css: string; classes: Array<string> }) 
     base: dirname(ours),
     loadStylesheet: async (id) => {
       const path =
-        id === "tailwindcss" ? require.resolve("tailwindcss/index.css") : id === "fibre-ui/tailwind.css" ? ours : id
+        id === "tailwindcss" ? require.resolve("tailwindcss/index.css") : id === "effect-ui-components/tailwind.css" ? ours : id
       return { path, base: dirname(path), content: await readFile(path, "utf8") }
     }
   })
   return compiler.build(classes)
 }
 
-const stylesheet = `@import "tailwindcss";\n@import "fibre-ui/tailwind.css";\n`
+const stylesheet = `@import "tailwindcss";\n@import "effect-ui-components/tailwind.css";\n`
 
-describe("fibre-ui/tailwind.css", () => {
+describe("effect-ui-components/tailwind.css", () => {
   it("names every colour role the Theme Schema has", async () => {
     const file = await readFile(ours, "utf8")
     const missing = Object.keys(Theme.Roles.fields)
@@ -67,8 +67,8 @@ describe("fibre-ui/tailwind.css", () => {
   })
 
   it("names custom tokens as colours with toTailwindCss", async () => {
-    const acme = Theme.make({ name: "acme", from: Theme.fibre, custom: { "chart-6": { light: "#111", dark: "#eee" } } })
-    const other = Theme.make({ name: "other", from: Theme.fibre, custom: { "chart-7": { light: "#222", dark: "#ddd" } } })
+    const acme = Theme.make({ name: "acme", from: Theme.base, custom: { "chart-6": { light: "#111", dark: "#eee" } } })
+    const other = Theme.make({ name: "other", from: Theme.base, custom: { "chart-7": { light: "#222", dark: "#ddd" } } })
     const css = await build({
       css: stylesheet + Theme.toTailwindCss({ themes: [acme, other] }),
       classes: ["bg-chart-6", "text-chart-7"]
@@ -78,7 +78,7 @@ describe("fibre-ui/tailwind.css", () => {
   })
 
   it("writes nothing for themes with no custom tokens", () => {
-    expect(Theme.toTailwindCss({ themes: [Theme.fibre, Theme.effect] })).toBe("")
+    expect(Theme.toTailwindCss({ themes: [Theme.base, Theme.effect] })).toBe("")
   })
 
   it("keeps a calendar's outside days at full strength, unless they are disabled", async () => {

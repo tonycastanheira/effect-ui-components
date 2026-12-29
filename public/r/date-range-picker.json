@@ -8,13 +8,13 @@
     "lucide"
   ],
   "registryDependencies": [
-    "@fibre/button",
-    "@fibre/calendar",
-    "@fibre/date-field",
-    "@fibre/icon",
-    "@fibre/popover",
-    "@fibre/range-calendar",
-    "@fibre/utils"
+    "@effect-ui-components/button",
+    "@effect-ui-components/calendar",
+    "@effect-ui-components/date-field",
+    "@effect-ui-components/icon",
+    "@effect-ui-components/popover",
+    "@effect-ui-components/range-calendar",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

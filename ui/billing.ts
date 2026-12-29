@@ -15,7 +15,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, Ta
 // After an upgrade the app drops the banner, and its Upgrade button with it,
 // so focus would go to the page. It goes to the plan's own Upgrade button,
 // or else to the first button left.
-const KeepFocus = Mount.make("fibre/BillingKeepFocus", {}, (box: HTMLElement) =>
+const KeepFocus = Mount.make("effect-ui-components/BillingKeepFocus", {}, (box: HTMLElement) =>
   Stream.callback<never>(() =>
     Effect.acquireRelease(
       Effect.sync(() => {

@@ -197,7 +197,7 @@ const zoomSteps = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
 // The document mount. It opens `src` and keeps the document open while the
 // viewer is on the page; a new `src` or `password` closes it and opens again.
 const OpenDocument = Mount.makeStream(
-  "fibre/PdfDocument",
+  "effect-ui-components/PdfDocument",
   { args: { id: Schema.String, src: Schema.String, workerSrc: Schema.String, password: Schema.String } },
   (_node: HTMLElement, _initial, changes) => {
     let loads = 0
@@ -303,7 +303,7 @@ const PageArgs = {
 // links. A change of zoom or rotation cancels the drawing under way and draws
 // again; the canvas going away cancels it too.
 const DrawPage = Mount.makeStream(
-  "fibre/PdfPage",
+  "effect-ui-components/PdfPage",
   { args: { ...PageArgs, load: Schema.Number } },
   (canvas: HTMLCanvasElement, _initial, changes) =>
     changes.pipe(
@@ -379,7 +379,7 @@ const passageRuns = (options: { readonly runs: ReadonlyArray<string>; readonly p
 // is scrolled into view the first time it's found. The current match is
 // scrolled into view once for each find step, `step`.
 const LayText = Mount.makeStream(
-  "fibre/PdfText",
+  "effect-ui-components/PdfText",
   { args: { ...PageArgs, query: Schema.String, current: Schema.Number, step: Schema.Number, highlight: Schema.String } },
   (layer: HTMLElement, _initial, changes) => {
     let shown = ""
@@ -427,7 +427,7 @@ const LayText = Mount.makeStream(
 // once a frame: the current page, the pages to draw and the fitted zooms all
 // follow from that and the pages' sizes.
 const WatchBox = Mount.makeStream(
-  "fibre/PdfScroll",
+  "effect-ui-components/PdfScroll",
   {},
   (box: HTMLElement) =>
     Stream.callback<typeof Message.Type>((queue) =>
@@ -458,7 +458,7 @@ const WatchBox = Mount.makeStream(
 
 // Finds the query in every page's text, one text run at a time.
 const Find = Command.make(
-  "fibre/PdfFind",
+  "effect-ui-components/PdfFind",
   { args: { id: Schema.String, load: Schema.Number, query: Schema.String } },
   ({ id, load, query }) =>
     Effect.gen(function*() {
@@ -628,8 +628,8 @@ const announce = <S extends { readonly emit: (event: PdfEvent) => S }>(step: S, 
 
 /**
  * A headless PDF viewer: it opens the document with pdf.js and holds where
- * the person is in it, and its `view` draws the viewer from the parts Fibre
- * styles below, so tools can be left out, moved, or added:
+ * the person is in it, and its `view` draws the viewer from the parts styled
+ * below, so tools can be left out, moved, or added:
  *
  * ```ts
  * Pdf(h, {

@@ -180,7 +180,7 @@ export const NavigationMenuPositioner = <Msg>(
 ) => navigationMenu.positioner(h.div.class(cn("z-50 outline-none", options.class)))
 
 /**
- * The panel's surface, Fibre's shared floating box. It fades and grows in
+ * The panel's surface, the shared floating box. It fades and grows in
  * as it opens, and as the panel changes it eases to the new panel's size.
  */
 export const NavigationMenuPopup = <Msg>(

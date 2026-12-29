@@ -27,15 +27,15 @@ describe("llms.txt", () => {
 
   it("opens as llmstxt.org lays it out: a title, then a summary as a quote", () => {
     const [title, blank, summary] = text.split("\n")
-    expect(title).toBe("# Fibre UI")
+    expect(title).toBe("# Effect UI Components")
     expect(blank).toBe("")
-    expect(summary).toMatch(/^> Fibre UI is the design system for Effect UI/)
+    expect(summary).toMatch(/^> Effect UI Components is the design system for Effect UI/)
   })
 
-  it("says when to use Fibre UI, and how to install it", () => {
-    expect(text).toContain("Use Fibre UI when:")
-    expect(text).toContain("bunx shadcn@latest add @fibre/button")
-    expect(text).toContain(`"@fibre": "${base}r/{name}.json"`)
+  it("says when to use Effect UI Components, and how to install it", () => {
+    expect(text).toContain("Use Effect UI Components when:")
+    expect(text).toContain("bunx shadcn@latest add @effect-ui-components/button")
+    expect(text).toContain(`"@effect-ui-components": "${base}r/{name}.json"`)
   })
 
   it("links every docs page's Markdown, in the sidebar's order", () => {
@@ -85,7 +85,7 @@ describe("llms-full.txt", () => {
     expect(text.match(/^# /gm)).toHaveLength(1)
     expect(text).toContain("\n## Themes\n")
     expect(text).toContain("\n## Installation\n")
-    for (const item of items) expect(text).toContain(`bunx shadcn@latest add @fibre/${item.name}`)
+    for (const item of items) expect(text).toContain(`bunx shadcn@latest add @effect-ui-components/${item.name}`)
   })
 
   it("lowers headings but leaves a comment in code alone", () => {
@@ -98,7 +98,7 @@ describe("a component as Markdown", () => {
     const codeBlock = items.find((item) => item.name === "code-block")!
     const markdown = componentMarkdown(codeBlock, base)
     expect(markdown.startsWith(`# ${codeBlock.title}\n\n> ${codeBlock.description}\n`)).toBe(true)
-    expect(markdown).toContain("bunx shadcn@latest add @fibre/code-block")
+    expect(markdown).toContain("bunx shadcn@latest add @effect-ui-components/code-block")
     expect(markdown).toContain("`copy-button`")
     expect(markdown).toContain(`${base}components/code-block.html`)
     expect(markdown).toContain(`${base}r/code-block.json`)
@@ -120,7 +120,7 @@ describe("a page's words for readers without scripts", () => {
   it("are a component's title, description and install command", () => {
     const text = pageText(current, '<body data-component="dialog" data-root="../">')
     expect(text?.body).toContain("<h1>Dialog</h1>")
-    expect(text?.body).toContain("bunx shadcn@latest add @fibre/dialog")
+    expect(text?.body).toContain("bunx shadcn@latest add @effect-ui-components/dialog")
     expect(text?.markdown).toBe(`${base}components/dialog.md`)
   })
 
@@ -131,7 +131,7 @@ describe("a page's words for readers without scripts", () => {
     expect(text?.markdown).toBe(`${base}guides/themes.md`)
   })
 
-  it("are what Fibre UI is on the home page, with its docs", () => {
+  it("are what Effect UI Components is on the home page, with its docs", () => {
     const text = pageText(current, '<script type="module" src="./home.ts"></script>')
     expect(text?.body).toContain("design system for Effect UI")
     expect(text?.body).toContain(`${base}guides/installation.html`)
@@ -146,6 +146,6 @@ describe("the home page's schema.org data", () => {
   it("is JSON with no way to close its script", () => {
     const json = structuredData(base)
     expect(json).not.toContain("<")
-    expect(JSON.parse(json)).toMatchObject({ "@type": "SoftwareSourceCode", name: "Fibre UI", url: base })
+    expect(JSON.parse(json)).toMatchObject({ "@type": "SoftwareSourceCode", name: "Effect UI Components", url: base })
   })
 })

@@ -5,8 +5,8 @@
   "title": "Stacked Bar Chart",
   "description": "Bars split into parts, to 100% or by value, with a tooltip per part by hover or keyboard and the numbers in a table.",
   "registryDependencies": [
-    "@fibre/chart",
-    "@fibre/utils"
+    "@effect-ui-components/chart",
+    "@effect-ui-components/utils"
   ],
   "files": [
     {

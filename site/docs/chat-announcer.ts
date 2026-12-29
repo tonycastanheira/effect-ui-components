@@ -12,7 +12,7 @@ export default {
   ],
   usage: `
 import { ChatAnnouncer } from "#ui/chat-announcer"
-import { Run } from "fibre-ui"
+import { Run } from "effect-ui-components"
 
 // In the model: \`announced: Schema.optionalKey(Schema.String)\`.
 // In update, after applying an event to the run:

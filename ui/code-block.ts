@@ -28,7 +28,7 @@ export const codeBlockLabels: CodeBlockLabels = {
 
 /**
  * A block of code with a header and a copy button:
- * `CodeBlock(h, { key: "install", code: "bun add fibre-ui", title: "Terminal" })`.
+ * `CodeBlock(h, { key: "install", code: "bun add effect-ui-components", title: "Terminal" })`.
  *
  * - `title` names the block, such as a file name; without it, `language`
  *   is shown, if given

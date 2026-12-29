@@ -1,16 +1,16 @@
 {
-  "name": "fibre-ui",
+  "name": "effect-ui-components",
   "version": "0.1.0",
   "description": "The design system for Effect UI apps: themes as Schemas, tokens as CSS variables, and components for forms, data, navigation, layout, page blocks and agent interfaces",
   "type": "module",
   "license": "MIT",
-  "author": "Fibre UI contributors",
+  "author": "Effect UI Components contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tonycastanheira/fibre-ui.git"
+    "url": "git+https://github.com/tonycastanheira/effect-ui-components.git"
   },
-  "homepage": "https://tonycastanheira.github.io/fibre-ui/",
-  "bugs": "https://github.com/tonycastanheira/fibre-ui/issues",
+  "homepage": "https://tonycastanheira.github.io/effect-ui-components/",
+  "bugs": "https://github.com/tonycastanheira/effect-ui-components/issues",
   "keywords": [
     "accessibility",
     "ag-ui",

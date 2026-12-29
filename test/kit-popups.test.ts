@@ -1,4 +1,4 @@
-// Fibre's popups over the kit: popover, tooltip, preview card, select,
+// Styled popups over the kit: popover, tooltip, preview card, select,
 // combobox and autocomplete. Each is mounted with Effect UI's test host and
 // checked for its roles, names, states and keys.
 import { Effect, Schema } from "effect"

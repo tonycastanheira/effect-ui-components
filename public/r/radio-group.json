@@ -5,7 +5,7 @@
   "title": "Radio group",
   "description": "One choice from a short list; it is one Tab stop, and the arrow keys move and pick.",
   "registryDependencies": [
-    "@fibre/utils"
+    "@effect-ui-components/utils"
   ],
   "files": [
     {
