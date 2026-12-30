@@ -94,7 +94,7 @@
     "@tiptap/extensions": "3.35.2",
     "@tiptap/pm": "3.35.2",
     "@tiptap/starter-kit": "3.35.2",
-    "@types/node": "24",
+    "@types/node": "26",
     "@vitest/coverage-v8": "5.1.2",
     "effect": "4.2.1",
     "effect-table": "^0.3.0",
