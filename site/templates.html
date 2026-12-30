@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Turnkey starter templates built with Effect UI Components: SaaS dashboard, AI Agent workspace, and workspace settings — with one-command installs and copyable source." />
+    <title>Templates: Effect UI Components</title>
+    <script>
+      // The theme and colour scheme, set before the first paint: the visitor's choice, or else the system's.
+      const saved = (() => { try { return JSON.parse(localStorage.getItem("effect-ui-components-site") ?? "null") } catch { return null } })()
+      document.documentElement.dataset.theme = saved?.theme === "effect" ? "effect" : "base"
+      document.documentElement.classList.toggle("dark", saved === null ? matchMedia("(prefers-color-scheme: dark)").matches : saved.dark === true)
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./templates.ts"></script>
+  </body>
+</html>

@@ -11,6 +11,7 @@ const guidePages = readdirSync("site/guides").filter((file) => file.endsWith(".h
 const pages = [
   { name: "home", path: "index.html" },
   { name: "components", path: "components.html" },
+  { name: "templates", path: "templates.html" },
   { name: "design", path: "design.html" },
   { name: "themes", path: "themes.html" },
   { name: "icons", path: "icons.html" },
@@ -200,6 +201,16 @@ test("the theme builder switches presets, audits contrast live and exports Theme
   // Making muted text too faint triggers a live contrast failure in the audit banner.
   await page.getByLabel("Muted text", { exact: true }).fill("#d4d4d4")
   await expect(page.getByRole("status").filter({ hasText: "WCAG AA FAIL" })).toBeVisible()
+})
+
+test("the templates page switches between complete starter screens", async ({ page }) => {
+  await open(page, { path: "templates.html", theme: "base", dark: false })
+  await expect(page.getByRole("heading", { level: 2, name: "SaaS Analytics Dashboard" })).toBeVisible()
+  await expect(page.getByRole("region", { name: "Dashboard.ts", exact: true })).toContainText("EffectTable")
+
+  await page.getByRole("group", { name: "Templates" }).getByRole("button", { name: "Workspace Settings & Team" }).click()
+  await expect(page.getByRole("heading", { level: 2, name: "Workspace Settings & Team" })).toBeVisible()
+  await expect(page.getByRole("region", { name: "WorkspaceSettings.ts", exact: true })).toContainText("MembersList")
 })
 
 test("the icons page searches, moves by arrow key and shows the icon in focus", async ({ page }) => {

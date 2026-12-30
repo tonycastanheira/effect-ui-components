@@ -10,6 +10,9 @@ release of Effect UI Components, because Effect UI's APIs are still marked unsta
 
 ## Unreleased
 
+- **Starter templates page.** Added `templates.html` with live, copy-pasteable full-screen starters (SaaS Analytics Dashboard, AI Agent Workspace, and Workspace Settings & Team), each with a one-command shadcn install.
+- **CodeQL security scanning.** Restored `.github/workflows/codeql.yml` for automated TypeScript security scanning.
+
 ## 0.2.0
 
 - **Renamed to `effect-ui-components`.** Package name (`effect-ui-components`), Tailwind import (`effect-ui-components/tailwind.css`), registry alias (`@effect-ui-components/<name>`), and default starter theme (`Theme.base`).

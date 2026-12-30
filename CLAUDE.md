@@ -45,7 +45,7 @@ Adding a component: write `ui/<name>.ts`, add its title and description to
 - `site/` — the showcase site: `bun run dev` serves it on port 5200, `bun run site:build` writes
   `dist-site/` with the registry's JSON at `r/`, and `.github/workflows/site.yml` puts it on GitHub Pages
   on every push to `main`, for a release tag, or when run by hand (so the registry follows `main`); `release.yml` publishes the tag's version to npm and makes its
-  GitHub release. CodeQL was removed while the repository was private, and comes back from history (before 1332ae1).
+  GitHub release, and `codeql.yml` runs CodeQL security scanning.
   `index.html` is the home page (`home.ts`: live components from across the groups, the rich text editor, PDF viewer and icons,
   every group with six of its components from `groups.ts`, a live chat against a mock agent, the theme's colours, install steps);
   `components.html` the gallery. The docs are Markdown in `site/content/<slug>.md`, listed in order in

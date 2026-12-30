@@ -129,7 +129,7 @@ The first six checked in a browser on the dev page, with the keyboard, against a
 ## 6. First release
 
 - [x] Release workflow, changelog and versioning policy
-- [x] Contributing guide, code of conduct, security policy, issue and pull request templates, Dependabot (CodeQL was removed while the repository was private)
+- [x] Contributing guide, code of conduct, security policy, issue and pull request templates, Dependabot, and CodeQL security scanning
 - [x] Lint, accessibility scans and browser tests in CI, and an install check in a new project
 - [x] The registry served from the site, published with it on every push to main and for each release tag
 - [x] 0.1.0 on npm (by hand the first time, then trusted publishing)

@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/effect-ui-components)](https://www.npmjs.com/package/effect-ui-components)
 [![CI](https://github.com/tonycastanheira/effect-ui-components/actions/workflows/ci.yml/badge.svg)](https://github.com/tonycastanheira/effect-ui-components/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/tonycastanheira/effect-ui-components/actions/workflows/codeql.yml/badge.svg)](https://github.com/tonycastanheira/effect-ui-components/actions/workflows/codeql.yml)
 [![Effect 4.2](https://img.shields.io/badge/effect-~4.2.1-000)](https://effect.website)
 [![Tailwind CSS 4](https://img.shields.io/badge/tailwind%20css-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Package size](https://img.shields.io/npm/unpacked-size/effect-ui-components)](https://www.npmjs.com/package/effect-ui-components)
@@ -19,6 +20,7 @@ time, [a coffee](https://buymeacoffee.com/tonycast) keeps it going. ☕
 
 **[Docs](https://tonycastanheira.github.io/effect-ui-components/guides/index.html)** ·
 **[Components](https://tonycastanheira.github.io/effect-ui-components/components.html)** ·
+**[Templates](https://tonycastanheira.github.io/effect-ui-components/templates.html)** ·
 **[Theme builder](https://tonycastanheira.github.io/effect-ui-components/themes.html)** ·
 **[Design](https://tonycastanheira.github.io/effect-ui-components/design.html)** ·
 **[Icons](https://tonycastanheira.github.io/effect-ui-components/icons.html)** ·

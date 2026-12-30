@@ -162,6 +162,7 @@ export const llmsTxt = (folder: string, base: string): string => {
     `- [Registry index](${base}r/registry.json): every component, for the shadcn CLI`,
     `- [Design](${base}design.html): principles, colours and their measured contrast, type, shape and motion`,
     `- [Theme builder](${base}themes.html): pick colours, radius, density and fonts with live WCAG AA contrast checks, and copy Theme.make or CSS`,
+    `- [Starter templates](${base}templates.html): complete SaaS dashboard, AI Agent workspace, and workspace settings screens with one-command installs`,
     ""
   ].join("\n")
 }
