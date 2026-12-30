@@ -95,7 +95,10 @@ import { Billing } from "#ui/billing"
 import { Button } from "#ui/button"
 import { CourseCard } from "#ui/course-card"
 import { CourseOutline, type OutlineSection } from "#ui/course-outline"
+import { Column as EffectTableColumn, TableState as EffectTableState } from "effect-table"
+import { Badge } from "#ui/badge"
 import { type Column, DataTable, TableQuery } from "#ui/data-table"
+import { EffectTable } from "#ui/effect-table"
 import { DateRangePicker } from "#ui/date-range-picker"
 import { FieldDescription, FieldLabel, FieldRoot } from "#ui/field"
 import { LanguageSwitcher } from "#ui/language-switcher"
@@ -151,6 +154,7 @@ const Msg = UiSchema.TaggedEnum({
   TableSelected: { ids: Schema.Array(Schema.String), all: Schema.Boolean },
   TableHid: { ids: Schema.Array(Schema.String) },
   TableReminded: { count: Schema.Number },
+  EffectTableChanged: { state: EffectTableState.TableState },
   PeopleQueried: { query: Schema.String },
   PeopleChanged: { selected: Schema.Array(PersonOption) },
   RangePicked: { start: Schema.Date, end: Schema.Date },
@@ -482,6 +486,24 @@ const staffPage = (query: TableQuery) => {
 
 const staffStart: TableQuery = { search: "", filters: {}, page: 1, pageSize: 25 }
 
+const DemoInvoice = Schema.Struct({
+  id: Schema.String,
+  customer: Schema.String,
+  status: Schema.Literals(["Paid", "Sent", "Draft"]),
+  amount: Schema.Number
+})
+type DemoInvoice = typeof DemoInvoice.Type
+const demoInvoiceColumns = EffectTableColumn.fromStruct(DemoInvoice, {
+  columns: { id: { header: "Invoice" }, customer: { header: "Customer" }, status: { header: "Status" }, amount: { header: "Amount" } }
+})
+const demoInvoices: ReadonlyArray<DemoInvoice> = [
+  { id: "INV-1042", customer: "Northwind Health", status: "Paid", amount: 4200 },
+  { id: "INV-1043", customer: "Redwood Labs", status: "Sent", amount: 1850 },
+  { id: "INV-1044", customer: "Harbour Grid", status: "Draft", amount: 960 },
+  { id: "INV-1045", customer: "Meridian Bio", status: "Paid", amount: 7400 },
+  { id: "INV-1046", customer: "Kestrel Systems", status: "Sent", amount: 3120 }
+]
+
 const directory: ReadonlyArray<MultiSelectOption> = [
   { value: "demo-u-abi", label: "Abi Ash", group: "People", description: "abi.ash@example.com" },
   { value: "demo-u-bram", label: "Bram Brook", group: "People", description: "bram.brook@example.com" },
@@ -675,6 +697,7 @@ const Page = Html.component({
       hidden: Schema.Array(Schema.String),
       done: Schema.String
     }),
+    effectTable: EffectTableState.TableState,
     people: Schema.Struct({ query: Schema.String, selected: Schema.Array(PersonOption) }),
     range: Schema.Struct({ start: Schema.Date, end: Schema.Date }),
     shares: Schema.Boolean,
@@ -756,6 +779,7 @@ const Page = Html.component({
     review: { state: "draft", saving: false, savedAt: Date.now() - 180_000 },
     draftSavedAt: Date.now() - 4 * 60_000,
     table: { query: staffStart, selected: [], all: false, hidden: [], done: "" },
+    effectTable: EffectTableState.initial,
     people: { query: "", selected: [directory[0]!, directory[4]!] },
     range: { start: new Date(new Date().getFullYear(), new Date().getMonth(), 1), end: new Date() },
     shares: false,
@@ -813,6 +837,7 @@ const Page = Html.component({
     DraftSave: ($) => $.set($.model).run(DraftStamp.make({})),
     DraftSaved: ($, { at }) => ({ ...$.model, draftSavedAt: at }),
     // A new search or filter starts the selection again; a new page or sort keeps it.
+    EffectTableChanged: ($, { state }) => ({ ...$.model, effectTable: state }),
     TableQueried: ($, { query }) => {
       const { table } = $.model
       const narrowed = query.search !== table.query.search || JSON.stringify(query.filters) !== JSON.stringify(table.query.filters)
@@ -1760,6 +1785,30 @@ const Page = Html.component({
                     h.p.class("m-0 min-h-5 text-[13px] text-muted-foreground").attr("role", "status").children(model.table.done)
                   )
                 })()
+              ]
+            }),
+            demo({
+              name: "effect-table",
+              title: "Effect table",
+              about: "Client-side Schema data table powered by effect-table: search, sorting, pagination and row selection.",
+              wide: true,
+              children: [
+                EffectTable(h, {
+                  rows: demoInvoices,
+                  columns: demoInvoiceColumns,
+                  state: model.effectTable,
+                  onChange: (state) => Msg.EffectTableChanged({ state }),
+                  caption: "Demo invoices",
+                  rowId: (row) => row.id,
+                  selectable: true,
+                  labels: { selectRow: (row) => `Select ${row.id}` },
+                  cell: ({ column, row }) =>
+                    column.id === "status"
+                      ? Badge(h, { variant: row.status === "Paid" ? "brand" : row.status === "Sent" ? "secondary" : "outline" }).children(row.status)
+                      : column.id === "amount"
+                      ? `$${row.amount.toLocaleString("en-US")}`
+                      : String(column.value(row))
+                })
               ]
             })
           ),

@@ -74,7 +74,7 @@ const search = (): Plugin => {
 }
 
 // Every page the build writes.
-const input = ["site/index.html", "site/components.html", "site/design.html", "site/icons.html", "site/agent.html", ...pages, ...guides]
+const input = ["site/index.html", "site/components.html", "site/design.html", "site/themes.html", "site/icons.html", "site/agent.html", ...pages, ...guides]
 
 // The package's own source: the components, `cn`, and the package's modules.
 const packageSource = new RegExp(`^${join(import.meta.dirname, "..").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\\\/](ui|lib|src)[\\\\/]`)

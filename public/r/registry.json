@@ -1091,6 +1091,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "effect-table",
+      "type": "registry:ui",
+      "title": "Effect table",
+      "description": "A client-side Schema data table powered by effect-table: columns derived from Schema, search, sorting, pagination and row selection, styled with our Table, Input, Checkbox and Pagination.",
+      "dependencies": [
+        "effect-table@^0.3.0"
+      ],
+      "registryDependencies": [
+        "@effect-ui-components/checkbox",
+        "@effect-ui-components/input",
+        "@effect-ui-components/pagination",
+        "@effect-ui-components/table",
+        "@effect-ui-components/utils"
+      ],
+      "files": [
+        {
+          "path": "ui/effect-table.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",

@@ -23,7 +23,7 @@ Effect UI Components publishes every component itself, as a shadcn registry
 the blocks built from them. It depends on nothing but Effect, Tailwind CSS and
 `tailwind-merge`.
 
-- [ ] Styled versions of all 63 Effect UI kit components, written on `effect/ui/kit` in our design, with `@effect-ui-components/utils` for `cn`; no dependency on effectcn
+- [x] Styled versions of all 63 Effect UI kit components, written on `effect/ui/kit` in our design, with `@effect-ui-components/utils` for `cn`; no dependency on effectcn
 
 - [x] The registry: `public/r/`, built from `ui/` by `bun run registry:build`, with each item's dependencies worked out from its imports
 - [x] `agent-status`, `copy-button`, `code-block`
@@ -41,25 +41,25 @@ Effect UI Components is a design system for whole products, not a chat kit. The 
 over 200 components, counting the 63 kit components: everything below. Ticked ones are built.
 
 **Forms and input**
-- [x] password-input, search-input, segmented-control, choice-cards, color-picker
-- [ ] listbox, multi-select, mention-input, phone-input, currency-input, range-slider with two thumbs
-- [ ] date-range-picker, month-picker, time-picker, duration-input
-- [ ] file-list (uploads with progress), image-upload, avatar-upload, signature-pad
-- [ ] emoji-picker, icon-picker, rich-text-editor, code-editor, json-editor
+- [x] password-input, search-input, segmented-control, choice-cards, color-picker, multi-select, date-range-picker, file-list, rich-text-editor, language-switcher
+- [ ] listbox, mention-input, phone-input, currency-input, range-slider with two thumbs
+- [ ] month-picker, time-picker, duration-input
+- [ ] image-upload, avatar-upload, signature-pad
+- [ ] emoji-picker, icon-picker, code-editor, json-editor
 - [ ] form-wizard (steps with validation), inline-form row, editable-table cell
 
 **Data display**
-- [x] description-list, status-dot, progress-ring, sparkline
-- [ ] data-table (with effect-table), tree-table, kanban-board, calendar (month, week, agenda), gantt
+- [x] description-list, status-dot, progress-ring, sparkline, data-table (server-driven), effect-table (client-side Schema table), relative-time, video-player, pdf-viewer
+- [ ] tree-table, kanban-board, calendar (month, week, agenda), gantt
 - [x] bullet-chart (metric with target), leaderboard, user-card
 - [x] activity-feed, diff-viewer, json-viewer, log-viewer
 - [ ] stat-group, contact-card, profile-header, comment-thread, file-tree with icons
-- [ ] tag-group, chip filters, key-value editor, number-ticker, relative-time, countdown
-- [ ] image-gallery, lightbox, video-player, audio-player, qr-code, map placeholder
+- [ ] tag-group, chip filters, key-value editor, number-ticker, countdown
+- [ ] image-gallery, lightbox, audio-player, qr-code, map placeholder
 
 **Charts**
-- [x] area (and stacked), pie and donut, scatter, radar, funnel, heatmap, gauge, calendar heatmap; ChartFigure for charts of your own
-- [ ] stacked and horizontal bar, treemap, sankey, histogram, box plot, candlestick
+- [x] area (and stacked), stacked-bar-chart, pie and donut, scatter, radar, funnel, heatmap, gauge, calendar heatmap; ChartFigure for charts of your own
+- [ ] horizontal bar, treemap, sankey, histogram, box plot, candlestick
 
 **Navigation**
 - [x] table-of-contents
@@ -78,17 +78,18 @@ over 200 components, counting the 63 kit components: everything below. Ticked on
 - [ ] logo-marquee, blog-card, footer
 
 **App blocks**
-- [x] sign-in-form (sign in and sign up), members-list, settings-section, notification-settings
-- [ ] reset-password, two-factor, profile, billing and plans, invite form, onboarding, dashboard, file manager, inbox, calendar app, kanban app
+- [x] sign-in-form (sign in and sign up), members-list, settings-section, notification-settings, billing, invite-form, onboarding, assign-dialog
+- [x] Learning blocks: course-card, course-outline, course-player, tutor-panel, quiz, quiz-question, flashcard, block-editor, review-bar
+- [ ] reset-password, two-factor, profile, dashboard, file manager, inbox, calendar app, kanban app
 
 **Agent apps** (see 4)
 - [ ] question, thread-list, launcher, context-meter, branch-picker, checkpoints, model-selector, artifact canvas, voice input, agent team and handoffs, trace viewer, decision inbox
 
 ## 2. Theme builder
 
-- [ ] A page to pick colours, radius, fonts and density, with every component updating as you go
-- [ ] Copy the theme out as CSS or as a `Theme.make` call
-- [ ] A contrast check on every pair the builder can change
+- [x] A page to pick colours, radius, fonts and density, with every component updating as you go
+- [x] Copy the theme out as CSS or as a `Theme.make` call
+- [x] A contrast check on every pair the builder can change
 
 ## 3. Agent core
 
@@ -121,9 +122,9 @@ The first six checked in a browser on the dev page, with the keyboard, against a
 ## 5. Docs site
 
 - [x] Showcase site (`site/`, GitHub Pages): a home page with live components from every group, the rich text editor, PDF viewer and icons, and a live agent against a mock that needs no API key, a theme and dark-mode switch, and a page per component (generated by `site/pages.ts`) with a live demo, its install command and full documentation
-- [ ] A page per component: its props, keyboard and accessibility notes, and the source to copy
-- [ ] A theme builder: pick the colours, check contrast live, copy the CSS
-- [ ] One example against a real model through `effect/ai`'s `AgUiServer`
+- [x] A page per component: its props, keyboard and accessibility notes, and the source to copy
+- [x] A theme builder: pick the colours, check contrast live, copy the CSS
+- [x] One example against a real model through `effect/ai`'s `AgUiServer`
 
 ## 6. First release
 

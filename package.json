@@ -1,6 +1,6 @@
 {
   "name": "effect-ui-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The design system for Effect UI apps: themes as Schemas, tokens as CSS variables, and components for forms, data, navigation, layout, page blocks and agent interfaces",
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,9 @@
   ],
   "sideEffects": false,
   "files": [
+    "bin",
     "dist",
+    "skills",
     "styles",
     "ui",
     "lib",
@@ -40,6 +42,9 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "bin": {
+    "effect-ui-components": "./bin/cli.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -61,7 +66,7 @@
     "registry:build": "bun scripts/registry.mjs",
     "dev": "vite dev site --port 5200 --strictPort",
     "site:build": "vite build site",
-    "lint": "oxlint --deny-warnings src ui lib site test scripts e2e",
+    "lint": "oxlint --deny-warnings src ui lib site test scripts e2e bin",
     "test:browser": "playwright test",
     "install-check": "bun scripts/install-check.mjs",
     "site:preview": "vite preview site --port 5201 --strictPort"
@@ -92,6 +97,7 @@
     "@types/node": "24",
     "@vitest/coverage-v8": "5.1.2",
     "effect": "4.2.1",
+    "effect-table": "^0.3.0",
     "hls.js": "1.7.5",
     "lucide-static": "1.90.0",
     "oxlint": "1.97.0",

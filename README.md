@@ -1,9 +1,12 @@
 # Effect UI Components
 
+[![npm version](https://img.shields.io/npm/v/effect-ui-components)](https://www.npmjs.com/package/effect-ui-components)
+[![CI](https://github.com/tonycastanheira/effect-ui-components/actions/workflows/ci.yml/badge.svg)](https://github.com/tonycastanheira/effect-ui-components/actions/workflows/ci.yml)
 [![Effect 4.2](https://img.shields.io/badge/effect-~4.2.1-000)](https://effect.website)
 [![Tailwind CSS 4](https://img.shields.io/badge/tailwind%20css-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Package size](https://img.shields.io/npm/unpacked-size/effect-ui-components)](https://www.npmjs.com/package/effect-ui-components)
 [![Status: early](https://img.shields.io/badge/status-early%20%C2%B7%200.x-f59e0b)](ROADMAP.md)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-22c55e)](LICENSE)
+[![Licence: MIT](https://img.shields.io/npm/l/effect-ui-components)](LICENSE)
 
 The design system for [Effect UI](https://effect.website) apps. A theme as a
 Schema, its tokens as CSS variables, and more than 160 components you add to
@@ -16,15 +19,20 @@ time, [a coffee](https://buymeacoffee.com/tonycast) keeps it going. ☕
 
 **[Docs](https://tonycastanheira.github.io/effect-ui-components/guides/index.html)** ·
 **[Components](https://tonycastanheira.github.io/effect-ui-components/components.html)** ·
+**[Theme builder](https://tonycastanheira.github.io/effect-ui-components/themes.html)** ·
 **[Design](https://tonycastanheira.github.io/effect-ui-components/design.html)** ·
 **[Icons](https://tonycastanheira.github.io/effect-ui-components/icons.html)** ·
 **[llms.txt](https://tonycastanheira.github.io/effect-ui-components/llms.txt)**
 
 Using an AI assistant? Point it at
-[`llms.txt`](https://tonycastanheira.github.io/effect-ui-components/llms.txt), or
-[`llms-full.txt`](https://tonycastanheira.github.io/effect-ui-components/llms-full.txt) for
-every docs page and component in one file. Every docs page and component also
+[`llms.txt`](https://tonycastanheira.github.io/effect-ui-components/llms.txt),
+[`llms-full.txt`](https://tonycastanheira.github.io/effect-ui-components/llms-full.txt),
+or install the included [agent skill](skills/effect-ui-components/SKILL.md). Every docs page and component also
 has a Markdown copy beside it: add `.md` in place of `.html`.
+
+![Effect UI Components showcase](https://raw.githubusercontent.com/tonycastanheira/effect-ui-components/main/docs/assets/preview-home.png)
+
+![Interactive Theme Builder with live WCAG AA contrast audit](https://raw.githubusercontent.com/tonycastanheira/effect-ui-components/main/docs/assets/preview-themes.png)
 
 > **Status: early.** Effect UI Components is at 0.x. Effect UI
 > is itself marked experimental, so these APIs will change with it. This is a
@@ -58,7 +66,12 @@ Effect UI Components needs `effect` 4.2 and, for the components, Tailwind CSS 4.
 
 ```bash
 bun add effect@~4.2.1 effect-ui-components tailwindcss
+bunx effect-ui-components init
 ```
+
+`init` writes `components.json` with the `@effect-ui-components` registry, adds
+`#ui/*` and `#lib/*` imports to `package.json`, generates `themes.css`, and
+wires up the CSS imports below. You can also configure each file by hand:
 
 ```css
 @import "tailwindcss";
@@ -84,7 +97,7 @@ bunx shadcn@latest add @effect-ui-components/button @effect-ui-components/dialog
 
 That address follows the latest release. To stay on one release, name its tag
 instead, such as
-`https://raw.githubusercontent.com/tonycastanheira/effect-ui-components/v0.1.0/public/r/{name}.json`.
+`https://raw.githubusercontent.com/tonycastanheira/effect-ui-components/v0.2.0/public/r/{name}.json`.
 [Installation](https://tonycastanheira.github.io/effect-ui-components/guides/installation.html)
 has every step.
 
@@ -152,7 +165,7 @@ examples, its API and its keyboard:
 | Area | For example |
 | :-- | :-- |
 | Forms and editing | `field`, `select`, `combobox`, `date-picker`, `tag-input`, `inline-edit`, `color-picker` |
-| Data display | `data-table`, `stat-card`, `description-list`, `json-viewer`, `diff-viewer`, `log-viewer` |
+| Data display | `data-table`, `effect-table`, `stat-card`, `description-list`, `json-viewer`, `diff-viewer`, `log-viewer` |
 | Charts | `chart`, `area-chart`, `donut-chart`, `funnel-chart`, `heatmap`, `gauge`, `sparkline` |
 | Navigation | `sidebar`, `command-palette`, `tree-view`, `breadcrumb`, `pagination`, `table-of-contents` |
 | Overlays and menus | `dialog`, `drawer`, `popover`, `menu`, `context-menu`, `tooltip` |

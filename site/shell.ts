@@ -69,14 +69,15 @@ export const Logo = <Msg>(h: Html.H<Msg>) =>
     )
   )
 
-type PageName = "home" | "docs" | "components" | "icons" | "design" | "agent"
+type PageName = "home" | "docs" | "components" | "icons" | "design" | "themes" | "agent"
 
 const links: ReadonlyArray<{ readonly page: PageName; readonly label: string; readonly href: string }> = [
   { page: "home", label: "Home", href: `${root}index.html` },
   { page: "docs", label: "Docs", href: `${root}guides/index.html` },
   { page: "components", label: "Components", href: `${root}components.html` },
   { page: "icons", label: "Icons", href: `${root}icons.html` },
-  { page: "design", label: "Design", href: `${root}design.html` }
+  { page: "design", label: "Design", href: `${root}design.html` },
+  { page: "themes", label: "Themes", href: `${root}themes.html` }
 ]
 
 const iconButton = "inline-flex size-9 items-center justify-center rounded-md text-muted-foreground " +
@@ -84,7 +85,7 @@ const iconButton = "inline-flex size-9 items-center justify-center rounded-md te
 
 const Header = Html.component({
   name: "SiteHeader",
-  props: Schema.Struct({ page: Schema.Literals(["home", "docs", "components", "icons", "design", "agent"]) }),
+  props: Schema.Struct({ page: Schema.Literals(["home", "docs", "components", "icons", "design", "themes", "agent"]) }),
   model: Schema.Struct({ theme: ThemeName, dark: Schema.Boolean }),
   message: Message
 }).make({
@@ -163,7 +164,7 @@ const footerColumns: ReadonlyArray<{
       { label: "Try an agent", href: `${root}index.html#try` },
       { label: "Design", href: `${root}design.html` },
       { label: "Icons", href: `${root}icons.html` },
-      { label: "Themes", href: `${root}index.html#themes` },
+      { label: "Themes", href: `${root}themes.html` },
       { label: "Install", href: `${root}index.html#install` }
     ]
   },

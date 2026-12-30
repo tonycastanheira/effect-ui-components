@@ -7,6 +7,7 @@ export default {
     "Any table longer than a page, where the app fetches one page at a time."
   ],
   whenNotToUse: [
+    { text: "Rows already held in the browser where you want Schema-derived columns and client-side sorting/filtering.", instead: "effect-table" },
     { text: "A short table that fits on one page and needs no search, sort or selection.", instead: "table" },
     { text: "Thousands of rows held in the browser and scrolled as one list.", instead: "virtual-grid" },
     { text: "A list of people with their roles, to manage one by one.", instead: "members-list" },
@@ -77,5 +78,5 @@ DataTable(h, {
     "Give every column a unique `id`, and the table a unique `id` and `label` on the page.",
     "A cell can be text or an element, such as a `Badge`, a link or a button. A click on a cell opens the row when `onRowOpen` is given, but a click on a link, a button or a field in it is that control's own, and so are keys pressed on it."
   ],
-  related: ["table", "pagination", "search-input", "menu", "checkbox", "empty", "skeleton", "alert-dialog"]
+  related: ["effect-table", "table", "pagination", "search-input", "menu", "checkbox", "empty", "skeleton", "alert-dialog"]
 } satisfies Doc

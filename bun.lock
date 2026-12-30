@@ -21,6 +21,7 @@
         "@types/node": "24",
         "@vitest/coverage-v8": "5.1.2",
         "effect": "4.2.1",
+        "effect-table": "^0.3.0",
         "hls.js": "1.7.5",
         "lucide-static": "1.90.0",
         "oxlint": "1.97.0",
@@ -331,6 +332,8 @@
     "detect-libc": ["detect-libc@2.1.2", "", {}, "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="],
 
     "effect": ["effect@4.2.1", "", {}, "sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw=="],
+
+    "effect-table": ["effect-table@0.3.0", "", { "peerDependencies": { "effect": "~4.2.1" } }, "sha512-Ba9sGZHfbVHVgdZ5XZuGBxnmHnEf5iC9kVv9FgRl8FMmGHBGxpaNW04C5w8QFXBQwLfVDmwBiNlzaWsrX5kfCw=="],
 
     "enhanced-resolve": ["enhanced-resolve@5.27.2", "", { "dependencies": { "graceful-fs": "^4.2.4", "tapable": "^2.3.3" } }, "sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw=="],
 

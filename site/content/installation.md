@@ -14,7 +14,10 @@ Effect UI Components comes in two parts. The `effect-ui-components` package hold
 
 ```bash
 bun add effect@~4.2.1 effect-ui-components tailwindcss
+bunx effect-ui-components init
 ```
+
+`init` sets up `components.json` with the `@effect-ui-components` registry, adds `#ui/*` and `#lib/*` imports to `package.json`, writes `themes.css`, and adds the stylesheet imports. Pass `--theme effect` to default to the monochrome theme, or `--dry-run` to preview changes. The sections below explain each file if you prefer to configure it by hand.
 
 ## The stylesheet
 

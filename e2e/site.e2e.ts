@@ -12,6 +12,7 @@ const pages = [
   { name: "home", path: "index.html" },
   { name: "components", path: "components.html" },
   { name: "design", path: "design.html" },
+  { name: "themes", path: "themes.html" },
   { name: "icons", path: "icons.html" },
   { name: "agent", path: "agent.html" },
   { name: "docs", path: "guides/index.html" }
@@ -140,7 +141,7 @@ test("a link to a docs section opens at that section", async ({ page }) => {
 
 test("the overview links to every component's page", async ({ page }) => {
   await open(page, { path: "components.html", theme: "base", dark: false })
-  await expect(page.locator('a[href*="components/"]')).toHaveCount(componentPages.length)
+  await expect(page.locator('main a[href^="./components/"]')).toHaveCount(componentPages.length)
 })
 
 test("a component page links back and to its neighbours", async ({ page }) => {
@@ -184,6 +185,21 @@ test("the design page measures every theme's contrast", async ({ page }) => {
   // A header row, then one row for each pair the themes are checked on.
   await expect(table.getByRole("row")).toHaveCount(1 + Theme.checks.length)
   await expect(table.getByText("Fails")).toHaveCount(0)
+})
+
+test("the theme builder switches presets, audits contrast live and exports Theme.make", async ({ page }) => {
+  await open(page, { path: "themes.html", theme: "base", dark: false })
+  await expect(page.getByRole("status").filter({ hasText: "WCAG AA PASS" })).toBeVisible()
+
+  await page.getByRole("group", { name: "Starter presets" }).getByRole("button", { name: "Violet" }).click()
+  await expect(page.getByRole("region", { name: "theme.ts" })).toContainText('brand: "#6d28d9"')
+
+  await page.getByRole("button", { name: "themes.css (CSS)" }).click()
+  await expect(page.getByRole("region", { name: "themes.css" })).toContainText('[data-theme="violet"]')
+
+  // Making muted text too faint triggers a live contrast failure in the audit banner.
+  await page.getByLabel("Muted text", { exact: true }).fill("#d4d4d4")
+  await expect(page.getByRole("status").filter({ hasText: "WCAG AA FAIL" })).toBeVisible()
 })
 
 test("the icons page searches, moves by arrow key and shows the icon in focus", async ({ page }) => {

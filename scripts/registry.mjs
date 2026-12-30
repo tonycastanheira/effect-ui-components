@@ -15,6 +15,7 @@ if (missing.length > 0) throw new Error(`Add a title and description to scripts/
 // Tiptap's packages move together: one version for all of them.
 const packages = {
   "effect-ui-components": "effect-ui-components",
+  "effect-table": "effect-table@^0.3.0",
   lucide: "lucide",
   "pdfjs-dist": "pdfjs-dist@6.5.438",
   // The video player loads hls.js's light build, `hls.js/light`, from the one package.

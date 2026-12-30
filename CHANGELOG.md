@@ -10,6 +10,13 @@ release of Effect UI Components, because Effect UI's APIs are still marked unsta
 
 ## Unreleased
 
+## 0.2.0
+
+- **Renamed to `effect-ui-components`.** Package name (`effect-ui-components`), Tailwind import (`effect-ui-components/tailwind.css`), registry alias (`@effect-ui-components/<name>`), and default starter theme (`Theme.base`).
+- **One-command setup CLI.** `bunx effect-ui-components init` configures `components.json` with the `@effect-ui-components` registry, adds `#ui/*` and `#lib/*` subpath imports to `package.json`, writes `themes.css`, and wires up the Tailwind CSS imports without clobbering existing files.
+- **Interactive Theme Builder.** A new `themes.html` page on the showcase site lets you customize colours, radius, density, fonts and motion with starter presets, live component previews in light and dark, real-time `Theme.audit` WCAG AA contrast checks, and copyable `Theme.make`, CSS and Vitest test snippets.
+- **`effect-table` component.** `@effect-ui-components/effect-table` pairs [effect-table](https://www.npmjs.com/package/effect-table) with our styled `Table`, `Input`, `Checkbox`, and `Pagination` components for client-side Schema data tables.
+- **AI agent skill.** Added [skills/effect-ui-components/SKILL.md](skills/effect-ui-components/SKILL.md) alongside `llms.txt` and per-component Markdown docs.
 - **PDF viewer.** Each page is now a `group` named after it instead of a `region`. Regions are landmarks, so a long PDF, or two viewers of the same one, filled the landmark list with repeated names. Code that finds a page by `role="region"` should look for `group`.
 
 ## 0.1.0

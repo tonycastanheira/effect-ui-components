@@ -73,8 +73,8 @@ const registries = `{
   }
 }`
 
-// The command in the hero, which a visitor copies to add their first components.
-const one = "bunx shadcn@latest add @effect-ui-components/app-shell @effect-ui-components/data-table"
+// The command in the hero, which a visitor copies to set up a project.
+const one = "bunx effect-ui-components init"
 
 const swatches = [
   ["background", "Background"],
@@ -272,7 +272,7 @@ const Home = Html.component({
             ),
             h.div.class("mx-auto mt-8 flex max-w-2xl items-center rounded-lg border bg-card text-left").children(
               h.span.class("border-r px-3 py-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase").children("sh"),
-              h.code.class("min-w-0 flex-1 overflow-x-auto px-3 font-mono text-[13px] whitespace-nowrap").children(one),
+              h.code.attr("tabindex", "0").class("min-w-0 flex-1 overflow-x-auto px-3 font-mono text-[13px] whitespace-nowrap").children(one),
               h.span.class("mr-1.5").children(
                 CopyButton(h, {
                   key: "copy-install",
@@ -625,8 +625,12 @@ const Home = Html.component({
               )
             )
           ),
-          h.a.attr("href", "./design.html").class("mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground no-underline hover:underline")
-            .children("The whole design system", Icon(h, { name: "arrowRight", class: "size-3.5" }))
+          h.div.class("mt-6 flex flex-wrap items-center gap-6").children(
+            h.a.attr("href", "./themes.html").class("inline-flex items-center gap-1.5 text-[13px] font-medium text-brand no-underline hover:underline")
+              .children("Open the theme builder", Icon(h, { name: "arrowRight", class: "size-3.5" })),
+            h.a.attr("href", "./design.html").class("inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground no-underline hover:underline")
+              .children("The whole design system", Icon(h, { name: "arrowRight", class: "size-3.5" }))
+          )
         ),
         // Install
         h.section.attr("aria-labelledby", "install").class(cn(section, "grid items-start gap-12 lg:grid-cols-[2fr_3fr]")).children(
